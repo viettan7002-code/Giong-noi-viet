@@ -1,0 +1,134 @@
+name: Build Android APK
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+jobs:
+  build-android-apk:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Set up Java JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Configure Android SDK & licenses
+        run: |
+          ANDROID_SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          echo "ANDROID_HOME=$ANDROID_SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$ANDROID_SDK" >> "$GITHUB_ENV"
+          SDKMANAGER=$(command -v sdkmanager || find "$ANDROID_SDK" -name sdkmanager -type f 2>/dev/null | head -n 1 || true)
+          if [ -n "$SDKMANAGER" ]; then
+            echo "$(dirname "$SDKMANAGER")" >> "$GITHUB_PATH"
+            echo "$ANDROID_SDK/platform-tools" >> "$GITHUB_PATH"
+            set +o pipefail
+            yes | "$SDKMANAGER" --sdk_root="$ANDROID_SDK" --licenses >/dev/null 2>&1 || true
+            "$SDKMANAGER" --sdk_root="$ANDROID_SDK" "platform-tools" "platforms;android-35" "build-tools;35.0.0" >/dev/null 2>&1 || true
+          fi
+
+      - name: Cache Gradle dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('package.json', 'android/build.gradle', 'android/gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: |
+            gradle-${{ runner.os }}-
+
+      - name: Install dependencies
+        run: |
+          rm -f package-lock.json
+          npm install --no-audit --no-fund --legacy-peer-deps
+
+      - name: Build web bundle
+        run: npm run build
+
+      - name: Prepare & Sync Capacitor Android
+        env:
+          CI: 'true'
+          CAPACITOR_TELEMETRY: 'false'
+        run: |
+          if [ ! -d "android" ] || [ ! -f "android/gradlew" ] || [ ! -f "android/gradle/wrapper/gradle-wrapper.jar" ]; then
+            echo "Thư mục android hoặc gradlew chưa đầy đủ — đang khởi tạo lại bằng npx cap add android..."
+            if [ -f "android/app/src/main/AndroidManifest.xml" ]; then
+              cp "android/app/src/main/AndroidManifest.xml" /tmp/custom-AndroidManifest.xml
+            fi
+            rm -rf android
+            npx cap add android
+            if [ -f /tmp/custom-AndroidManifest.xml ]; then
+              cp /tmp/custom-AndroidManifest.xml android/app/src/main/AndroidManifest.xml
+            fi
+          fi
+          npx cap sync android
+          ls -la android/gradlew
+
+      - name: Ensure AndroidManifest permissions
+        run: |
+          node -e '
+          const fs = require("fs");
+          const manifestPath = "android/app/src/main/AndroidManifest.xml";
+          let xml = fs.readFileSync(manifestPath, "utf8");
+          const entries = [
+            "<uses-permission android:name=\"android.permission.INTERNET\" />",
+            "<uses-permission android:name=\"android.permission.ACCESS_NETWORK_STATE\" />",
+            "<uses-permission android:name=\"android.permission.RECORD_AUDIO\" />",
+            "<uses-permission android:name=\"android.permission.MODIFY_AUDIO_SETTINGS\" />",
+            "<uses-permission android:name=\"android.permission.READ_MEDIA_AUDIO\" />",
+            "<uses-permission android:name=\"android.permission.READ_EXTERNAL_STORAGE\" android:maxSdkVersion=\"32\" />",
+            "<uses-permission android:name=\"android.permission.WRITE_EXTERNAL_STORAGE\" android:maxSdkVersion=\"32\" />",
+            "<uses-feature android:name=\"android.hardware.microphone\" android:required=\"false\" />"
+          ];
+          const missing = entries.filter((entry) => {
+            const match = entry.match(/android:name="([^"]+)"/);
+            return match ? !xml.includes(match[1]) : !xml.includes(entry);
+          });
+          if (missing.length > 0) {
+            xml = xml.replace("</manifest>", "    " + missing.join("\n    ") + "\n</manifest>");
+            fs.writeFileSync(manifestPath, xml, "utf8");
+          }
+          '
+
+      - name: Apply custom app icon assets
+        run: |
+          if [ -d "resources/android/res" ]; then
+            cp -rf resources/android/res/* android/app/src/main/res/
+          fi
+          if [ -f "public/app-icon.png" ]; then
+            rm -rf android/app/src/main/res/mipmap-anydpi-v26
+            for dir in mipmap-mdpi mipmap-hdpi mipmap-xhdpi mipmap-xxhdpi mipmap-xxxhdpi; do
+              mkdir -p "android/app/src/main/res/$dir"
+              cp -f "public/app-icon.png" "android/app/src/main/res/$dir/ic_launcher.png"
+              cp -f "public/app-icon.png" "android/app/src/main/res/$dir/ic_launcher_round.png"
+              cp -f "public/app-icon.png" "android/app/src/main/res/$dir/ic_launcher_foreground.png"
+            done
+          fi
+
+      - name: Build Debug APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: giong-noi-viet-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
