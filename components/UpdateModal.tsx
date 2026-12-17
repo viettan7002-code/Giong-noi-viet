@@ -1,0 +1,261 @@
+import React, { useEffect } from 'react';
+import type { AppTheme } from '../utils/theme';
+import { formatApkSize, type ReleaseUpdateInfo } from '../utils/appUpdater';
+
+interface UpdateModalProps {
+  open: boolean;
+  update: ReleaseUpdateInfo | null;
+  currentVersion: string;
+  onClose: () => void;
+  theme?: AppTheme;
+}
+
+const formatPublishedDate = (isoString: string | null): string | null => {
+  if (!isoString) return null;
+  try {
+    return new Intl.DateTimeFormat('vi-VN', {
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+    }).format(new Date(isoString));
+  } catch {
+    return null;
+  }
+};
+
+export const UpdateModal: React.FC<UpdateModalProps> = ({
+  open,
+  update,
+  currentVersion,
+  onClose,
+  theme = 'dark',
+}) => {
+  const isNeu = theme === 'light-neu';
+
+  useEffect(() => {
+    if (!open) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [open, onClose]);
+
+  if (!open || !update) return null;
+
+  const sizeLabel = formatApkSize(update.apkSizeBytes);
+  const dateLabel = formatPublishedDate(update.publishedAt);
+
+  return (
+    <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-6">
+      {/* Backdrop */}
+      <div
+        className={
+          isNeu
+            ? 'fixed inset-0 bg-[#1E293B]/35 backdrop-blur-sm transition-opacity'
+            : 'fixed inset-0 bg-black/75 backdrop-blur-md transition-opacity'
+        }
+        onClick={onClose}
+        aria-hidden="true"
+      />
+
+      {/* Modal Window */}
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Đã có phiên bản mới"
+        className={
+          isNeu
+            ? 'relative z-10 flex max-h-[88vh] w-full max-w-lg flex-col overflow-hidden rounded-[24px] border border-white/70 bg-[#E6ECF5] text-[#1E293B] shadow-[12px_12px_28px_#b8c2d4,-12px_-12px_28px_#ffffff]'
+            : 'relative z-10 flex max-h-[88vh] w-full max-w-lg flex-col overflow-hidden rounded-[28px] border border-t-white/40 border-l-white/25 border-r-white/15 border-b-white/10 bg-[#091229]/95 backdrop-blur-3xl backdrop-saturate-150 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.34),0_28px_70px_-15px_rgba(0,0,0,0.85)]'
+        }
+      >
+        {!isNeu && (
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-white/70 to-transparent"
+          />
+        )}
+
+        {/* Header */}
+        <div
+          className={
+            'flex items-center justify-between gap-4 border-b px-5 py-4 sm:px-6 ' +
+            (isNeu ? 'border-[#cbd5e1]/80' : 'border-white/12')
+          }
+        >
+          <div className="flex items-center gap-3 min-w-0">
+            <div
+              className={
+                isNeu
+                  ? 'flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] border border-white/70 bg-[#E6ECF5] text-[#2456D3] shadow-[4px_4px_8px_#c8d0e0,-4px_-4px_8px_#ffffff]'
+                  : 'flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] border border-t-white/40 border-white/20 bg-gradient-to-b from-sky-400/25 to-indigo-500/20 text-sky-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.3)]'
+              }
+            >
+              <svg className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path
+                  fillRule="evenodd"
+                  d="M10 17a.75.75 0 01-.75-.75V5.612L5.29 9.77a.75.75 0 01-1.08-1.04l5.25-5.5a.75.75 0 011.08 0l5.25 5.5a.75.75 0 11-1.08 1.04l-3.96-4.158V16.25A.75.75 0 0110 17z"
+                  clipRule="evenodd"
+                />
+              </svg>
+            </div>
+            <div className="min-w-0">
+              <h2
+                className={
+                  'text-base sm:text-lg font-bold tracking-tight truncate ' +
+                  (isNeu ? 'text-[#1E293B]' : 'text-white')
+                }
+              >
+                Đã có phiên bản mới!
+              </h2>
+              <p
+                className={
+                  'text-xs font-medium truncate ' +
+                  (isNeu ? 'text-[#64748B]' : 'text-sky-200/80')
+                }
+              >
+                {update.releaseName}
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Đóng thông báo cập nhật"
+            className={
+              isNeu
+                ? 'rounded-full border border-white/70 bg-[#E6ECF5] p-2 text-[#1E293B] shadow-[4px_4px_8px_#c8d0e0,-4px_-4px_8px_#ffffff] hover:shadow-[2px_2px_4px_#c8d0e0,-2px_-2px_4px_#ffffff] transition-all shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2456D3]/50'
+                : 'rounded-full border border-white/25 bg-white/10 hover:bg-white/20 p-2 text-slate-200 hover:text-white transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/70'
+            }
+          >
+            <svg className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M6.28 5.22a.75.75 0 00-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 101.06 1.06L10 11.06l3.72 3.72a.75.75 0 101.06-1.06L11.06 10l3.72-3.72a.75.75 0 00-1.06-1.06L10 8.94 6.28 5.22z" />
+            </svg>
+          </button>
+        </div>
+
+        {/* Body */}
+        <div className="flex-1 overflow-y-auto px-5 py-4 sm:px-6 space-y-4">
+          {/* Version Summary Strip */}
+          <div
+            className={
+              isNeu
+                ? 'rounded-[18px] border border-white/60 bg-[#E6ECF5] p-3.5 shadow-[inset_4px_4px_8px_#c8d0e0,inset_-4px_-4px_8px_#ffffff] flex flex-wrap items-center justify-between gap-2'
+                : 'rounded-[18px] border border-white/15 bg-white/[0.06] p-3.5 flex flex-wrap items-center justify-between gap-2'
+            }
+          >
+            <div className="flex items-center gap-2 text-xs font-mono">
+              <span
+                className={
+                  'rounded-[8px] px-2 py-1 font-semibold ' +
+                  (isNeu ? 'bg-[#dce4f0] text-[#64748B]' : 'bg-white/10 text-slate-300')
+                }
+              >
+                v{currentVersion}
+              </span>
+              <span aria-hidden="true" className={isNeu ? 'text-[#64748B]' : 'text-slate-400'}>
+                →
+              </span>
+              <span
+                className={
+                  'rounded-[8px] px-2.5 py-1 font-bold ' +
+                  (isNeu
+                    ? 'bg-[#2456D3] text-white'
+                    : 'bg-emerald-500/25 border border-emerald-400/40 text-emerald-200')
+                }
+              >
+                v{update.latestVersion}
+              </span>
+            </div>
+
+            <div
+              className={
+                'text-[11px] font-medium flex items-center gap-2 ' +
+                (isNeu ? 'text-[#64748B]' : 'text-slate-300/80')
+              }
+            >
+              {sizeLabel && <span className="font-mono">{sizeLabel}</span>}
+              {sizeLabel && dateLabel && <span aria-hidden="true">·</span>}
+              {dateLabel && <span>{dateLabel}</span>}
+            </div>
+          </div>
+
+          {/* Release Notes */}
+          <div className="space-y-2">
+            <h3
+              className={
+                'text-xs font-bold uppercase tracking-wider ' +
+                (isNeu ? 'text-[#2456D3]' : 'text-sky-200/85')
+              }
+            >
+              Nội dung cập nhật
+            </h3>
+            <div
+              className={
+                isNeu
+                  ? 'max-h-56 overflow-y-auto rounded-[16px] border border-white/50 bg-[#E6ECF5] p-3.5 text-xs sm:text-sm leading-relaxed text-[#1E293B] whitespace-pre-wrap break-words shadow-[inset_3px_3px_6px_#c8d0e0,inset_-3px_-3px_6px_#ffffff]'
+                  : 'max-h-56 overflow-y-auto rounded-[16px] border border-white/12 bg-slate-950/55 p-3.5 text-xs sm:text-sm leading-relaxed text-slate-100/95 whitespace-pre-wrap break-words'
+              }
+            >
+              {update.body}
+            </div>
+          </div>
+
+          <p
+            className={
+              'text-[11px] leading-relaxed ' +
+              (isNeu ? 'text-[#64748B]' : 'text-slate-300/80')
+            }
+          >
+            Tệp <span className="font-mono font-semibold">{update.apkFileName}</span> sẽ được tải trực tiếp từ GitHub Releases để cài đặt đè lên phiên bản hiện tại trên điện thoại.
+          </p>
+        </div>
+
+        {/* Footer Actions */}
+        <div
+          className={
+            'flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2.5 border-t px-5 py-4 sm:px-6 ' +
+            (isNeu ? 'border-[#cbd5e1]/80' : 'border-white/12')
+          }
+        >
+          <button
+            type="button"
+            onClick={onClose}
+            className={
+              isNeu
+                ? 'rounded-full border border-white/70 bg-[#E6ECF5] px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#1E293B] shadow-[4px_4px_8px_#c8d0e0,-4px_-4px_8px_#ffffff] hover:shadow-[2px_2px_4px_#c8d0e0,-2px_-2px_4px_#ffffff] active:shadow-[inset_3px_3px_6px_#c8d0e0,inset_-3px_-3px_6px_#ffffff] transition-all'
+                : 'rounded-full border border-t-white/40 border-white/20 bg-white/[0.1] hover:bg-white/[0.18] px-5 py-2.5 text-xs sm:text-sm font-semibold text-white/95 transition-colors'
+            }
+          >
+            Để sau
+          </button>
+
+          <a
+            href={update.apkDownloadUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            download={update.apkFileName}
+            onClick={onClose}
+            className={
+              isNeu
+                ? 'inline-flex items-center justify-center gap-2 rounded-full border border-[#3b6ae0] bg-[#2456D3] hover:bg-[#1e49b8] px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-[5px_5px_12px_#b8c2d4,-4px_-4px_10px_#ffffff] transition-all whitespace-nowrap'
+                : 'inline-flex items-center justify-center gap-2 rounded-full border border-t-white/60 border-white/25 bg-gradient-to-b from-sky-400/85 via-cyan-500/80 to-indigo-600/90 hover:from-sky-300/95 hover:to-indigo-500/95 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.5),0_12px_30px_rgba(56,189,248,0.35)] transition-all whitespace-nowrap'
+            }
+          >
+            <svg className="h-4 w-4 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M10.75 2.75a.75.75 0 00-1.5 0v8.614L6.295 8.235a.75.75 0 10-1.09 1.03l4.25 4.5a.75.75 0 001.09 0l4.25-4.5a.75.75 0 00-1.09-1.03l-2.955 3.129V2.75z" />
+              <path d="M3.5 12.75a.75.75 0 00-1.5 0v2.5A2.75 2.75 0 004.75 18h10.5A2.75 2.75 0 0018 15.25v-2.5a.75.75 0 00-1.5 0v2.5c0 .69-.56 1.25-1.25 1.25H4.75c-.69 0-1.25-.56-1.25-1.25v-2.5z" />
+            </svg>
+            <span>Tải bản cập nhật (.apk)</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+};

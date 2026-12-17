@@ -10,6 +10,7 @@ import {
   type ApiKeyViewItem,
 } from '../services/geminiService';
 import type { AppTheme } from '../utils/theme';
+import { APP_VERSION } from '../utils/appUpdater';
 
 export interface ClonedVoiceProfile {
   id: string;
@@ -38,6 +39,9 @@ interface MenuDrawerProps {
   onToggleAutoDialogue: (next: boolean) => void;
   theme: AppTheme;
   onChangeTheme: (next: AppTheme) => void;
+  checkingUpdate?: boolean;
+  updateCheckNotice?: { ok: boolean; text: string } | null;
+  onCheckForUpdate?: () => void;
 }
 
 const SAMPLE_READING_SCRIPT =
@@ -76,6 +80,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
   onToggleAutoDialogue,
   theme,
   onChangeTheme,
+  checkingUpdate = false,
+  updateCheckNotice = null,
+  onCheckForUpdate,
 }) => {
   const isNeu = theme === 'light-neu';
   const [activeTab, setActiveTab] = useState<'clone' | 'apikeys'>(initialTab);
@@ -1144,14 +1151,84 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
 
         <div
           className={
-            'mt-auto pt-4 border-t text-center text-xs ' +
+            'mt-auto pt-4 border-t space-y-2.5 text-xs ' +
             (isNeu ? 'border-[#cbd5e1]/80 text-[#64748B]' : 'border-white/12 text-slate-400')
           }
         >
-          GIỌNG NÓI VIỆT · Nhà phát triển:{' '}
-          <span className={'font-semibold ' + (isNeu ? 'text-[#2456D3]' : 'text-sky-200')}>
-            Tân Nguyễn
-          </span>
+          <div className="flex items-center justify-between gap-2">
+            <span className="font-mono font-semibold tabular-nums">
+              Phiên bản{' '}
+              <span className={isNeu ? 'text-[#1E293B]' : 'text-slate-200'}>
+                v{APP_VERSION}
+              </span>
+            </span>
+
+            {onCheckForUpdate && (
+              <button
+                type="button"
+                disabled={checkingUpdate}
+                onClick={onCheckForUpdate}
+                className={
+                  'inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-semibold transition-all disabled:opacity-55 whitespace-nowrap ' +
+                  (isNeu
+                    ? 'border-white/70 bg-[#E6ECF5] text-[#2456D3] shadow-[3px_3px_6px_#c8d0e0,-3px_-3px_6px_#ffffff] hover:shadow-[2px_2px_4px_#c8d0e0,-2px_-2px_4px_#ffffff] active:shadow-[inset_2px_2px_4px_#c8d0e0,inset_-2px_-2px_4px_#ffffff]'
+                    : 'border-sky-300/35 bg-sky-500/15 hover:bg-sky-500/25 text-sky-100')
+                }
+              >
+                {checkingUpdate ? (
+                  <>
+                    <svg
+                      className="h-3 w-3 animate-spin shrink-0"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <circle
+                        className="opacity-25"
+                        cx="12"
+                        cy="12"
+                        r="10"
+                        stroke="currentColor"
+                        strokeWidth="4"
+                      />
+                      <path
+                        className="opacity-75"
+                        fill="currentColor"
+                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
+                      />
+                    </svg>
+                    <span>Đang kiểm tra...</span>
+                  </>
+                ) : (
+                  <span>Kiểm tra cập nhật</span>
+                )}
+              </button>
+            )}
+          </div>
+
+          {updateCheckNotice && (
+            <p
+              className={
+                'rounded-[10px] border px-2.5 py-1.5 text-[11px] leading-snug text-center ' +
+                (updateCheckNotice.ok
+                  ? isNeu
+                    ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
+                    : 'border-emerald-400/30 bg-emerald-500/15 text-emerald-100'
+                  : isNeu
+                    ? 'border-amber-200 bg-amber-50 text-amber-700'
+                    : 'border-amber-400/30 bg-amber-500/15 text-amber-100')
+              }
+            >
+              {updateCheckNotice.text}
+            </p>
+          )}
+
+          <div className="text-center">
+            GIỌNG NÓI VIỆT · Nhà phát triển:{' '}
+            <span className={'font-semibold ' + (isNeu ? 'text-[#2456D3]' : 'text-sky-200')}>
+              Tân Nguyễn
+            </span>
+          </div>
         </div>
       </aside>
     </div>

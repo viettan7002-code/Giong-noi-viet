@@ -27,6 +27,13 @@ import {
   saveThemePreference,
   type AppTheme,
 } from './utils/theme';
+import { UpdateModal } from './components/UpdateModal';
+import {
+  APP_VERSION,
+  DISMISSED_UPDATE_TAG_STORAGE_KEY,
+  checkForAppUpdate,
+  type ReleaseUpdateInfo,
+} from './utils/appUpdater';
 
 const ThemeContext = createContext<AppTheme>('dark');
 
@@ -704,6 +711,86 @@ export default function App() {
       }
     }
   }, []);
+
+  const [updateInfo, setUpdateInfo] = useState<ReleaseUpdateInfo | null>(null);
+  const [updateModalOpen, setUpdateModalOpen] = useState(false);
+  const [checkingUpdate, setCheckingUpdate] = useState(false);
+  const [updateCheckNotice, setUpdateCheckNotice] = useState<{ ok: boolean; text: string } | null>(
+    null
+  );
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const controller = new AbortController();
+
+    void (async () => {
+      const result = await checkForAppUpdate({ signal: controller.signal });
+      if (controller.signal.aborted) return;
+
+      if (result.status === 'update-available') {
+        let dismissedTag: string | null = null;
+        try {
+          dismissedTag = window.sessionStorage.getItem(DISMISSED_UPDATE_TAG_STORAGE_KEY);
+        } catch {
+          dismissedTag = null;
+        }
+        if (dismissedTag !== result.update.tagName) {
+          setUpdateInfo(result.update);
+          setUpdateModalOpen(true);
+        }
+      }
+    })();
+
+    return () => {
+      controller.abort();
+    };
+  }, []);
+
+  const handleCheckForUpdate = useCallback(async () => {
+    if (checkingUpdate) return;
+    setCheckingUpdate(true);
+    setUpdateCheckNotice(null);
+
+    try {
+      const result = await checkForAppUpdate();
+      if (result.status === 'update-available') {
+        setUpdateInfo(result.update);
+        setUpdateModalOpen(true);
+        setUpdateCheckNotice({
+          ok: true,
+          text: `Đã tìm thấy bản cập nhật mới v${result.update.latestVersion}.`,
+        });
+      } else if (result.status === 'up-to-date') {
+        setUpdateCheckNotice({
+          ok: true,
+          text: `Bạn đang dùng phiên bản mới nhất (v${APP_VERSION}).`,
+        });
+      } else if (result.status === 'no-release') {
+        setUpdateCheckNotice({
+          ok: true,
+          text: `Chưa có bản phát hành mới hơn v${APP_VERSION} trên GitHub Releases.`,
+        });
+      } else {
+        setUpdateCheckNotice({
+          ok: false,
+          text: result.message,
+        });
+      }
+    } finally {
+      setCheckingUpdate(false);
+    }
+  }, [checkingUpdate]);
+
+  const handleDismissUpdateModal = useCallback(() => {
+    setUpdateModalOpen(false);
+    if (updateInfo?.tagName && typeof window !== 'undefined') {
+      try {
+        window.sessionStorage.setItem(DISMISSED_UPDATE_TAG_STORAGE_KEY, updateInfo.tagName);
+      } catch {
+        // Ignore storage errors
+      }
+    }
+  }, [updateInfo]);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const audioBlobRef = useRef<Blob | null>(null);
@@ -2589,6 +2676,9 @@ export default function App() {
         onToggleAutoDialogue={setAutoDialogue}
         theme={theme}
         onChangeTheme={setTheme}
+        checkingUpdate={checkingUpdate}
+        updateCheckNotice={updateCheckNotice}
+        onCheckForUpdate={handleCheckForUpdate}
       />
 
       <HistoryModal
@@ -2598,6 +2688,14 @@ export default function App() {
         onReuseText={handleReuseHistoryText}
         onDeleteItem={handleDeleteHistoryItem}
         onClearAll={handleClearAllHistory}
+        theme={theme}
+      />
+
+      <UpdateModal
+        open={updateModalOpen}
+        update={updateInfo}
+        currentVersion={APP_VERSION}
+        onClose={handleDismissUpdateModal}
         theme={theme}
       />
     </div>
