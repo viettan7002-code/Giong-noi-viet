@@ -43,12 +43,19 @@ const Label: React.FC<{ children: React.ReactNode; htmlFor?: string }> = ({ chil
   const theme = useContext(ThemeContext);
   const isNeu = theme === 'light-neu';
   const isDarkOrange = theme === 'dark-neumorphism-orange';
+  const isCement = theme === 'cement-neumorphism';
   return (
     <label
       htmlFor={htmlFor}
       className={
         'block text-xs font-semibold tracking-wide mb-2 ' +
-        (isNeu ? 'text-[#1E293B]' : isDarkOrange ? 'text-[#F8FAFC]' : 'text-slate-200/90')
+        (isNeu
+          ? 'text-[#1E293B]'
+          : isDarkOrange
+            ? 'text-[#F8FAFC]'
+            : isCement
+              ? 'text-[#111827]'
+              : 'text-slate-200/90')
       }
     >
       {children}
@@ -64,6 +71,7 @@ const Select: React.FC<React.SelectHTMLAttributes<HTMLSelectElement>> = (props) 
   const theme = useContext(ThemeContext);
   const isNeu = theme === 'light-neu';
   const isDarkOrange = theme === 'dark-neumorphism-orange';
+  const isCement = theme === 'cement-neumorphism';
   return (
     <select
       {...props}
@@ -78,12 +86,17 @@ const Select: React.FC<React.SelectHTMLAttributes<HTMLSelectElement>> = (props) 
               "shadow-[inset_4px_4px_8px_#0b0c0f,inset_-3px_-3px_7px_#22262e] " +
               "transition-all duration-150 focus:outline-none focus:border-[rgba(249,115,22,0.8)] focus:ring-2 focus:ring-[#F97316]/35 " +
               "[&>option]:bg-[#181B20] [&>option]:text-[#F8FAFC] [&>optgroup]:bg-[#121418] [&>optgroup]:text-[#94A3B8] "
-            : "w-full rounded-[16px] border border-t-white/35 border-l-white/20 border-r-white/15 border-b-white/10 " +
-              "bg-gradient-to-b from-white/[0.12] to-white/[0.05] backdrop-blur-xl backdrop-saturate-150 " +
-              "px-4 py-2.5 text-sm text-white " +
-              "shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_8px_24px_rgba(0,0,0,0.25)] " +
-              "transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-sky-300/60 focus:border-sky-200/60 " +
-              "[&>option]:bg-slate-900 [&>option]:text-slate-100 [&>optgroup]:bg-slate-950 [&>optgroup]:text-slate-400 ") +
+            : isCement
+              ? "w-full rounded-[16px] border border-[#72777e]/35 bg-[#A1A7B0] px-4 py-2.5 text-sm text-[#111827] " +
+                "shadow-[inset_4px_4px_8px_#72777e,inset_-4px_-4px_8px_#b2b9c2] " +
+                "transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-[#DC2626]/45 " +
+                "[&>option]:bg-[#A1A7B0] [&>option]:text-[#111827] [&>optgroup]:bg-[#8E949C] [&>optgroup]:text-[#374151] "
+              : "w-full rounded-[16px] border border-t-white/35 border-l-white/20 border-r-white/15 border-b-white/10 " +
+                "bg-gradient-to-b from-white/[0.12] to-white/[0.05] backdrop-blur-xl backdrop-saturate-150 " +
+                "px-4 py-2.5 text-sm text-white " +
+                "shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_8px_24px_rgba(0,0,0,0.25)] " +
+                "transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-sky-300/60 focus:border-sky-200/60 " +
+                "[&>option]:bg-slate-900 [&>option]:text-slate-100 [&>optgroup]:bg-slate-950 [&>optgroup]:text-slate-400 ") +
         (props.className ?? "")
       }
     />
@@ -99,7 +112,8 @@ const Button: React.FC<ButtonProps> = ({ loading, variant = 'primary', className
   const theme = useContext(ThemeContext);
   const isNeu = theme === 'light-neu';
   const isDarkOrange = theme === 'dark-neumorphism-orange';
-  const isGlass = !isNeu && !isDarkOrange;
+  const isCement = theme === 'cement-neumorphism';
+  const isGlass = !isNeu && !isDarkOrange && !isCement;
   const variantStyles = isNeu
     ? variant === 'primary'
       ? "bg-[#2456D3] hover:bg-[#1e49b8] text-white border border-[#3b6ae0] " +
@@ -112,14 +126,20 @@ const Button: React.FC<ButtonProps> = ({ loading, variant = 'primary', className
           "shadow-[4px_4px_12px_#0b0c0f,-2px_-2px_8px_#22262e,0_0_14px_rgba(249,115,22,0.28)]"
         : "bg-[#181B20] hover:text-[#FB923C] text-[#F8FAFC] border border-[rgba(249,115,22,0.55)] " +
           "shadow-[5px_5px_10px_#0b0c0f,-3px_-3px_8px_#22262e,0_0_12px_rgba(249,115,22,0.14)] active:shadow-[inset_3px_3px_6px_#0b0c0f,inset_-2px_-2px_6px_#22262e]"
-      : variant === 'primary'
-        ? "bg-gradient-to-b from-sky-400/80 via-cyan-500/75 to-indigo-600/85 " +
-          "hover:from-sky-300/90 hover:via-cyan-400/85 hover:to-indigo-500/90 " +
-          "text-white border border-t-white/60 border-l-white/30 border-r-white/25 border-b-white/15 " +
-          "shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.55),inset_0_-2px_6px_rgba(8,51,68,0.4),0_16px_36px_-6px_rgba(56,189,248,0.4)]"
-        : "bg-gradient-to-b from-white/[0.16] to-white/[0.06] hover:from-white/[0.24] hover:to-white/[0.1] " +
-          "text-white/95 border border-t-white/40 border-l-white/25 border-r-white/15 border-b-white/10 " +
-          "shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_10px_28px_rgba(0,0,0,0.3)]";
+      : isCement
+        ? variant === 'primary'
+          ? "bg-[#DC2626] hover:bg-[#B91C1C] text-white border border-[#EF4444]/60 " +
+            "shadow-[5px_5px_12px_#6d7279,-4px_-4px_10px_#b2b9c2]"
+          : "bg-[#9298A0] hover:text-[#DC2626] text-[#111827] border border-[#b2b9c2]/60 " +
+            "shadow-[5px_5px_10px_#72777e,-5px_-5px_10px_#b2b9c2] active:shadow-[inset_3px_3px_6px_#72777e,inset_-3px_-3px_6px_#b2b9c2]"
+        : variant === 'primary'
+          ? "bg-gradient-to-b from-sky-400/80 via-cyan-500/75 to-indigo-600/85 " +
+            "hover:from-sky-300/90 hover:via-cyan-400/85 hover:to-indigo-500/90 " +
+            "text-white border border-t-white/60 border-l-white/30 border-r-white/25 border-b-white/15 " +
+            "shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.55),inset_0_-2px_6px_rgba(8,51,68,0.4),0_16px_36px_-6px_rgba(56,189,248,0.4)]"
+          : "bg-gradient-to-b from-white/[0.16] to-white/[0.06] hover:from-white/[0.24] hover:to-white/[0.1] " +
+            "text-white/95 border border-t-white/40 border-l-white/25 border-r-white/15 border-b-white/10 " +
+            "shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_10px_28px_rgba(0,0,0,0.3)]";
 
   return (
     <button
@@ -133,7 +153,9 @@ const Button: React.FC<ButtonProps> = ({ loading, variant = 'primary', className
           ? "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2456D3]/60 whitespace-nowrap shrink-0 "
           : isDarkOrange
             ? "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]/60 whitespace-nowrap shrink-0 "
-            : "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/70 whitespace-nowrap shrink-0 ") +
+            : isCement
+              ? "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DC2626]/60 whitespace-nowrap shrink-0 "
+              : "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/70 whitespace-nowrap shrink-0 ") +
         variantStyles +
         " " +
         (className ?? "")
@@ -174,7 +196,8 @@ const LiquidCard: React.FC<{
   const theme = useContext(ThemeContext);
   const isNeu = theme === 'light-neu';
   const isDarkOrange = theme === 'dark-neumorphism-orange';
-  const isGlass = !isNeu && !isDarkOrange;
+  const isCement = theme === 'cement-neumorphism';
+  const isGlass = !isNeu && !isDarkOrange && !isCement;
   return (
     <section
       className={
@@ -184,12 +207,15 @@ const LiquidCard: React.FC<{
           : isDarkOrange
             ? "relative overflow-hidden rounded-[24px] border border-[rgba(249,115,22,0.55)] bg-[#181B20] p-6 " +
               "shadow-[6px_6px_14px_#0b0c0f,-4px_-4px_10px_#22262e,0_0_12px_rgba(249,115,22,0.15)] flex flex-col "
-            : "relative overflow-hidden rounded-[28px] " +
-              "border border-t-white/40 border-l-white/25 border-r-white/15 border-b-white/10 " +
-              "bg-gradient-to-br from-white/[0.13] via-white/[0.06] to-white/[0.025] " +
-              "backdrop-blur-3xl backdrop-saturate-150 p-6 " +
-              "shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.36),inset_0_-1px_2px_rgba(255,255,255,0.08),0_28px_70px_-15px_rgba(0,0,0,0.65)] " +
-              "flex flex-col ") +
+            : isCement
+              ? "relative overflow-hidden rounded-[24px] border border-[#b2b9c2]/55 bg-[#9298A0] p-6 " +
+                "shadow-[7px_7px_14px_#72777e,-7px_-7px_14px_#b2b9c2] flex flex-col "
+              : "relative overflow-hidden rounded-[28px] " +
+                "border border-t-white/40 border-l-white/25 border-r-white/15 border-b-white/10 " +
+                "bg-gradient-to-br from-white/[0.13] via-white/[0.06] to-white/[0.025] " +
+                "backdrop-blur-3xl backdrop-saturate-150 p-6 " +
+                "shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.36),inset_0_-1px_2px_rgba(255,255,255,0.08),0_28px_70px_-15px_rgba(0,0,0,0.65)] " +
+                "flex flex-col ") +
         (className ?? "")
       }
     >
@@ -208,13 +234,21 @@ const LiquidCard: React.FC<{
               ? "border-[#cbd5e1]/80"
               : isDarkOrange
                 ? "border-[rgba(249,115,22,0.22)]"
-                : "border-white/12")
+                : isCement
+                  ? "border-[#72777e]/45"
+                  : "border-white/12")
           }
         >
           <h2
             className={
               "text-base font-semibold tracking-tight " +
-              (isNeu ? "text-[#1E293B]" : isDarkOrange ? "text-[#F8FAFC]" : "text-white")
+              (isNeu
+                ? "text-[#1E293B]"
+                : isDarkOrange
+                  ? "text-[#F8FAFC]"
+                  : isCement
+                    ? "text-[#111827]"
+                    : "text-white")
             }
           >
             {title}
@@ -224,7 +258,13 @@ const LiquidCard: React.FC<{
               <p
                 className={
                   "text-xs font-mono tabular-nums " +
-                  (isNeu ? "text-[#64748B]" : isDarkOrange ? "text-[#94A3B8]" : "text-sky-100/75")
+                  (isNeu
+                    ? "text-[#64748B]"
+                    : isDarkOrange
+                      ? "text-[#94A3B8]"
+                      : isCement
+                        ? "text-[#374151]"
+                        : "text-sky-100/75")
                 }
               >
                 {desc}
@@ -516,7 +556,8 @@ export default function App() {
   const [theme, setTheme] = useState<AppTheme>(() => loadSavedTheme());
   const isNeu = theme === 'light-neu';
   const isDarkOrange = theme === 'dark-neumorphism-orange';
-  const isGlass = !isNeu && !isDarkOrange;
+  const isCement = theme === 'cement-neumorphism';
+  const isGlass = !isNeu && !isDarkOrange && !isCement;
 
   useEffect(() => {
     saveThemePreference(theme);
@@ -1536,7 +1577,9 @@ export default function App() {
             ? 'relative min-h-screen overflow-x-hidden bg-[#E6ECF5] text-[#1E293B] font-sans [color-scheme:light]'
             : isDarkOrange
               ? 'relative min-h-screen overflow-x-hidden bg-[#121418] text-[#F8FAFC] font-sans [color-scheme:dark]'
-              : 'relative min-h-screen overflow-x-hidden bg-[#050814] text-slate-100 font-sans [color-scheme:dark]'
+              : isCement
+                ? 'relative min-h-screen overflow-x-hidden bg-[#8E949C] text-[#111827] font-sans [color-scheme:light]'
+                : 'relative min-h-screen overflow-x-hidden bg-[#050814] text-slate-100 font-sans [color-scheme:dark]'
         }
       >
         {/* Fluid Refractive Caustic Backdrop for Liquid Glass (Dark Default Only) */}
@@ -1557,7 +1600,9 @@ export default function App() {
                 ? 'relative overflow-hidden rounded-[24px] border border-white/60 bg-[#E6ECF5] px-3.5 py-3 sm:px-6 sm:py-4 shadow-[8px_8px_16px_#c8d0e0,-8px_-8px_16px_#ffffff] flex items-center justify-between gap-2.5 sm:gap-4'
                 : isDarkOrange
                   ? 'relative overflow-hidden rounded-[24px] border border-[rgba(249,115,22,0.55)] bg-[#181B20] px-3.5 py-3 sm:px-6 sm:py-4 shadow-[6px_6px_14px_#0b0c0f,-4px_-4px_10px_#22262e,0_0_12px_rgba(249,115,22,0.15)] flex items-center justify-between gap-2.5 sm:gap-4'
-                  : 'relative overflow-hidden rounded-[28px] border border-t-white/45 border-l-white/25 border-r-white/15 border-b-white/10 bg-gradient-to-br from-white/[0.14] via-white/[0.06] to-white/[0.02] backdrop-blur-3xl backdrop-saturate-150 px-3.5 py-3 sm:px-6 sm:py-4 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.42),0_20px_50px_-15px_rgba(0,0,0,0.6)] flex items-center justify-between gap-2.5 sm:gap-4'
+                  : isCement
+                    ? 'relative overflow-hidden rounded-[24px] border border-[#b2b9c2]/55 bg-[#9298A0] px-3.5 py-3 sm:px-6 sm:py-4 shadow-[7px_7px_14px_#72777e,-7px_-7px_14px_#b2b9c2] flex items-center justify-between gap-2.5 sm:gap-4'
+                    : 'relative overflow-hidden rounded-[28px] border border-t-white/45 border-l-white/25 border-r-white/15 border-b-white/10 bg-gradient-to-br from-white/[0.14] via-white/[0.06] to-white/[0.02] backdrop-blur-3xl backdrop-saturate-150 px-3.5 py-3 sm:px-6 sm:py-4 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.42),0_20px_50px_-15px_rgba(0,0,0,0.6)] flex items-center justify-between gap-2.5 sm:gap-4'
             }
           >
             {isGlass && (
@@ -1573,7 +1618,9 @@ export default function App() {
                     ? 'rounded-[20px] sm:rounded-[24px] border border-white/80 bg-[#E6ECF5] p-1 sm:p-1.5 shadow-[5px_5px_10px_#c8d0e0,-5px_-5px_10px_#ffffff] shrink-0'
                     : isDarkOrange
                       ? 'rounded-[20px] sm:rounded-[24px] border border-[rgba(249,115,22,0.55)] bg-[#14161B] p-1 sm:p-1.5 shadow-[4px_4px_10px_#0b0c0f,-3px_-3px_8px_#22262e,0_0_12px_rgba(249,115,22,0.18)] shrink-0'
-                      : 'rounded-[20px] sm:rounded-[24px] border border-t-white/55 border-white/25 bg-white/10 p-1 sm:p-1.5 shadow-[0_14px_34px_rgba(14,165,233,0.42)] shrink-0'
+                      : isCement
+                        ? 'rounded-[20px] sm:rounded-[24px] border border-[#b2b9c2]/60 bg-[#9298A0] p-1 sm:p-1.5 shadow-[5px_5px_10px_#72777e,-5px_-5px_10px_#b2b9c2] shrink-0'
+                        : 'rounded-[20px] sm:rounded-[24px] border border-t-white/55 border-white/25 bg-white/10 p-1 sm:p-1.5 shadow-[0_14px_34px_rgba(14,165,233,0.42)] shrink-0'
                 }
               >
                 <img
@@ -1588,7 +1635,9 @@ export default function App() {
                     ? 'text-[17px] sm:text-4xl font-extrabold tracking-tight text-[#1E293B] leading-tight truncate'
                     : isDarkOrange
                       ? 'text-[17px] sm:text-4xl font-extrabold tracking-tight text-[#F8FAFC] leading-tight truncate'
-                      : 'text-[17px] sm:text-4xl font-extrabold tracking-tight text-white drop-shadow-[0_2px_14px_rgba(0,0,0,0.35)] leading-tight truncate'
+                      : isCement
+                        ? 'text-[17px] sm:text-4xl font-extrabold tracking-tight text-[#111827] leading-tight truncate'
+                        : 'text-[17px] sm:text-4xl font-extrabold tracking-tight text-white drop-shadow-[0_2px_14px_rgba(0,0,0,0.35)] leading-tight truncate'
                 }
               >
                 GIỌNG NÓI VIỆT
@@ -1606,13 +1655,15 @@ export default function App() {
                     ? 'relative inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[18px] border border-white/70 bg-[#E6ECF5] px-2.5 py-2 sm:px-3.5 sm:py-2.5 text-xs sm:text-sm font-semibold text-[#1E293B] shadow-[5px_5px_10px_#c8d0e0,-5px_-5px_10px_#ffffff] hover:shadow-[3px_3px_6px_#c8d0e0,-3px_-3px_6px_#ffffff] active:shadow-[inset_3px_3px_6px_#c8d0e0,inset_-3px_-3px_6px_#ffffff] transition-all whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2456D3]/50'
                     : isDarkOrange
                       ? 'relative inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[18px] border border-[rgba(249,115,22,0.55)] bg-[#181B20] px-2.5 py-2 sm:px-3.5 sm:py-2.5 text-xs sm:text-sm font-semibold text-[#F8FAFC] shadow-[5px_5px_10px_#0b0c0f,-3px_-3px_8px_#22262e,0_0_10px_rgba(249,115,22,0.14)] hover:text-[#FB923C] active:shadow-[inset_3px_3px_6px_#0b0c0f,inset_-2px_-2px_6px_#22262e] transition-all whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]/60'
-                      : 'relative inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[18px] border border-t-white/45 border-white/20 bg-gradient-to-b from-white/[0.16] to-white/[0.06] hover:from-white/[0.25] hover:to-white/[0.12] px-2.5 py-2 sm:px-3.5 sm:py-2.5 text-xs sm:text-sm font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_10px_24px_rgba(0,0,0,0.35)] transition-all active:scale-95 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/70'
+                      : isCement
+                        ? 'relative inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[18px] border border-[#b2b9c2]/60 bg-[#9298A0] px-2.5 py-2 sm:px-3.5 sm:py-2.5 text-xs sm:text-sm font-semibold text-[#111827] shadow-[5px_5px_10px_#72777e,-5px_-5px_10px_#b2b9c2] hover:text-[#DC2626] active:shadow-[inset_3px_3px_6px_#72777e,inset_-3px_-3px_6px_#b2b9c2] transition-all whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DC2626]/55'
+                        : 'relative inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[18px] border border-t-white/45 border-white/20 bg-gradient-to-b from-white/[0.16] to-white/[0.06] hover:from-white/[0.25] hover:to-white/[0.12] px-2.5 py-2 sm:px-3.5 sm:py-2.5 text-xs sm:text-sm font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_10px_24px_rgba(0,0,0,0.35)] transition-all active:scale-95 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/70'
                 }
               >
                 <svg
                   className={
                     'h-4 w-4 sm:h-[18px] sm:w-[18px] shrink-0 ' +
-                    (isNeu ? 'text-[#2456D3]' : isDarkOrange ? 'text-[#FB923C]' : 'text-sky-200')
+                    (isNeu ? 'text-[#2456D3]' : isDarkOrange ? 'text-[#FB923C]' : isCement ? 'text-[#DC2626]' : 'text-sky-200')
                   }
                   fill="none"
                   viewBox="0 0 24 24"
@@ -1630,7 +1681,7 @@ export default function App() {
                 <span
                   className={
                     'font-mono tabular-nums ' +
-                    (isNeu ? 'text-[#2456D3]' : isDarkOrange ? 'text-[#FB923C]' : 'text-sky-200/95')
+                    (isNeu ? 'text-[#2456D3]' : isDarkOrange ? 'text-[#FB923C]' : isCement ? 'text-[#DC2626]' : 'text-sky-200/95')
                   }
                 >
                   ({historyItems.length})
@@ -1650,7 +1701,9 @@ export default function App() {
                     ? 'relative inline-flex min-h-[44px] items-center justify-center rounded-[18px] border border-white/70 bg-[#E6ECF5] p-2.5 sm:p-3 text-[#1E293B] shadow-[5px_5px_10px_#c8d0e0,-5px_-5px_10px_#ffffff] hover:shadow-[3px_3px_6px_#c8d0e0,-3px_-3px_6px_#ffffff] active:shadow-[inset_3px_3px_6px_#c8d0e0,inset_-3px_-3px_6px_#ffffff] transition-all shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2456D3]/50'
                     : isDarkOrange
                       ? 'relative inline-flex min-h-[44px] items-center justify-center rounded-[18px] border border-[rgba(249,115,22,0.55)] bg-[#181B20] p-2.5 sm:p-3 text-[#F8FAFC] shadow-[5px_5px_10px_#0b0c0f,-3px_-3px_8px_#22262e,0_0_10px_rgba(249,115,22,0.14)] hover:text-[#FB923C] active:shadow-[inset_3px_3px_6px_#0b0c0f,inset_-2px_-2px_6px_#22262e] transition-all shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]/60'
-                      : 'relative inline-flex min-h-[44px] items-center justify-center rounded-[18px] border border-t-white/45 border-white/20 bg-gradient-to-b from-white/[0.16] to-white/[0.06] hover:from-white/[0.25] hover:to-white/[0.12] p-2.5 sm:p-3 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_10px_24px_rgba(0,0,0,0.35)] transition-all active:scale-95 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/70'
+                      : isCement
+                        ? 'relative inline-flex min-h-[44px] items-center justify-center rounded-[18px] border border-[#b2b9c2]/60 bg-[#9298A0] p-2.5 sm:p-3 text-[#111827] shadow-[5px_5px_10px_#72777e,-5px_-5px_10px_#b2b9c2] hover:text-[#DC2626] active:shadow-[inset_3px_3px_6px_#72777e,inset_-3px_-3px_6px_#b2b9c2] transition-all shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DC2626]/55'
+                        : 'relative inline-flex min-h-[44px] items-center justify-center rounded-[18px] border border-t-white/45 border-white/20 bg-gradient-to-b from-white/[0.16] to-white/[0.06] hover:from-white/[0.25] hover:to-white/[0.12] p-2.5 sm:p-3 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_10px_24px_rgba(0,0,0,0.35)] transition-all active:scale-95 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/70'
                 }
               >
                 <svg
@@ -1668,7 +1721,7 @@ export default function App() {
                     aria-hidden="true"
                     className={
                       'absolute -top-1 -right-1 h-3 w-3 rounded-full bg-emerald-400 ring-2 ' +
-                      (isNeu ? 'ring-[#E6ECF5]' : isDarkOrange ? 'ring-[#181B20]' : 'ring-[#091229]')
+                      (isNeu ? 'ring-[#E6ECF5]' : isDarkOrange ? 'ring-[#181B20]' : isCement ? 'ring-[#9298A0]' : 'ring-[#091229]')
                     }
                   />
                 )}
@@ -1702,7 +1755,9 @@ export default function App() {
                       ? 'grid grid-cols-4 gap-1 rounded-[16px] border border-white/40 bg-[#E6ECF5] p-1 shadow-[inset_4px_4px_8px_#c8d0e0,inset_-4px_-4px_8px_#ffffff]'
                       : isDarkOrange
                         ? 'grid grid-cols-4 gap-1 rounded-[16px] border border-[rgba(249,115,22,0.3)] bg-[#14161B] p-1 shadow-[inset_4px_4px_8px_#0b0c0f,inset_-3px_-3px_7px_#22262e]'
-                        : 'grid grid-cols-4 gap-1 rounded-[16px] border border-white/15 bg-black/25 p-1 shadow-[inset_0_2px_6px_rgba(0,0,0,0.4)]'
+                        : isCement
+                          ? 'grid grid-cols-4 gap-1 rounded-[16px] border border-[#72777e]/35 bg-[#A1A7B0] p-1 shadow-[inset_4px_4px_8px_#72777e,inset_-4px_-4px_8px_#b2b9c2]'
+                          : 'grid grid-cols-4 gap-1 rounded-[16px] border border-white/15 bg-black/25 p-1 shadow-[inset_0_2px_6px_rgba(0,0,0,0.4)]'
                   }
                 >
                   {VOICE_FILTERS.map((f) => {
@@ -1726,10 +1781,15 @@ export default function App() {
                                 (active
                                   ? "bg-[linear-gradient(135deg,#F97316,#EA580C)] text-white font-bold border border-[#FDBA74]/60 shadow-[3px_3px_8px_#0b0c0f,-2px_-2px_6px_#22262e,0_0_10px_rgba(249,115,22,0.28)]"
                                   : "text-[#94A3B8] hover:text-[#F8FAFC]")
-                              : "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/60 " +
-                                (active
-                                  ? "bg-gradient-to-b from-white/30 to-white/12 text-white border border-t-white/45 border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_4px_14px_rgba(0,0,0,0.3)]"
-                                  : "text-slate-300/80 hover:text-white hover:bg-white/[0.06]"))
+                              : isCement
+                                ? "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DC2626]/55 " +
+                                  (active
+                                    ? "bg-[#DC2626] text-white font-bold border border-[#EF4444]/60 shadow-[3px_3px_8px_#6d7279,-2px_-2px_6px_#b2b9c2]"
+                                    : "text-[#374151] hover:text-[#111827]")
+                                : "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/60 " +
+                                  (active
+                                    ? "bg-gradient-to-b from-white/30 to-white/12 text-white border border-t-white/45 border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_4px_14px_rgba(0,0,0,0.3)]"
+                                    : "text-slate-300/80 hover:text-white hover:bg-white/[0.06]"))
                         }
                       >
                         {f.label}
@@ -1745,7 +1805,13 @@ export default function App() {
                     htmlFor="voice-select"
                     className={
                       'text-xs font-semibold tracking-wide ' +
-                      (isNeu ? 'text-[#1E293B]' : isDarkOrange ? 'text-[#F8FAFC]' : 'text-slate-200/90')
+                      (isNeu
+                        ? 'text-[#1E293B]'
+                        : isDarkOrange
+                          ? 'text-[#F8FAFC]'
+                          : isCement
+                            ? 'text-[#111827]'
+                            : 'text-slate-200/90')
                     }
                   >
                     Giọng đọc ({filteredVoices.length + clonedVoices.length})
@@ -1759,7 +1825,9 @@ export default function App() {
                         ? 'text-[#2456D3] hover:text-[#1e49b8]'
                         : isDarkOrange
                           ? 'text-[#FB923C] hover:text-[#FDBA74]'
-                          : 'text-sky-300 hover:text-sky-200')
+                          : isCement
+                            ? 'text-[#DC2626] hover:text-[#991B1B]'
+                            : 'text-sky-300 hover:text-sky-200')
                     }
                   >
                     + Thu giọng của tôi
@@ -1826,13 +1894,15 @@ export default function App() {
                         ? 'mt-3 rounded-[16px] border border-white/50 bg-[#E6ECF5] px-4 py-3 shadow-[inset_3px_3px_6px_#c8d0e0,inset_-3px_-3px_6px_#ffffff]'
                         : isDarkOrange
                           ? 'mt-3 rounded-[16px] border border-[rgba(249,115,22,0.3)] bg-[#14161B] px-4 py-3 shadow-[inset_4px_4px_8px_#0b0c0f,inset_-3px_-3px_7px_#22262e]'
-                          : 'mt-3 rounded-[16px] border border-t-white/25 border-white/10 bg-white/[0.06] backdrop-blur-xl px-4 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]'
+                          : isCement
+                            ? 'mt-3 rounded-[16px] border border-[#72777e]/35 bg-[#A1A7B0] px-4 py-3 shadow-[inset_4px_4px_8px_#72777e,inset_-4px_-4px_8px_#b2b9c2]'
+                            : 'mt-3 rounded-[16px] border border-t-white/25 border-white/10 bg-white/[0.06] backdrop-blur-xl px-4 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]'
                     }
                   >
                     <div
                       className={
                         'text-[11px] font-semibold tracking-wide mb-1 ' +
-                        (isNeu ? 'text-[#2456D3]' : isDarkOrange ? 'text-[#FB923C]' : 'text-sky-300')
+                        (isNeu ? 'text-[#2456D3]' : isDarkOrange ? 'text-[#FB923C]' : isCement ? 'text-[#DC2626]' : 'text-sky-300')
                       }
                     >
                       Phong cách phù hợp
@@ -1840,7 +1910,7 @@ export default function App() {
                     <p
                       className={
                         'text-sm leading-snug ' +
-                        (isNeu ? 'text-[#1E293B]' : isDarkOrange ? 'text-[#F8FAFC]' : 'text-slate-100/95')
+                        (isNeu ? 'text-[#1E293B]' : isDarkOrange ? 'text-[#F8FAFC]' : isCement ? 'text-[#111827]' : 'text-slate-100/95')
                       }
                     >
                       {selectedVoice.description}
@@ -1856,7 +1926,9 @@ export default function App() {
                     ? 'border-[#cbd5e1]/80'
                     : isDarkOrange
                       ? 'border-[rgba(249,115,22,0.22)]'
-                      : 'border-white/12')
+                      : isCement
+                        ? 'border-[#72777e]/45'
+                        : 'border-white/12')
                 }
               >
                 <Field>
@@ -1865,7 +1937,7 @@ export default function App() {
                     <span
                       className={
                         'font-mono tabular-nums ' +
-                        (isNeu ? 'text-[#2456D3]' : isDarkOrange ? 'text-[#FB923C]' : 'text-sky-300')
+                        (isNeu ? 'text-[#2456D3]' : isDarkOrange ? 'text-[#FB923C]' : isCement ? 'text-[#DC2626]' : 'text-sky-300')
                       }
                     >
                       {speed.toFixed(1)}x
@@ -1885,7 +1957,9 @@ export default function App() {
                         ? 'bg-[#cfd8e6] accent-[#2456D3]'
                         : isDarkOrange
                           ? 'bg-[#0f1115] accent-[#F97316]'
-                          : 'bg-white/15 accent-sky-400')
+                          : isCement
+                            ? 'bg-[#72777e]/50 accent-[#DC2626]'
+                            : 'bg-white/15 accent-sky-400')
                     }
                   />
                 </Field>
@@ -1895,7 +1969,7 @@ export default function App() {
                     <span
                       className={
                         'font-mono tabular-nums ' +
-                        (isNeu ? 'text-[#2456D3]' : isDarkOrange ? 'text-[#FB923C]' : 'text-sky-300')
+                        (isNeu ? 'text-[#2456D3]' : isDarkOrange ? 'text-[#FB923C]' : isCement ? 'text-[#DC2626]' : 'text-sky-300')
                       }
                     >
                       {pitch > 0 ? `+${pitch}` : pitch}
@@ -1915,7 +1989,9 @@ export default function App() {
                         ? 'bg-[#cfd8e6] accent-[#2456D3]'
                         : isDarkOrange
                           ? 'bg-[#0f1115] accent-[#F97316]'
-                          : 'bg-white/15 accent-sky-400')
+                          : isCement
+                            ? 'bg-[#72777e]/50 accent-[#DC2626]'
+                            : 'bg-white/15 accent-sky-400')
                     }
                   />
                 </Field>
@@ -1934,13 +2010,15 @@ export default function App() {
                         ? 'w-full text-left p-3.5 rounded-[18px] border border-white/60 bg-[#E6ECF5] shadow-[5px_5px_10px_#c8d0e0,-5px_-5px_10px_#ffffff] hover:shadow-[3px_3px_6px_#c8d0e0,-3px_-3px_6px_#ffffff] active:shadow-[inset_3px_3px_6px_#c8d0e0,inset_-3px_-3px_6px_#ffffff] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2456D3]/50'
                         : isDarkOrange
                           ? 'w-full text-left p-3.5 rounded-[18px] border border-[rgba(249,115,22,0.5)] bg-[#181B20] shadow-[5px_5px_10px_#0b0c0f,-3px_-3px_8px_#22262e,0_0_10px_rgba(249,115,22,0.12)] hover:border-[rgba(249,115,22,0.85)] active:shadow-[inset_3px_3px_6px_#0b0c0f,inset_-2px_-2px_6px_#22262e] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]/60'
-                          : 'w-full text-left p-3.5 rounded-[18px] border border-t-white/25 border-white/12 bg-gradient-to-br from-white/[0.09] to-white/[0.03] hover:from-white/[0.16] hover:to-white/[0.06] hover:border-t-white/45 transition-all duration-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/60'
+                          : isCement
+                            ? 'w-full text-left p-3.5 rounded-[18px] border border-[#b2b9c2]/55 bg-[#9298A0] shadow-[5px_5px_10px_#72777e,-5px_-5px_10px_#b2b9c2] hover:border-[#DC2626]/65 active:shadow-[inset_3px_3px_6px_#72777e,inset_-3px_-3px_6px_#b2b9c2] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DC2626]/55'
+                            : 'w-full text-left p-3.5 rounded-[18px] border border-t-white/25 border-white/12 bg-gradient-to-br from-white/[0.09] to-white/[0.03] hover:from-white/[0.16] hover:to-white/[0.06] hover:border-t-white/45 transition-all duration-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/60'
                     }
                   >
                     <div
                       className={
                         'font-semibold text-xs mb-1 ' +
-                        (isNeu ? 'text-[#2456D3]' : isDarkOrange ? 'text-[#FB923C]' : 'text-sky-300')
+                        (isNeu ? 'text-[#2456D3]' : isDarkOrange ? 'text-[#FB923C]' : isCement ? 'text-[#DC2626]' : 'text-sky-300')
                       }
                     >
                       {p.name}
@@ -1948,7 +2026,7 @@ export default function App() {
                     <div
                       className={
                         'text-xs line-clamp-2 leading-relaxed ' +
-                        (isNeu ? 'text-[#64748B]' : isDarkOrange ? 'text-[#94A3B8]' : 'text-slate-200/80')
+                        (isNeu ? 'text-[#64748B]' : isDarkOrange ? 'text-[#94A3B8]' : isCement ? 'text-[#374151]' : 'text-slate-200/80')
                       }
                     >
                       "{p.text}"
@@ -1975,7 +2053,9 @@ export default function App() {
                         ? 'text-[#64748B] hover:text-[#1E293B] focus-visible:ring-[#2456D3]/50'
                         : isDarkOrange
                           ? 'text-[#94A3B8] hover:text-[#FB923C] focus-visible:ring-[#F97316]/60'
-                          : 'text-slate-300 hover:text-white focus-visible:ring-sky-300/60')
+                          : isCement
+                            ? 'text-[#374151] hover:text-[#DC2626] focus-visible:ring-[#DC2626]/55'
+                            : 'text-slate-300 hover:text-white focus-visible:ring-sky-300/60')
                     }
                   >
                     Xóa
@@ -1991,7 +2071,9 @@ export default function App() {
                     ? 'w-full flex-grow min-h-[360px] lg:min-h-[410px] resize-none rounded-[20px] border border-white/50 bg-[#E6ECF5] p-6 text-base sm:text-lg leading-relaxed text-[#1E293B] placeholder:text-[#64748B]/75 shadow-[inset_6px_6px_12px_#c8d0e0,inset_-6px_-6px_12px_#ffffff] outline-none transition-all duration-150 focus:ring-2 focus:ring-[#2456D3]/45'
                     : isDarkOrange
                       ? 'w-full flex-grow min-h-[360px] lg:min-h-[410px] resize-none rounded-[20px] border border-[rgba(249,115,22,0.3)] bg-[#14161B] p-6 text-base sm:text-lg leading-relaxed text-[#F8FAFC] placeholder:text-[#94A3B8]/65 shadow-[inset_4px_4px_8px_#0b0c0f,inset_-3px_-3px_7px_#22262e] outline-none transition-all duration-150 focus:border-[rgba(249,115,22,0.8)] focus:ring-2 focus:ring-[#F97316]/35'
-                      : 'w-full flex-grow min-h-[360px] lg:min-h-[410px] resize-none rounded-[20px] border border-t-white/20 border-white/12 bg-slate-950/35 backdrop-blur-xl p-6 text-base sm:text-lg leading-relaxed text-white placeholder:text-slate-300/55 shadow-[inset_0_3px_18px_rgba(0,0,0,0.42),inset_0_-1px_0_rgba(255,255,255,0.12)] outline-none transition-all duration-150 focus:ring-2 focus:ring-sky-300/50 focus:border-sky-200/50'
+                      : isCement
+                        ? 'w-full flex-grow min-h-[360px] lg:min-h-[410px] resize-none rounded-[20px] border border-[#72777e]/35 bg-[#A1A7B0] p-6 text-base sm:text-lg leading-relaxed text-[#111827] placeholder:text-[#374151]/80 shadow-[inset_6px_6px_12px_#72777e,inset_-6px_-6px_12px_#b2b9c2] outline-none transition-all duration-150 focus:ring-2 focus:ring-[#DC2626]/45'
+                        : 'w-full flex-grow min-h-[360px] lg:min-h-[410px] resize-none rounded-[20px] border border-t-white/20 border-white/12 bg-slate-950/35 backdrop-blur-xl p-6 text-base sm:text-lg leading-relaxed text-white placeholder:text-slate-300/55 shadow-[inset_0_3px_18px_rgba(0,0,0,0.42),inset_0_-1px_0_rgba(255,255,255,0.12)] outline-none transition-all duration-150 focus:ring-2 focus:ring-sky-300/50 focus:border-sky-200/50'
                 }
                 placeholder="Nhập nội dung kịch bản phim, tin tức hoặc lời kể chuyện tại đây..."
                 value={text}
@@ -2014,14 +2096,18 @@ export default function App() {
                         ? "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2456D3]/60 whitespace-nowrap shrink-0 "
                         : isDarkOrange
                           ? "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]/60 whitespace-nowrap shrink-0 "
-                          : "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/70 whitespace-nowrap shrink-0 ") +
+                          : isCement
+                            ? "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DC2626]/60 whitespace-nowrap shrink-0 "
+                            : "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/70 whitespace-nowrap shrink-0 ") +
                       (isRecording
                         ? "bg-gradient-to-b from-rose-500/80 to-red-600/85 text-white border border-t-rose-200/60 border-rose-300/35 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.45),0_10px_28px_rgba(244,63,94,0.35)]"
                         : isNeu
                           ? "bg-[#E6ECF5] text-[#1E293B] border border-white/70 shadow-[5px_5px_10px_#c8d0e0,-5px_-5px_10px_#ffffff] hover:shadow-[3px_3px_6px_#c8d0e0,-3px_-3px_6px_#ffffff]"
                           : isDarkOrange
                             ? "bg-[#181B20] text-[#F8FAFC] border border-[rgba(249,115,22,0.55)] shadow-[5px_5px_10px_#0b0c0f,-3px_-3px_8px_#22262e,0_0_10px_rgba(249,115,22,0.14)] hover:text-[#FB923C]"
-                            : "bg-gradient-to-b from-white/[0.15] to-white/[0.05] hover:from-white/[0.22] hover:to-white/[0.09] text-white/95 border border-t-white/40 border-l-white/25 border-r-white/15 border-b-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.32),0_8px_22px_rgba(0,0,0,0.28)]")
+                            : isCement
+                              ? "bg-[#9298A0] text-[#111827] border border-[#b2b9c2]/60 shadow-[5px_5px_10px_#72777e,-5px_-5px_10px_#b2b9c2] hover:text-[#DC2626] active:shadow-[inset_3px_3px_6px_#72777e,inset_-3px_-3px_6px_#b2b9c2]"
+                              : "bg-gradient-to-b from-white/[0.15] to-white/[0.05] hover:from-white/[0.22] hover:to-white/[0.09] text-white/95 border border-t-white/40 border-l-white/25 border-r-white/15 border-b-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.32),0_8px_22px_rgba(0,0,0,0.28)]")
                     }
                   >
                     {transcribing ? (
@@ -2029,7 +2115,7 @@ export default function App() {
                         <svg
                           className={
                             'animate-spin h-4 w-4 shrink-0 ' +
-                            (isNeu ? 'text-[#2456D3]' : isDarkOrange ? 'text-[#FB923C]' : 'text-sky-200')
+                            (isNeu ? 'text-[#2456D3]' : isDarkOrange ? 'text-[#FB923C]' : isCement ? 'text-[#DC2626]' : 'text-sky-200')
                           }
                           xmlns="http://www.w3.org/2000/svg"
                           fill="none"
@@ -2068,7 +2154,7 @@ export default function App() {
                         <svg
                           className={
                             'h-4 w-4 shrink-0 ' +
-                            (isNeu ? 'text-[#2456D3]' : isDarkOrange ? 'text-[#FB923C]' : 'text-sky-300')
+                            (isNeu ? 'text-[#2456D3]' : isDarkOrange ? 'text-[#FB923C]' : isCement ? 'text-[#DC2626]' : 'text-sky-300')
                           }
                           xmlns="http://www.w3.org/2000/svg"
                           viewBox="0 0 20 20"
@@ -2095,7 +2181,9 @@ export default function App() {
                       "transition-all duration-150 hover:scale-[1.015] active:scale-[0.98] disabled:opacity-45 disabled:pointer-events-none " +
                       (isDarkOrange
                         ? "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]/60 whitespace-nowrap shrink-0 "
-                        : "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300/70 whitespace-nowrap shrink-0 ") +
+                        : isCement
+                          ? "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DC2626]/60 whitespace-nowrap shrink-0 "
+                          : "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300/70 whitespace-nowrap shrink-0 ") +
                       (liveStatus === 'active'
                         ? "bg-gradient-to-b from-emerald-400/80 to-teal-600/85 text-white border border-t-emerald-100/65 border-emerald-300/40 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.5),0_10px_28px_rgba(16,185,129,0.35)]"
                         : liveStatus === 'connecting'
@@ -2103,12 +2191,16 @@ export default function App() {
                           ? "bg-[#2456D3] text-white border border-[#3b6ae0] shadow-[5px_5px_12px_#b8c2d4,-4px_-4px_10px_#ffffff]"
                           : isDarkOrange
                             ? "bg-[linear-gradient(135deg,#F97316,#EA580C)] text-white border border-[#FDBA74]/60 shadow-[4px_4px_12px_#0b0c0f,-2px_-2px_8px_#22262e,0_0_12px_rgba(249,115,22,0.28)]"
-                            : "bg-gradient-to-b from-sky-400/45 to-indigo-500/45 text-white border border-t-white/45 border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]"
+                            : isCement
+                              ? "bg-[#DC2626] text-white border border-[#EF4444]/60 shadow-[5px_5px_12px_#6d7279,-4px_-4px_10px_#b2b9c2]"
+                              : "bg-gradient-to-b from-sky-400/45 to-indigo-500/45 text-white border border-t-white/45 border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]"
                         : isNeu
                           ? "bg-[#E6ECF5] text-[#1E293B] border border-white/70 shadow-[5px_5px_10px_#c8d0e0,-5px_-5px_10px_#ffffff] hover:shadow-[3px_3px_6px_#c8d0e0,-3px_-3px_6px_#ffffff]"
                           : isDarkOrange
                             ? "bg-[#181B20] text-[#F8FAFC] border border-[rgba(249,115,22,0.55)] shadow-[5px_5px_10px_#0b0c0f,-3px_-3px_8px_#22262e,0_0_10px_rgba(249,115,22,0.14)] hover:text-[#FB923C]"
-                            : "bg-gradient-to-b from-cyan-400/25 via-sky-500/20 to-indigo-500/25 hover:from-cyan-400/35 hover:to-indigo-500/35 text-white border border-t-cyan-200/50 border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.38),0_8px_24px_rgba(56,189,248,0.2)]")
+                            : isCement
+                              ? "bg-[#9298A0] text-[#111827] border border-[#b2b9c2]/60 shadow-[5px_5px_10px_#72777e,-5px_-5px_10px_#b2b9c2] hover:text-[#DC2626] active:shadow-[inset_3px_3px_6px_#72777e,inset_-3px_-3px_6px_#b2b9c2]"
+                              : "bg-gradient-to-b from-cyan-400/25 via-sky-500/20 to-indigo-500/25 hover:from-cyan-400/35 hover:to-indigo-500/35 text-white border border-t-cyan-200/50 border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.38),0_8px_24px_rgba(56,189,248,0.2)]")
                     }
                   >
                     {liveStatus === 'connecting' ? (
@@ -2152,7 +2244,7 @@ export default function App() {
                         <svg
                           className={
                             'h-4 w-4 shrink-0 ' +
-                            (isNeu ? 'text-emerald-600' : isDarkOrange ? 'text-[#FB923C]' : 'text-emerald-300')
+                            (isNeu ? 'text-emerald-600' : isDarkOrange ? 'text-[#FB923C]' : isCement ? 'text-[#DC2626]' : 'text-emerald-300')
                           }
                           xmlns="http://www.w3.org/2000/svg"
                           viewBox="0 0 20 20"
@@ -2177,7 +2269,9 @@ export default function App() {
                         "transition-all duration-150 whitespace-nowrap shrink-0 " +
                         (isDarkOrange
                           ? "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]/60 "
-                          : "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/70 ") +
+                          : isCement
+                            ? "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DC2626]/60 "
+                            : "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/70 ") +
                         (isNeu
                           ? liveMuted
                             ? "border border-amber-300 bg-amber-100 text-amber-800 shadow-[4px_4px_8px_#c8d0e0,-4px_-4px_8px_#ffffff]"
@@ -2186,9 +2280,13 @@ export default function App() {
                             ? liveMuted
                               ? "border border-amber-500/60 bg-amber-950/60 text-amber-200 shadow-[4px_4px_8px_#0b0c0f,-2px_-2px_6px_#22262e]"
                               : "border border-[rgba(249,115,22,0.55)] bg-[#181B20] text-[#F8FAFC] shadow-[4px_4px_8px_#0b0c0f,-2px_-2px_6px_#22262e]"
-                            : liveMuted
-                              ? "backdrop-blur-2xl border border-amber-300/45 bg-amber-500/25 text-amber-100"
-                              : "backdrop-blur-2xl border border-white/20 bg-white/[0.08] hover:bg-white/[0.15] text-slate-100")
+                            : isCement
+                              ? liveMuted
+                                ? "border border-[#DC2626]/60 bg-[#DC2626] text-white shadow-[4px_4px_8px_#6d7279,-3px_-3px_6px_#b2b9c2]"
+                                : "border border-[#b2b9c2]/60 bg-[#9298A0] text-[#111827] shadow-[4px_4px_8px_#72777e,-4px_-4px_8px_#b2b9c2]"
+                              : liveMuted
+                                ? "backdrop-blur-2xl border border-amber-300/45 bg-amber-500/25 text-amber-100"
+                                : "backdrop-blur-2xl border border-white/20 bg-white/[0.08] hover:bg-white/[0.15] text-slate-100")
                       }
                     >
                       <span>{liveMuted ? 'Bật mic' : 'Tắt mic'}</span>
@@ -2196,7 +2294,7 @@ export default function App() {
                   )}
                 </div>
 
-                <span className={'text-xs ' + (isNeu ? 'text-[#64748B]' : isDarkOrange ? 'text-[#94A3B8]' : 'text-slate-300/75')}>
+                <span className={'text-xs ' + (isNeu ? 'text-[#64748B]' : isDarkOrange ? 'text-[#94A3B8]' : isCement ? 'text-[#374151]' : 'text-slate-300/75')}>
                   {liveStatus === 'active'
                     ? liveMuted
                       ? 'Micro đang tạm tắt — nhấn Bật mic để nói tiếp'
@@ -2220,12 +2318,14 @@ export default function App() {
                       ? 'mt-3 rounded-[18px] border border-white/50 bg-[#E6ECF5] p-3.5 shadow-[inset_4px_4px_8px_#c8d0e0,inset_-4px_-4px_8px_#ffffff] space-y-2 text-xs'
                       : isDarkOrange
                         ? 'mt-3 rounded-[18px] border border-[rgba(249,115,22,0.3)] bg-[#14161B] p-3.5 shadow-[inset_4px_4px_8px_#0b0c0f,inset_-3px_-3px_7px_#22262e] space-y-2 text-xs'
-                        : 'mt-3 rounded-[18px] border border-t-white/25 border-white/12 bg-white/[0.05] backdrop-blur-xl p-3.5 space-y-2 text-xs'
+                        : isCement
+                          ? 'mt-3 rounded-[18px] border border-[#72777e]/35 bg-[#A1A7B0] p-3.5 shadow-[inset_4px_4px_8px_#72777e,inset_-4px_-4px_8px_#b2b9c2] space-y-2 text-xs'
+                          : 'mt-3 rounded-[18px] border border-t-white/25 border-white/12 bg-white/[0.05] backdrop-blur-xl p-3.5 space-y-2 text-xs'
                   }
                 >
                   {liveUserText && (
-                    <p className={'leading-relaxed ' + (isNeu ? 'text-[#1E293B]' : isDarkOrange ? 'text-[#F8FAFC]' : 'text-slate-200/90')}>
-                      <span className={'font-semibold ' + (isNeu ? 'text-[#2456D3]' : isDarkOrange ? 'text-[#FB923C]' : 'text-sky-300')}>
+                    <p className={'leading-relaxed ' + (isNeu ? 'text-[#1E293B]' : isDarkOrange ? 'text-[#F8FAFC]' : isCement ? 'text-[#111827]' : 'text-slate-200/90')}>
+                      <span className={'font-semibold ' + (isNeu ? 'text-[#2456D3]' : isDarkOrange ? 'text-[#FB923C]' : isCement ? 'text-[#DC2626]' : 'text-sky-300')}>
                         Bạn:{' '}
                       </span>
                       {liveUserText}
@@ -2233,8 +2333,8 @@ export default function App() {
                   )}
                   {liveModelText && (
                     <div className="flex items-start justify-between gap-3">
-                      <p className={'leading-relaxed ' + (isNeu ? 'text-[#1E293B]' : isDarkOrange ? 'text-[#F8FAFC]' : 'text-slate-100')}>
-                        <span className={'font-semibold ' + (isNeu ? 'text-emerald-700' : 'text-emerald-300')}>
+                      <p className={'leading-relaxed ' + (isNeu ? 'text-[#1E293B]' : isDarkOrange ? 'text-[#F8FAFC]' : isCement ? 'text-[#111827]' : 'text-slate-100')}>
+                        <span className={'font-semibold ' + (isNeu ? 'text-emerald-700' : isCement ? 'text-[#1E293B]' : 'text-emerald-300')}>
                           AI Live:{' '}
                         </span>
                         {liveModelText}
@@ -2253,7 +2353,9 @@ export default function App() {
                             ? 'rounded-full border border-white/70 bg-[#E6ECF5] px-2.5 py-1 text-[11px] font-medium text-[#2456D3] shadow-[3px_3px_6px_#c8d0e0,-3px_-3px_6px_#ffffff] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2456D3]/50'
                             : isDarkOrange
                               ? 'rounded-full border border-[rgba(249,115,22,0.55)] bg-[#181B20] px-2.5 py-1 text-[11px] font-medium text-[#FB923C] shadow-[3px_3px_6px_#0b0c0f,-2px_-2px_5px_#22262e] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]/60'
-                              : 'rounded-full border border-white/15 bg-white/[0.08] hover:bg-white/[0.16] px-2.5 py-1 text-[11px] font-medium text-sky-200 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/60'
+                              : isCement
+                                ? 'rounded-full border border-[#b2b9c2]/60 bg-[#9298A0] px-2.5 py-1 text-[11px] font-semibold text-[#DC2626] shadow-[3px_3px_6px_#72777e,-3px_-3px_6px_#b2b9c2] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DC2626]/55'
+                                : 'rounded-full border border-white/15 bg-white/[0.08] hover:bg-white/[0.16] px-2.5 py-1 text-[11px] font-medium text-sky-200 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/60'
                         }
                       >
                         Chèn vào khung
@@ -2271,7 +2373,9 @@ export default function App() {
                     ? 'border-[#cbd5e1]/80'
                     : isDarkOrange
                       ? 'border-[rgba(249,115,22,0.22)]'
-                      : 'border-white/12')
+                      : isCement
+                        ? 'border-[#72777e]/45'
+                        : 'border-white/12')
                 }
               >
                 <div
@@ -2280,7 +2384,9 @@ export default function App() {
                       ? 'rounded-[18px] border border-white/50 bg-[#E6ECF5] px-4 py-2.5 shadow-[inset_4px_4px_8px_#c8d0e0,inset_-4px_-4px_8px_#ffffff]'
                       : isDarkOrange
                         ? 'rounded-[18px] border border-[rgba(249,115,22,0.3)] bg-[#14161B] px-4 py-2.5 shadow-[inset_4px_4px_8px_#0b0c0f,inset_-3px_-3px_7px_#22262e]'
-                        : 'rounded-[18px] border border-t-white/25 border-white/12 bg-slate-950/35 backdrop-blur-xl px-4 py-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.14)]'
+                        : isCement
+                          ? 'rounded-[18px] border border-[#72777e]/35 bg-[#A1A7B0] px-4 py-2.5 shadow-[inset_4px_4px_8px_#72777e,inset_-4px_-4px_8px_#b2b9c2]'
+                          : 'rounded-[18px] border border-t-white/25 border-white/12 bg-slate-950/35 backdrop-blur-xl px-4 py-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.14)]'
                   }
                 >
                   <div className="flex items-center justify-between gap-3">
@@ -2296,9 +2402,13 @@ export default function App() {
                               ? bgmEnabled
                                 ? 'text-[#FB923C]'
                                 : 'text-[#94A3B8]'
-                              : bgmEnabled
-                                ? 'text-sky-300'
-                                : 'text-slate-300/75')
+                              : isCement
+                                ? bgmEnabled
+                                  ? 'text-[#DC2626]'
+                                  : 'text-[#374151]'
+                                : bgmEnabled
+                                  ? 'text-sky-300'
+                                  : 'text-slate-300/75')
                         }
                         fill="none"
                         viewBox="0 0 24 24"
@@ -2315,7 +2425,7 @@ export default function App() {
                       <span
                         className={
                           'text-xs sm:text-sm font-semibold ' +
-                          (isNeu ? 'text-[#1E293B]' : isDarkOrange ? 'text-[#F8FAFC]' : 'text-white')
+                          (isNeu ? 'text-[#1E293B]' : isDarkOrange ? 'text-[#F8FAFC]' : isCement ? 'text-[#111827]' : 'text-white')
                         }
                       >
                         Nhạc nền
@@ -2323,7 +2433,7 @@ export default function App() {
                       <span
                         className={
                           'hidden sm:inline text-xs truncate ' +
-                          (isNeu ? 'text-[#64748B]' : isDarkOrange ? 'text-[#94A3B8]' : 'text-slate-300/70')
+                          (isNeu ? 'text-[#64748B]' : isDarkOrange ? 'text-[#94A3B8]' : isCement ? 'text-[#374151]' : 'text-slate-300/70')
                         }
                       >
                         {bgmEnabled
@@ -2350,10 +2460,15 @@ export default function App() {
                               (bgmEnabled
                                 ? 'bg-[#F97316] border-[#FDBA74]/60 shadow-[0_0_8px_rgba(249,115,22,0.4)]'
                                 : 'bg-[#0b0c0f] border-[rgba(249,115,22,0.4)]')
-                            : 'focus-visible:ring-sky-300/70 ' +
-                              (bgmEnabled
-                                ? 'bg-sky-500 border-sky-300/60'
-                                : 'bg-slate-700/80 border-white/20'))
+                            : isCement
+                              ? 'focus-visible:ring-[#DC2626]/55 ' +
+                                (bgmEnabled
+                                  ? 'bg-[#DC2626] border-[#EF4444]/60'
+                                  : 'bg-[#72777e]/65 border-[#b2b9c2]/50')
+                              : 'focus-visible:ring-sky-300/70 ' +
+                                (bgmEnabled
+                                  ? 'bg-sky-500 border-sky-300/60'
+                                  : 'bg-slate-700/80 border-white/20'))
                       }
                     >
                       <span
@@ -2374,7 +2489,9 @@ export default function App() {
                             ? 'border-[#cbd5e1]/80'
                             : isDarkOrange
                               ? 'border-[rgba(249,115,22,0.22)]'
-                              : 'border-white/10')
+                              : isCement
+                                ? 'border-[#72777e]/45'
+                                : 'border-white/10')
                         : 'grid-rows-[0fr] opacity-0 pointer-events-none')
                     }
                     aria-hidden={!bgmEnabled}
@@ -2412,7 +2529,9 @@ export default function App() {
                                 ? 'w-full rounded-[14px] border border-white/50 bg-[#E6ECF5] px-3.5 py-2 text-xs sm:text-sm text-[#1E293B] placeholder:text-[#64748B]/75 shadow-[inset_3px_3px_6px_#c8d0e0,inset_-3px_-3px_6px_#ffffff] focus:outline-none focus:ring-2 focus:ring-[#2456D3]/45'
                                 : isDarkOrange
                                   ? 'w-full rounded-[14px] border border-[rgba(249,115,22,0.3)] bg-[#14161B] px-3.5 py-2 text-xs sm:text-sm text-[#F8FAFC] placeholder:text-[#94A3B8]/65 shadow-[inset_4px_4px_8px_#0b0c0f,inset_-3px_-3px_7px_#22262e] focus:outline-none focus:border-[rgba(249,115,22,0.8)] focus:ring-2 focus:ring-[#F97316]/35'
-                                  : 'w-full rounded-[14px] border border-t-white/25 border-white/15 bg-white/[0.06] px-3.5 py-2 text-xs sm:text-sm text-white placeholder:text-slate-300/55 focus:outline-none focus:ring-2 focus:ring-sky-300/60 focus:border-sky-200/50'
+                                  : isCement
+                                    ? 'w-full rounded-[14px] border border-[#72777e]/35 bg-[#9298A0] px-3.5 py-2 text-xs sm:text-sm text-[#111827] placeholder:text-[#374151]/80 shadow-[inset_3px_3px_6px_#72777e,inset_-3px_-3px_6px_#b2b9c2] focus:outline-none focus:ring-2 focus:ring-[#DC2626]/45'
+                                    : 'w-full rounded-[14px] border border-t-white/25 border-white/15 bg-white/[0.06] px-3.5 py-2 text-xs sm:text-sm text-white placeholder:text-slate-300/55 focus:outline-none focus:ring-2 focus:ring-sky-300/60 focus:border-sky-200/50'
                             }
                           />
 
@@ -2426,14 +2545,16 @@ export default function App() {
                                   ? 'absolute left-0 right-0 bottom-full mb-2 z-40 max-h-64 sm:max-h-72 overflow-y-auto rounded-[18px] border border-white/70 bg-[#E6ECF5] p-2 shadow-[10px_10px_24px_#b8c2d4,-8px_-8px_20px_#ffffff] space-y-2'
                                   : isDarkOrange
                                     ? 'absolute left-0 right-0 bottom-full mb-2 z-40 max-h-64 sm:max-h-72 overflow-y-auto rounded-[18px] border border-[rgba(249,115,22,0.55)] bg-[#181B20] p-2 shadow-[8px_8px_20px_#0b0c0f,-4px_-4px_12px_#22262e,0_0_16px_rgba(249,115,22,0.18)] space-y-2'
-                                    : 'absolute left-0 right-0 bottom-full mb-2 z-40 max-h-64 sm:max-h-72 overflow-y-auto rounded-[18px] border border-t-white/35 border-l-white/20 border-r-white/15 border-b-white/10 bg-[#091229]/95 backdrop-blur-3xl backdrop-saturate-150 p-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_20px_50px_-10px_rgba(0,0,0,0.85)] space-y-2'
+                                    : isCement
+                                      ? 'absolute left-0 right-0 bottom-full mb-2 z-40 max-h-64 sm:max-h-72 overflow-y-auto rounded-[18px] border border-[#b2b9c2]/60 bg-[#9298A0] p-2 shadow-[8px_8px_18px_#72777e,-6px_-6px_14px_#b2b9c2] space-y-2'
+                                      : 'absolute left-0 right-0 bottom-full mb-2 z-40 max-h-64 sm:max-h-72 overflow-y-auto rounded-[18px] border border-t-white/35 border-l-white/20 border-r-white/15 border-b-white/10 bg-[#091229]/95 backdrop-blur-3xl backdrop-saturate-150 p-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_20px_50px_-10px_rgba(0,0,0,0.85)] space-y-2'
                               }
                             >
                               {filteredBgmGroups.length === 0 ? (
                                 <div
                                   className={
                                     'px-3 py-2.5 text-xs leading-relaxed ' +
-                                    (isNeu ? 'text-[#64748B]' : isDarkOrange ? 'text-[#94A3B8]' : 'text-slate-300/80')
+                                    (isNeu ? 'text-[#64748B]' : isDarkOrange ? 'text-[#94A3B8]' : isCement ? 'text-[#374151]' : 'text-slate-300/80')
                                   }
                                 >
                                   Không có gợi ý trùng khớp — ứng dụng sẽ tự phối nhạc theo mô tả bạn vừa nhập.
@@ -2444,7 +2565,7 @@ export default function App() {
                                     <div
                                       className={
                                         'px-2.5 pt-1 text-[11px] font-bold uppercase tracking-wider ' +
-                                        (isNeu ? 'text-[#2456D3]' : isDarkOrange ? 'text-[#FB923C]' : 'text-sky-300/90')
+                                        (isNeu ? 'text-[#2456D3]' : isDarkOrange ? 'text-[#FB923C]' : isCement ? 'text-[#DC2626]' : 'text-sky-300/90')
                                       }
                                     >
                                       {group.category}
@@ -2473,9 +2594,13 @@ export default function App() {
                                                   ? isSelected
                                                     ? 'bg-[linear-gradient(135deg,#F97316,#EA580C)] text-white font-medium border border-[#FDBA74]/50'
                                                     : 'text-[#F8FAFC] hover:bg-[#14161B] hover:text-[#FB923C] border border-transparent'
-                                                  : isSelected
-                                                    ? 'bg-sky-500/25 text-white font-medium border border-sky-300/35'
-                                                    : 'text-slate-200/90 hover:bg-white/[0.1] hover:text-white border border-transparent')
+                                                  : isCement
+                                                    ? isSelected
+                                                      ? 'bg-[#DC2626] text-white font-medium border border-[#EF4444]/60'
+                                                      : 'text-[#111827] hover:bg-[#A1A7B0] border border-transparent'
+                                                    : isSelected
+                                                      ? 'bg-sky-500/25 text-white font-medium border border-sky-300/35'
+                                                      : 'text-slate-200/90 hover:bg-white/[0.1] hover:text-white border border-transparent')
                                             }
                                           >
                                             {item}
@@ -2495,7 +2620,7 @@ export default function App() {
                             htmlFor="bgm-volume-range"
                             className={
                               'text-xs font-medium whitespace-nowrap ' +
-                              (isNeu ? 'text-[#1E293B]' : isDarkOrange ? 'text-[#F8FAFC]' : 'text-slate-200/90')
+                              (isNeu ? 'text-[#1E293B]' : isDarkOrange ? 'text-[#F8FAFC]' : isCement ? 'text-[#111827]' : 'text-slate-200/90')
                             }
                           >
                             Âm lượng
@@ -2515,13 +2640,15 @@ export default function App() {
                                 ? 'bg-[#cfd8e6] accent-[#2456D3]'
                                 : isDarkOrange
                                   ? 'bg-[#0f1115] accent-[#F97316]'
-                                  : 'bg-white/15 accent-sky-400')
+                                  : isCement
+                                    ? 'bg-[#72777e]/50 accent-[#DC2626]'
+                                    : 'bg-white/15 accent-sky-400')
                             }
                           />
                           <span
                             className={
                               'font-mono tabular-nums text-xs font-semibold w-9 text-right shrink-0 ' +
-                              (isNeu ? 'text-[#2456D3]' : isDarkOrange ? 'text-[#FB923C]' : 'text-sky-300')
+                              (isNeu ? 'text-[#2456D3]' : isDarkOrange ? 'text-[#FB923C]' : isCement ? 'text-[#DC2626]' : 'text-sky-300')
                             }
                           >
                             {bgmVolume}%
@@ -2562,14 +2689,16 @@ export default function App() {
                         ? 'flex-grow min-w-[250px] max-w-md rounded-full border border-white/60 bg-[#E6ECF5] px-4 py-1.5 shadow-[inset_4px_4px_8px_#c8d0e0,inset_-4px_-4px_8px_#ffffff]'
                         : isDarkOrange
                           ? 'flex-grow min-w-[250px] max-w-md rounded-full border border-[rgba(249,115,22,0.5)] bg-[#14161B] px-4 py-1.5 shadow-[inset_4px_4px_8px_#0b0c0f,inset_-3px_-3px_7px_#22262e,0_0_10px_rgba(249,115,22,0.12)]'
-                          : 'flex-grow min-w-[250px] max-w-md rounded-full border border-t-white/35 border-white/15 bg-gradient-to-b from-white/[0.12] to-white/[0.04] backdrop-blur-2xl px-4 py-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_12px_32px_rgba(0,0,0,0.35)]'
+                          : isCement
+                            ? 'flex-grow min-w-[250px] max-w-md rounded-full border border-[#72777e]/35 bg-[#A1A7B0] px-4 py-1.5 shadow-[inset_4px_4px_8px_#72777e,inset_-4px_-4px_8px_#b2b9c2]'
+                            : 'flex-grow min-w-[250px] max-w-md rounded-full border border-t-white/35 border-white/15 bg-gradient-to-b from-white/[0.12] to-white/[0.04] backdrop-blur-2xl px-4 py-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_12px_32px_rgba(0,0,0,0.35)]'
                     }
                   >
                     <audio
                       ref={audioRef}
                       src={audioUrl}
                       controls
-                      className={'w-full h-10 ' + (isNeu ? '[color-scheme:light]' : '[color-scheme:dark]')}
+                      className={'w-full h-10 ' + (isNeu || isCement ? '[color-scheme:light]' : '[color-scheme:dark]')}
                     />
                   </div>
                 )}
@@ -2583,14 +2712,16 @@ export default function App() {
                       ? 'mt-4 rounded-[18px] border border-red-200 bg-red-50/95 p-4 text-sm font-medium text-red-700 shadow-[6px_6px_14px_#c8d0e0,-6px_-6px_14px_#ffffff] space-y-2.5'
                       : isDarkOrange
                         ? 'mt-4 rounded-[18px] border border-red-500/55 bg-[#181B20] p-4 text-sm font-medium text-red-200 shadow-[5px_5px_12px_#0b0c0f,-3px_-3px_8px_#22262e,0_0_12px_rgba(239,68,68,0.18)] space-y-2.5'
-                        : 'mt-4 rounded-[18px] border border-t-red-300/45 border-red-400/30 bg-red-500/20 backdrop-blur-2xl p-4 text-sm font-medium text-red-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] space-y-2.5'
+                        : isCement
+                          ? 'mt-4 rounded-[18px] border border-[#DC2626]/55 bg-[#A1A7B0] p-4 text-sm font-medium text-[#991B1B] shadow-[inset_4px_4px_8px_#72777e,inset_-4px_-4px_8px_#b2b9c2] space-y-2.5'
+                          : 'mt-4 rounded-[18px] border border-t-red-300/45 border-red-400/30 bg-red-500/20 backdrop-blur-2xl p-4 text-sm font-medium text-red-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] space-y-2.5'
                   }
                 >
                   <div className="flex items-start gap-3 min-w-0">
                     <svg
                       className={
                         'h-5 w-5 shrink-0 mt-0.5 ' +
-                        (isNeu ? 'text-red-500' : 'text-red-200')
+                        (isNeu ? 'text-red-500' : isCement ? 'text-[#DC2626]' : 'text-red-200')
                       }
                       xmlns="http://www.w3.org/2000/svg"
                       viewBox="0 0 20 20"
@@ -2619,7 +2750,9 @@ export default function App() {
                               ? 'inline-flex items-center gap-1.5 rounded-full bg-[#2456D3] hover:bg-[#1e49b8] px-3.5 py-1.5 text-xs font-semibold text-white transition-colors'
                               : isDarkOrange
                                 ? 'inline-flex items-center gap-1.5 rounded-full border border-[#FDBA74]/60 bg-[linear-gradient(135deg,#F97316,#EA580C)] hover:brightness-110 px-3.5 py-1.5 text-xs font-semibold text-white transition-all shadow-[0_0_10px_rgba(249,115,22,0.28)]'
-                                : 'inline-flex items-center gap-1.5 rounded-full border border-sky-300/45 bg-sky-500/25 hover:bg-sky-500/40 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors'
+                                : isCement
+                                  ? 'inline-flex items-center gap-1.5 rounded-full bg-[#DC2626] hover:bg-[#B91C1C] border border-[#EF4444]/60 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors shadow-[3px_3px_8px_#6d7279,-2px_-2px_6px_#b2b9c2]'
+                                  : 'inline-flex items-center gap-1.5 rounded-full border border-sky-300/45 bg-sky-500/25 hover:bg-sky-500/40 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors'
                           }
                         >
                           Mở Quản lý API Key
@@ -2640,14 +2773,16 @@ export default function App() {
               ? 'relative overflow-hidden rounded-[24px] border border-white/60 bg-[#E6ECF5] p-6 text-center space-y-5 shadow-[8px_8px_16px_#c8d0e0,-8px_-8px_16px_#ffffff]'
               : isDarkOrange
                 ? 'relative overflow-hidden rounded-[24px] border border-[rgba(249,115,22,0.55)] bg-[#181B20] p-6 text-center space-y-5 shadow-[6px_6px_14px_#0b0c0f,-4px_-4px_10px_#22262e,0_0_12px_rgba(249,115,22,0.15)]'
-                : 'relative overflow-hidden rounded-[28px] border border-t-white/35 border-white/15 bg-gradient-to-br from-white/[0.1] via-white/[0.05] to-white/[0.02] backdrop-blur-2xl backdrop-saturate-150 p-6 text-center space-y-5 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.3),0_20px_50px_rgba(0,0,0,0.45)]'
+                : isCement
+                  ? 'relative overflow-hidden rounded-[24px] border border-[#b2b9c2]/55 bg-[#9298A0] p-6 text-center space-y-5 shadow-[7px_7px_14px_#72777e,-7px_-7px_14px_#b2b9c2]'
+                  : 'relative overflow-hidden rounded-[28px] border border-t-white/35 border-white/15 bg-gradient-to-br from-white/[0.1] via-white/[0.05] to-white/[0.02] backdrop-blur-2xl backdrop-saturate-150 p-6 text-center space-y-5 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.3),0_20px_50px_rgba(0,0,0,0.45)]'
           }
         >
           <div className="space-y-2">
             <h2
               className={
                 'text-lg sm:text-xl font-bold ' +
-                (isNeu ? 'text-[#1E293B]' : isDarkOrange ? 'text-[#F8FAFC]' : 'text-white')
+                (isNeu ? 'text-[#1E293B]' : isDarkOrange ? 'text-[#F8FAFC]' : isCement ? 'text-[#111827]' : 'text-white')
               }
             >
               GIỌNG NÓI VIỆT — Ứng dụng tạo giọng nói cho người Việt
@@ -2655,7 +2790,7 @@ export default function App() {
             <p
               className={
                 'text-sm max-w-2xl mx-auto leading-relaxed ' +
-                (isNeu ? 'text-[#64748B]' : isDarkOrange ? 'text-[#94A3B8]' : 'text-slate-200/85')
+                (isNeu ? 'text-[#64748B]' : isDarkOrange ? 'text-[#94A3B8]' : isCement ? 'text-[#374151]' : 'text-slate-200/85')
               }
             >
               Tổng hợp giọng nói tự nhiên đa sắc thái cho review phim, kể chuyện, bản tin và hội thoại. Hỗ trợ thu mẫu để sao chép giọng nói cá nhân và trò chuyện rảnh tay cùng AI Live.
@@ -2663,19 +2798,19 @@ export default function App() {
             <div
               className={
                 'flex flex-wrap items-center justify-center gap-2 pt-1 text-xs font-medium ' +
-                (isNeu ? 'text-[#2456D3]' : isDarkOrange ? 'text-[#FB923C]' : 'text-sky-100/80')
+                (isNeu ? 'text-[#2456D3]' : isDarkOrange ? 'text-[#FB923C]' : isCement ? 'text-[#DC2626]' : 'text-sky-100/80')
               }
             >
               <span className="tabular-nums">40 Giọng Việt</span>
-              <span aria-hidden="true" className={isNeu ? 'text-[#94a3b8]' : isDarkOrange ? 'text-[#94A3B8]/60' : 'text-white/35'}>
+              <span aria-hidden="true" className={isNeu ? 'text-[#94a3b8]' : isDarkOrange ? 'text-[#94A3B8]/60' : isCement ? 'text-[#374151]/70' : 'text-white/35'}>
                 ·
               </span>
               <span className="tabular-nums">30 Ngôn Ngữ</span>
-              <span aria-hidden="true" className={isNeu ? 'text-[#94a3b8]' : isDarkOrange ? 'text-[#94A3B8]/60' : 'text-white/35'}>
+              <span aria-hidden="true" className={isNeu ? 'text-[#94a3b8]' : isDarkOrange ? 'text-[#94A3B8]/60' : isCement ? 'text-[#374151]/70' : 'text-white/35'}>
                 ·
               </span>
               <span className="font-mono tabular-nums">24 kHz WAV</span>
-              <span aria-hidden="true" className={isNeu ? 'text-[#94a3b8]' : isDarkOrange ? 'text-[#94A3B8]/60' : 'text-white/35'}>
+              <span aria-hidden="true" className={isNeu ? 'text-[#94a3b8]' : isDarkOrange ? 'text-[#94A3B8]/60' : isCement ? 'text-[#374151]/70' : 'text-white/35'}>
                 ·
               </span>
               <span>Sao chép giọng cá nhân</span>
@@ -2689,13 +2824,15 @@ export default function App() {
                   ? 'relative overflow-hidden rounded-[20px] border border-white/60 bg-[#E6ECF5] p-4 text-center shadow-[6px_6px_12px_#c8d0e0,-6px_-6px_12px_#ffffff]'
                   : isDarkOrange
                     ? 'relative overflow-hidden rounded-[20px] border border-[rgba(249,115,22,0.5)] bg-[#14161B] p-4 text-center shadow-[5px_5px_10px_#0b0c0f,-3px_-3px_8px_#22262e,0_0_10px_rgba(249,115,22,0.12)]'
-                    : 'relative overflow-hidden rounded-[20px] border border-t-white/30 border-white/12 bg-white/[0.05] p-4 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.22)]'
+                    : isCement
+                      ? 'relative overflow-hidden rounded-[20px] border border-[#b2b9c2]/55 bg-[#9298A0] p-4 text-center shadow-[5px_5px_10px_#72777e,-5px_-5px_10px_#b2b9c2]'
+                      : 'relative overflow-hidden rounded-[20px] border border-t-white/30 border-white/12 bg-white/[0.05] p-4 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.22)]'
               }
             >
               <div
                 className={
                   'text-2xl sm:text-3xl font-bold font-mono tabular-nums ' +
-                  (isNeu ? 'text-[#2456D3]' : isDarkOrange ? 'text-[#FB923C]' : 'text-cyan-200')
+                  (isNeu ? 'text-[#2456D3]' : isDarkOrange ? 'text-[#FB923C]' : isCement ? 'text-[#DC2626]' : 'text-cyan-200')
                 }
               >
                 40
@@ -2703,7 +2840,7 @@ export default function App() {
               <div
                 className={
                   'text-xs font-medium mt-1 ' +
-                  (isNeu ? 'text-[#64748B]' : isDarkOrange ? 'text-[#94A3B8]' : 'text-slate-200/80')
+                  (isNeu ? 'text-[#64748B]' : isDarkOrange ? 'text-[#94A3B8]' : isCement ? 'text-[#374151]' : 'text-slate-200/80')
                 }
               >
                 Giọng Việt
@@ -2715,13 +2852,15 @@ export default function App() {
                   ? 'relative overflow-hidden rounded-[20px] border border-white/60 bg-[#E6ECF5] p-4 text-center shadow-[6px_6px_12px_#c8d0e0,-6px_-6px_12px_#ffffff]'
                   : isDarkOrange
                     ? 'relative overflow-hidden rounded-[20px] border border-[rgba(249,115,22,0.5)] bg-[#14161B] p-4 text-center shadow-[5px_5px_10px_#0b0c0f,-3px_-3px_8px_#22262e,0_0_10px_rgba(249,115,22,0.12)]'
-                    : 'relative overflow-hidden rounded-[20px] border border-t-white/30 border-white/12 bg-white/[0.05] p-4 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.22)]'
+                    : isCement
+                      ? 'relative overflow-hidden rounded-[20px] border border-[#b2b9c2]/55 bg-[#9298A0] p-4 text-center shadow-[5px_5px_10px_#72777e,-5px_-5px_10px_#b2b9c2]'
+                      : 'relative overflow-hidden rounded-[20px] border border-t-white/30 border-white/12 bg-white/[0.05] p-4 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.22)]'
               }
             >
               <div
                 className={
                   'text-2xl sm:text-3xl font-bold font-mono tabular-nums ' +
-                  (isNeu ? 'text-[#2456D3]' : isDarkOrange ? 'text-[#FB923C]' : 'text-sky-200')
+                  (isNeu ? 'text-[#2456D3]' : isDarkOrange ? 'text-[#FB923C]' : isCement ? 'text-[#DC2626]' : 'text-sky-200')
                 }
               >
                 30
@@ -2729,7 +2868,7 @@ export default function App() {
               <div
                 className={
                   'text-xs font-medium mt-1 ' +
-                  (isNeu ? 'text-[#64748B]' : isDarkOrange ? 'text-[#94A3B8]' : 'text-slate-200/80')
+                  (isNeu ? 'text-[#64748B]' : isDarkOrange ? 'text-[#94A3B8]' : isCement ? 'text-[#374151]' : 'text-slate-200/80')
                 }
               >
                 Ngôn ngữ
@@ -2741,13 +2880,15 @@ export default function App() {
                   ? 'relative overflow-hidden rounded-[20px] border border-white/60 bg-[#E6ECF5] p-4 text-center shadow-[6px_6px_12px_#c8d0e0,-6px_-6px_12px_#ffffff]'
                   : isDarkOrange
                     ? 'relative overflow-hidden rounded-[20px] border border-[rgba(249,115,22,0.5)] bg-[#14161B] p-4 text-center shadow-[5px_5px_10px_#0b0c0f,-3px_-3px_8px_#22262e,0_0_10px_rgba(249,115,22,0.12)]'
-                    : 'relative overflow-hidden rounded-[20px] border border-t-white/30 border-white/12 bg-white/[0.05] p-4 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.22)]'
+                    : isCement
+                      ? 'relative overflow-hidden rounded-[20px] border border-[#b2b9c2]/55 bg-[#9298A0] p-4 text-center shadow-[5px_5px_10px_#72777e,-5px_-5px_10px_#b2b9c2]'
+                      : 'relative overflow-hidden rounded-[20px] border border-t-white/30 border-white/12 bg-white/[0.05] p-4 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.22)]'
               }
             >
               <div
                 className={
                   'text-2xl sm:text-3xl font-bold font-mono tabular-nums ' +
-                  (isNeu ? 'text-[#2456D3]' : isDarkOrange ? 'text-[#FB923C]' : 'text-emerald-200')
+                  (isNeu ? 'text-[#2456D3]' : isDarkOrange ? 'text-[#FB923C]' : isCement ? 'text-[#DC2626]' : 'text-emerald-200')
                 }
               >
                 24k
@@ -2755,7 +2896,7 @@ export default function App() {
               <div
                 className={
                   'text-xs font-medium mt-1 ' +
-                  (isNeu ? 'text-[#64748B]' : isDarkOrange ? 'text-[#94A3B8]' : 'text-slate-200/80')
+                  (isNeu ? 'text-[#64748B]' : isDarkOrange ? 'text-[#94A3B8]' : isCement ? 'text-[#374151]' : 'text-slate-200/80')
                 }
               >
                 Sampling Rate
@@ -2767,13 +2908,15 @@ export default function App() {
                   ? 'relative overflow-hidden rounded-[20px] border border-white/60 bg-[#E6ECF5] p-4 text-center shadow-[6px_6px_12px_#c8d0e0,-6px_-6px_12px_#ffffff]'
                   : isDarkOrange
                     ? 'relative overflow-hidden rounded-[20px] border border-[rgba(249,115,22,0.5)] bg-[#14161B] p-4 text-center shadow-[5px_5px_10px_#0b0c0f,-3px_-3px_8px_#22262e,0_0_10px_rgba(249,115,22,0.12)]'
-                    : 'relative overflow-hidden rounded-[20px] border border-t-white/30 border-white/12 bg-white/[0.05] p-4 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.22)]'
+                    : isCement
+                      ? 'relative overflow-hidden rounded-[20px] border border-[#b2b9c2]/55 bg-[#9298A0] p-4 text-center shadow-[5px_5px_10px_#72777e,-5px_-5px_10px_#b2b9c2]'
+                      : 'relative overflow-hidden rounded-[20px] border border-t-white/30 border-white/12 bg-white/[0.05] p-4 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.22)]'
               }
             >
               <div
                 className={
                   'text-2xl sm:text-3xl font-bold font-mono tabular-nums ' +
-                  (isNeu ? 'text-[#2456D3]' : isDarkOrange ? 'text-[#FB923C]' : 'text-indigo-200')
+                  (isNeu ? 'text-[#2456D3]' : isDarkOrange ? 'text-[#FB923C]' : isCement ? 'text-[#DC2626]' : 'text-indigo-200')
                 }
               >
                 AI
@@ -2781,7 +2924,7 @@ export default function App() {
               <div
                 className={
                   'text-xs font-medium mt-1 ' +
-                  (isNeu ? 'text-[#64748B]' : isDarkOrange ? 'text-[#94A3B8]' : 'text-slate-200/80')
+                  (isNeu ? 'text-[#64748B]' : isDarkOrange ? 'text-[#94A3B8]' : isCement ? 'text-[#374151]' : 'text-slate-200/80')
                 }
               >
                 Sao chép & Pitch
@@ -2796,11 +2939,13 @@ export default function App() {
                 ? 'border-[#cbd5e1]/80 text-[#64748B]'
                 : isDarkOrange
                   ? 'border-[rgba(249,115,22,0.22)] text-[#94A3B8]'
-                  : 'border-white/12 text-slate-200/85')
+                  : isCement
+                    ? 'border-[#72777e]/45 text-[#374151]'
+                    : 'border-white/12 text-slate-200/85')
             }
           >
             Nhà phát triển:{' '}
-            <span className={'font-semibold ' + (isNeu ? 'text-[#2456D3]' : isDarkOrange ? 'text-[#FB923C]' : 'text-sky-200')}>
+            <span className={'font-semibold ' + (isNeu ? 'text-[#2456D3]' : isDarkOrange ? 'text-[#FB923C]' : isCement ? 'text-[#DC2626]' : 'text-sky-200')}>
               Tân Nguyễn
             </span>
           </footer>

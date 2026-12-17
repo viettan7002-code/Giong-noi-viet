@@ -1,6 +1,8 @@
-import React, { useEffect } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import type { PluginListenerHandle } from '@capacitor/core';
 import type { AppTheme } from '../utils/theme';
 import { formatApkSize, type ReleaseUpdateInfo } from '../utils/appUpdater';
+import { ApkInstaller, isAndroidNativeUpdaterAvailable } from '../utils/apkInstaller';
 
 interface UpdateModalProps {
   open: boolean;
@@ -9,6 +11,8 @@ interface UpdateModalProps {
   onClose: () => void;
   theme?: AppTheme;
 }
+
+type InstallStage = 'idle' | 'downloading' | 'installing' | 'permission-required' | 'error';
 
 const formatPublishedDate = (isoString: string | null): string | null => {
   if (!isoString) return null;
@@ -34,23 +38,129 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
 }) => {
   const isNeu = theme === 'light-neu';
   const isDarkOrange = theme === 'dark-neumorphism-orange';
+  const isCement = theme === 'cement-neumorphism';
   const isGlass = theme === 'dark';
+
+  const isNativeAndroidUpdater = isAndroidNativeUpdaterAvailable();
+
+  const [installStage, setInstallStage] = useState<InstallStage>('idle');
+  const [downloadPercent, setDownloadPercent] = useState<number>(0);
+  const [downloadedBytes, setDownloadedBytes] = useState<number>(0);
+  const [totalBytes, setTotalBytes] = useState<number>(-1);
+  const [indeterminate, setIndeterminate] = useState<boolean>(false);
+  const [statusMessage, setStatusMessage] = useState<string | null>(null);
+
+  const listenerRef = useRef<PluginListenerHandle | null>(null);
+  const isMountedRef = useRef(true);
+
+  const cleanupListener = useCallback(async () => {
+    const handle = listenerRef.current;
+    listenerRef.current = null;
+    if (handle) {
+      try {
+        await handle.remove();
+      } catch {
+        // Ignore cleanup failures
+      }
+    }
+  }, []);
+
+  useEffect(() => {
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+      void cleanupListener();
+    };
+  }, [cleanupListener]);
+
+  useEffect(() => {
+    if (!open) {
+      setInstallStage('idle');
+      setDownloadPercent(0);
+      setDownloadedBytes(0);
+      setTotalBytes(-1);
+      setIndeterminate(false);
+      setStatusMessage(null);
+      void cleanupListener();
+    }
+  }, [open, cleanupListener]);
 
   useEffect(() => {
     if (!open) return;
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
+      if (e.key === 'Escape' && installStage !== 'downloading') {
         onClose();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [open, onClose]);
+  }, [open, installStage, onClose]);
+
+  const handleNativeUpdateClick = useCallback(async () => {
+    if (!update || installStage === 'downloading') return;
+
+    await cleanupListener();
+    setInstallStage('downloading');
+    setDownloadPercent(0);
+    setDownloadedBytes(0);
+    setTotalBytes(update.apkSizeBytes ?? -1);
+    setIndeterminate(false);
+    setStatusMessage(null);
+
+    try {
+      const handle = await ApkInstaller.addListener('downloadProgress', (event) => {
+        if (!isMountedRef.current) return;
+        const pct = typeof event.progress === 'number' ? event.progress : 0;
+        if (event.indeterminate || pct < 0) {
+          setIndeterminate(true);
+        } else {
+          setIndeterminate(false);
+          setDownloadPercent(Math.max(0, Math.min(100, Math.round(pct))));
+        }
+        if (typeof event.downloadedBytes === 'number' && event.downloadedBytes >= 0) {
+          setDownloadedBytes(event.downloadedBytes);
+        }
+        if (typeof event.totalBytes === 'number' && event.totalBytes > 0) {
+          setTotalBytes(event.totalBytes);
+        }
+      });
+      listenerRef.current = handle;
+
+      const result = await ApkInstaller.downloadAndInstall({ url: update.apkDownloadUrl });
+      if (!isMountedRef.current) return;
+
+      if (result?.status === 'permission-required') {
+        setInstallStage('permission-required');
+        setStatusMessage(
+          result.message ||
+            'Vui lòng bật quyền "Cho phép từ nguồn này" cho Giọng Nói Việt rồi nhấn "Cập nhật ngay" để hoàn tất cài đặt.'
+        );
+      } else {
+        setDownloadPercent(100);
+        setIndeterminate(false);
+        setInstallStage('installing');
+        setStatusMessage('Đã tải xong — đang mở trình cài đặt Android...');
+      }
+    } catch (err: unknown) {
+      if (!isMountedRef.current) return;
+      const msg =
+        err instanceof Error && err.message.trim()
+          ? err.message
+          : 'Không thể tải hoặc mở tệp cài đặt APK. Vui lòng thử lại.';
+      setInstallStage('error');
+      setStatusMessage(msg);
+    } finally {
+      await cleanupListener();
+    }
+  }, [update, installStage, cleanupListener]);
 
   if (!open || !update) return null;
 
   const sizeLabel = formatApkSize(update.apkSizeBytes);
   const dateLabel = formatPublishedDate(update.publishedAt);
+  const downloadedLabel = formatApkSize(downloadedBytes > 0 ? downloadedBytes : null);
+  const totalLabel = formatApkSize(totalBytes > 0 ? totalBytes : update.apkSizeBytes);
+  const isDownloading = installStage === 'downloading';
 
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-6">
@@ -61,9 +171,11 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
             ? 'fixed inset-0 bg-[#1E293B]/35 backdrop-blur-sm transition-opacity'
             : isDarkOrange
               ? 'fixed inset-0 bg-black/75 backdrop-blur-sm transition-opacity'
-              : 'fixed inset-0 bg-black/75 backdrop-blur-md transition-opacity'
+              : isCement
+                ? 'fixed inset-0 bg-[#111827]/45 backdrop-blur-sm transition-opacity'
+                : 'fixed inset-0 bg-black/75 backdrop-blur-md transition-opacity'
         }
-        onClick={onClose}
+        onClick={isDownloading ? undefined : onClose}
         aria-hidden="true"
       />
 
@@ -77,7 +189,9 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
             ? 'relative z-10 flex max-h-[88vh] w-full max-w-lg flex-col overflow-hidden rounded-[24px] border border-white/70 bg-[#E6ECF5] text-[#1E293B] shadow-[12px_12px_28px_#b8c2d4,-12px_-12px_28px_#ffffff]'
             : isDarkOrange
               ? 'relative z-10 flex max-h-[88vh] w-full max-w-lg flex-col overflow-hidden rounded-[24px] border border-[rgba(249,115,22,0.55)] bg-[#181B20] text-[#F8FAFC] shadow-[6px_6px_14px_#0b0c0f,-4px_-4px_10px_#22262e,0_0_16px_rgba(249,115,22,0.18)]'
-              : 'relative z-10 flex max-h-[88vh] w-full max-w-lg flex-col overflow-hidden rounded-[28px] border border-t-white/40 border-l-white/25 border-r-white/15 border-b-white/10 bg-[#091229]/95 backdrop-blur-3xl backdrop-saturate-150 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.34),0_28px_70px_-15px_rgba(0,0,0,0.85)]'
+              : isCement
+                ? 'relative z-10 flex max-h-[88vh] w-full max-w-lg flex-col overflow-hidden rounded-[24px] border border-[#b2b9c2]/60 bg-[#9298A0] text-[#111827] shadow-[10px_10px_22px_#6d7279,-8px_-8px_20px_#b2b9c2]'
+                : 'relative z-10 flex max-h-[88vh] w-full max-w-lg flex-col overflow-hidden rounded-[28px] border border-t-white/40 border-l-white/25 border-r-white/15 border-b-white/10 bg-[#091229]/95 backdrop-blur-3xl backdrop-saturate-150 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.34),0_28px_70px_-15px_rgba(0,0,0,0.85)]'
         }
       >
         {isGlass && (
@@ -95,7 +209,9 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
               ? 'border-[#cbd5e1]/80'
               : isDarkOrange
                 ? 'border-[rgba(249,115,22,0.22)]'
-                : 'border-white/12')
+                : isCement
+                  ? 'border-[#72777e]/45'
+                  : 'border-white/12')
           }
         >
           <div className="flex items-center gap-3 min-w-0">
@@ -105,7 +221,9 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
                   ? 'flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] border border-white/70 bg-[#E6ECF5] text-[#2456D3] shadow-[4px_4px_8px_#c8d0e0,-4px_-4px_8px_#ffffff]'
                   : isDarkOrange
                     ? 'flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] border border-[rgba(249,115,22,0.55)] bg-[#181B20] text-[#FB923C] shadow-[4px_4px_8px_#0b0c0f,-3px_-3px_7px_#22262e,0_0_10px_rgba(249,115,22,0.15)]'
-                    : 'flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] border border-t-white/40 border-white/20 bg-gradient-to-b from-sky-400/25 to-indigo-500/20 text-sky-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.3)]'
+                    : isCement
+                      ? 'flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] border border-[#b2b9c2]/60 bg-[#9298A0] text-[#DC2626] shadow-[4px_4px_8px_#72777e,-4px_-4px_8px_#b2b9c2]'
+                      : 'flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] border border-t-white/40 border-white/20 bg-gradient-to-b from-sky-400/25 to-indigo-500/20 text-sky-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.3)]'
               }
             >
               <svg className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
@@ -120,7 +238,13 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
               <h2
                 className={
                   'text-base sm:text-lg font-bold tracking-tight truncate ' +
-                  (isNeu ? 'text-[#1E293B]' : isDarkOrange ? 'text-[#F8FAFC]' : 'text-white')
+                  (isNeu
+                    ? 'text-[#1E293B]'
+                    : isDarkOrange
+                      ? 'text-[#F8FAFC]'
+                      : isCement
+                        ? 'text-[#111827]'
+                        : 'text-white')
                 }
               >
                 Đã có phiên bản mới!
@@ -132,7 +256,9 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
                     ? 'text-[#64748B]'
                     : isDarkOrange
                       ? 'text-[#94A3B8]'
-                      : 'text-sky-200/80')
+                      : isCement
+                        ? 'text-[#374151]'
+                        : 'text-sky-200/80')
                 }
               >
                 {update.releaseName}
@@ -143,13 +269,17 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
           <button
             type="button"
             onClick={onClose}
+            disabled={isDownloading}
             aria-label="Đóng thông báo cập nhật"
             className={
-              isNeu
+              (isNeu
                 ? 'rounded-full border border-white/70 bg-[#E6ECF5] p-2 text-[#1E293B] shadow-[4px_4px_8px_#c8d0e0,-4px_-4px_8px_#ffffff] hover:shadow-[2px_2px_4px_#c8d0e0,-2px_-2px_4px_#ffffff] transition-all shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2456D3]/50'
                 : isDarkOrange
                   ? 'rounded-full border border-[rgba(249,115,22,0.55)] bg-[#181B20] p-2 text-[#F8FAFC] shadow-[4px_4px_8px_#0b0c0f,-3px_-3px_7px_#22262e,0_0_10px_rgba(249,115,22,0.14)] hover:text-[#FB923C] transition-all shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]/60'
-                  : 'rounded-full border border-white/25 bg-white/10 hover:bg-white/20 p-2 text-slate-200 hover:text-white transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/70'
+                  : isCement
+                    ? 'rounded-full border border-[#b2b9c2]/60 bg-[#9298A0] p-2 text-[#111827] shadow-[4px_4px_8px_#72777e,-4px_-4px_8px_#b2b9c2] hover:text-[#DC2626] active:shadow-[inset_2px_2px_4px_#72777e,inset_-2px_-2px_4px_#b2b9c2] transition-all shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DC2626]/50'
+                    : 'rounded-full border border-white/25 bg-white/10 hover:bg-white/20 p-2 text-slate-200 hover:text-white transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/70') +
+              ' disabled:opacity-40 disabled:pointer-events-none'
             }
           >
             <svg className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
@@ -167,7 +297,9 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
                 ? 'rounded-[18px] border border-white/60 bg-[#E6ECF5] p-3.5 shadow-[inset_4px_4px_8px_#c8d0e0,inset_-4px_-4px_8px_#ffffff] flex flex-wrap items-center justify-between gap-2'
                 : isDarkOrange
                   ? 'rounded-[18px] border border-[rgba(249,115,22,0.3)] bg-[#14161B] p-3.5 shadow-[inset_4px_4px_8px_#0b0c0f,inset_-3px_-3px_7px_#22262e] flex flex-wrap items-center justify-between gap-2'
-                  : 'rounded-[18px] border border-white/15 bg-white/[0.06] p-3.5 flex flex-wrap items-center justify-between gap-2'
+                  : isCement
+                    ? 'rounded-[18px] border border-[#72777e]/35 bg-[#A1A7B0] p-3.5 shadow-[inset_4px_4px_8px_#72777e,inset_-4px_-4px_8px_#b2b9c2] flex flex-wrap items-center justify-between gap-2'
+                    : 'rounded-[18px] border border-white/15 bg-white/[0.06] p-3.5 flex flex-wrap items-center justify-between gap-2'
             }
           >
             <div className="flex items-center gap-2 text-xs font-mono">
@@ -178,14 +310,22 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
                     ? 'bg-[#dce4f0] text-[#64748B]'
                     : isDarkOrange
                       ? 'bg-[#22262e] text-[#94A3B8]'
-                      : 'bg-white/10 text-slate-300')
+                      : isCement
+                        ? 'bg-[#8E949C] text-[#111827]'
+                        : 'bg-white/10 text-slate-300')
                 }
               >
                 v{currentVersion}
               </span>
               <span
                 aria-hidden="true"
-                className={isNeu || isDarkOrange ? 'text-[#64748B]' : 'text-slate-400'}
+                className={
+                  isNeu || isDarkOrange
+                    ? 'text-[#64748B]'
+                    : isCement
+                      ? 'text-[#374151]'
+                      : 'text-slate-400'
+                }
               >
                 →
               </span>
@@ -196,7 +336,9 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
                     ? 'bg-[#2456D3] text-white'
                     : isDarkOrange
                       ? 'bg-[linear-gradient(135deg,#F97316,#EA580C)] text-white border border-[#FDBA74]/50'
-                      : 'bg-emerald-500/25 border border-emerald-400/40 text-emerald-200')
+                      : isCement
+                        ? 'bg-[#DC2626] text-white'
+                        : 'bg-emerald-500/25 border border-emerald-400/40 text-emerald-200')
                 }
               >
                 v{update.latestVersion}
@@ -210,7 +352,9 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
                   ? 'text-[#64748B]'
                   : isDarkOrange
                     ? 'text-[#94A3B8]'
-                    : 'text-slate-300/80')
+                    : isCement
+                      ? 'text-[#374151]'
+                      : 'text-slate-300/80')
               }
             >
               {sizeLabel && <span className="font-mono">{sizeLabel}</span>}
@@ -228,7 +372,9 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
                   ? 'text-[#2456D3]'
                   : isDarkOrange
                     ? 'text-[#FB923C]'
-                    : 'text-sky-200/85')
+                    : isCement
+                      ? 'text-[#1E293B]'
+                      : 'text-sky-200/85')
               }
             >
               Nội dung cập nhật
@@ -239,12 +385,157 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
                   ? 'max-h-56 overflow-y-auto rounded-[16px] border border-white/50 bg-[#E6ECF5] p-3.5 text-xs sm:text-sm leading-relaxed text-[#1E293B] whitespace-pre-wrap break-words shadow-[inset_3px_3px_6px_#c8d0e0,inset_-3px_-3px_6px_#ffffff]'
                   : isDarkOrange
                     ? 'max-h-56 overflow-y-auto rounded-[16px] border border-[rgba(249,115,22,0.3)] bg-[#14161B] p-3.5 text-xs sm:text-sm leading-relaxed text-[#F8FAFC] whitespace-pre-wrap break-words shadow-[inset_4px_4px_8px_#0b0c0f,inset_-3px_-3px_7px_#22262e]'
-                    : 'max-h-56 overflow-y-auto rounded-[16px] border border-white/12 bg-slate-950/55 p-3.5 text-xs sm:text-sm leading-relaxed text-slate-100/95 whitespace-pre-wrap break-words'
+                    : isCement
+                      ? 'max-h-56 overflow-y-auto rounded-[16px] border border-[#72777e]/35 bg-[#A1A7B0] p-3.5 text-xs sm:text-sm leading-relaxed text-[#111827] whitespace-pre-wrap break-words shadow-[inset_4px_4px_8px_#72777e,inset_-4px_-4px_8px_#b2b9c2]'
+                      : 'max-h-56 overflow-y-auto rounded-[16px] border border-white/12 bg-slate-950/55 p-3.5 text-xs sm:text-sm leading-relaxed text-slate-100/95 whitespace-pre-wrap break-words'
               }
             >
               {update.body}
             </div>
           </div>
+
+          {/* Native In-App Download Progress & Status */}
+          {isNativeAndroidUpdater && installStage !== 'idle' && (
+            <div
+              role="status"
+              aria-live="polite"
+              className={
+                isNeu
+                  ? 'rounded-[18px] border border-white/60 bg-[#E6ECF5] p-3.5 shadow-[inset_4px_4px_8px_#c8d0e0,inset_-4px_-4px_8px_#ffffff] space-y-2.5'
+                  : isDarkOrange
+                    ? 'rounded-[18px] border border-[rgba(249,115,22,0.45)] bg-[#14161B] p-3.5 shadow-[inset_4px_4px_8px_#0b0c0f,inset_-3px_-3px_7px_#22262e] space-y-2.5'
+                    : isCement
+                      ? 'rounded-[18px] border border-[#72777e]/40 bg-[#A1A7B0] p-3.5 shadow-[inset_4px_4px_8px_#72777e,inset_-4px_-4px_8px_#b2b9c2] space-y-2.5'
+                      : 'rounded-[18px] border border-white/15 bg-white/[0.06] p-3.5 space-y-2.5'
+              }
+            >
+              {(installStage === 'downloading' || installStage === 'installing') && (
+                <>
+                  <div className="flex items-center justify-between gap-2 text-xs font-semibold">
+                    <span
+                      className={
+                        isNeu
+                          ? 'text-[#1E293B]'
+                          : isDarkOrange
+                            ? 'text-[#F8FAFC]'
+                            : isCement
+                              ? 'text-[#111827]'
+                              : 'text-white'
+                      }
+                    >
+                      {installStage === 'installing'
+                        ? 'Đã tải xong — đang mở trình cài đặt...'
+                        : indeterminate
+                          ? 'Đang tải bản cập nhật...'
+                          : `Đang tải bản cập nhật... ${downloadPercent}%`}
+                    </span>
+                    <span
+                      className={
+                        'font-mono tabular-nums text-[11px] ' +
+                        (isNeu
+                          ? 'text-[#2456D3]'
+                          : isDarkOrange
+                            ? 'text-[#FB923C]'
+                            : isCement
+                              ? 'text-[#DC2626]'
+                              : 'text-sky-300')
+                      }
+                    >
+                      {downloadedLabel && totalLabel
+                        ? `${downloadedLabel} / ${totalLabel}`
+                        : downloadedLabel
+                          ? downloadedLabel
+                          : `${downloadPercent}%`}
+                    </span>
+                  </div>
+
+                  <div
+                    role="progressbar"
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    aria-valuenow={indeterminate ? undefined : downloadPercent}
+                    className={
+                      'h-2.5 w-full overflow-hidden rounded-full ' +
+                      (isNeu
+                        ? 'bg-[#cfd8e6] shadow-[inset_2px_2px_4px_#b8c2d4,inset_-2px_-2px_4px_#ffffff]'
+                        : isDarkOrange
+                          ? 'bg-[#0b0c0f] border border-[rgba(249,115,22,0.25)]'
+                          : isCement
+                            ? 'bg-[#8E949C] shadow-[inset_2px_2px_4px_#72777e,inset_-2px_-2px_4px_#b2b9c2]'
+                            : 'bg-slate-900/75 border border-white/10')
+                    }
+                  >
+                    <div
+                      className={
+                        'h-full rounded-full transition-all duration-200 ' +
+                        (indeterminate ? 'w-2/3 animate-pulse ' : '') +
+                        (isNeu
+                          ? 'bg-[#2456D3]'
+                          : isDarkOrange
+                            ? 'bg-[linear-gradient(90deg,#F97316,#FB923C)]'
+                            : isCement
+                              ? 'bg-[#DC2626]'
+                              : 'bg-gradient-to-r from-sky-400 to-cyan-300')
+                      }
+                      style={indeterminate ? undefined : { width: `${downloadPercent}%` }}
+                    />
+                  </div>
+                </>
+              )}
+
+              {statusMessage && installStage !== 'downloading' && (
+                <div className="space-y-2">
+                  <p
+                    className={
+                      'text-xs leading-relaxed font-medium ' +
+                      (installStage === 'error'
+                        ? isNeu || isCement
+                          ? 'text-[#B91C1C]'
+                          : 'text-red-300'
+                        : installStage === 'permission-required'
+                          ? isNeu
+                            ? 'text-[#B45309]'
+                            : isDarkOrange
+                              ? 'text-[#FDBA74]'
+                              : isCement
+                                ? 'text-[#991B1B]'
+                                : 'text-amber-200'
+                          : isNeu
+                            ? 'text-[#2456D3]'
+                            : isDarkOrange
+                              ? 'text-[#FB923C]'
+                              : isCement
+                                ? 'text-[#111827]'
+                                : 'text-emerald-200')
+                    }
+                  >
+                    {statusMessage}
+                  </p>
+
+                  {installStage === 'error' && (
+                    <a
+                      href={update.apkDownloadUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      download={update.apkFileName}
+                      className={
+                        'inline-flex items-center gap-1 text-xs font-semibold underline underline-offset-2 ' +
+                        (isNeu
+                          ? 'text-[#2456D3]'
+                          : isDarkOrange
+                            ? 'text-[#FB923C]'
+                            : isCement
+                              ? 'text-[#DC2626]'
+                              : 'text-sky-300')
+                      }
+                    >
+                      Tải thủ công qua trình duyệt
+                    </a>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
 
           <p
             className={
@@ -253,10 +544,20 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
                 ? 'text-[#64748B]'
                 : isDarkOrange
                   ? 'text-[#94A3B8]'
-                  : 'text-slate-300/80')
+                  : isCement
+                    ? 'text-[#374151]'
+                    : 'text-slate-300/80')
             }
           >
-            Tệp <span className="font-mono font-semibold">{update.apkFileName}</span> sẽ được tải trực tiếp từ GitHub Releases để cài đặt đè lên phiên bản hiện tại trên điện thoại.
+            {isNativeAndroidUpdater ? (
+              <>
+                Tệp <span className="font-mono font-semibold">{update.apkFileName}</span> sẽ được tải trực tiếp trong ứng dụng và tự động mở hộp thoại cài đặt cập nhật Android.
+              </>
+            ) : (
+              <>
+                Tệp <span className="font-mono font-semibold">{update.apkFileName}</span> sẽ được tải trực tiếp từ GitHub Releases để cài đặt đè lên phiên bản hiện tại trên điện thoại.
+              </>
+            )}
           </p>
         </div>
 
@@ -268,43 +569,107 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
               ? 'border-[#cbd5e1]/80'
               : isDarkOrange
                 ? 'border-[rgba(249,115,22,0.22)]'
-                : 'border-white/12')
+                : isCement
+                  ? 'border-[#72777e]/45'
+                  : 'border-white/12')
           }
         >
           <button
             type="button"
             onClick={onClose}
+            disabled={isDownloading}
             className={
-              isNeu
+              (isNeu
                 ? 'rounded-full border border-white/70 bg-[#E6ECF5] px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#1E293B] shadow-[4px_4px_8px_#c8d0e0,-4px_-4px_8px_#ffffff] hover:shadow-[2px_2px_4px_#c8d0e0,-2px_-2px_4px_#ffffff] active:shadow-[inset_3px_3px_6px_#c8d0e0,inset_-3px_-3px_6px_#ffffff] transition-all'
                 : isDarkOrange
                   ? 'rounded-full border border-[rgba(249,115,22,0.55)] bg-[#181B20] px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#F8FAFC] shadow-[4px_4px_8px_#0b0c0f,-3px_-3px_7px_#22262e,0_0_10px_rgba(249,115,22,0.14)] hover:text-[#FB923C] transition-all'
-                  : 'rounded-full border border-t-white/40 border-white/20 bg-white/[0.1] hover:bg-white/[0.18] px-5 py-2.5 text-xs sm:text-sm font-semibold text-white/95 transition-colors'
+                  : isCement
+                    ? 'rounded-full border border-[#b2b9c2]/60 bg-[#9298A0] px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#111827] shadow-[5px_5px_10px_#72777e,-5px_-5px_10px_#b2b9c2] hover:bg-[#9ba1a9] active:shadow-[inset_3px_3px_6px_#72777e,inset_-3px_-3px_6px_#b2b9c2] transition-all'
+                    : 'rounded-full border border-t-white/40 border-white/20 bg-white/[0.1] hover:bg-white/[0.18] px-5 py-2.5 text-xs sm:text-sm font-semibold text-white/95 transition-colors') +
+              ' disabled:opacity-45 disabled:pointer-events-none'
             }
           >
             Để sau
           </button>
 
-          <a
-            href={update.apkDownloadUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            download={update.apkFileName}
-            onClick={onClose}
-            className={
-              isNeu
-                ? 'inline-flex items-center justify-center gap-2 rounded-full border border-[#3b6ae0] bg-[#2456D3] hover:bg-[#1e49b8] px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-[5px_5px_12px_#b8c2d4,-4px_-4px_10px_#ffffff] transition-all whitespace-nowrap'
-                : isDarkOrange
-                  ? 'inline-flex items-center justify-center gap-2 rounded-full border border-[#FDBA74]/60 bg-[linear-gradient(135deg,#F97316,#EA580C)] hover:brightness-110 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-[4px_4px_12px_#0b0c0f,-2px_-2px_8px_#22262e,0_0_14px_rgba(249,115,22,0.28)] transition-all whitespace-nowrap'
-                  : 'inline-flex items-center justify-center gap-2 rounded-full border border-t-white/60 border-white/25 bg-gradient-to-b from-sky-400/85 via-cyan-500/80 to-indigo-600/90 hover:from-sky-300/95 hover:to-indigo-500/95 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.5),0_12px_30px_rgba(56,189,248,0.35)] transition-all whitespace-nowrap'
-            }
-          >
-            <svg className="h-4 w-4 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-              <path d="M10.75 2.75a.75.75 0 00-1.5 0v8.614L6.295 8.235a.75.75 0 10-1.09 1.03l4.25 4.5a.75.75 0 001.09 0l4.25-4.5a.75.75 0 00-1.09-1.03l-2.955 3.129V2.75z" />
-              <path d="M3.5 12.75a.75.75 0 00-1.5 0v2.5A2.75 2.75 0 004.75 18h10.5A2.75 2.75 0 0018 15.25v-2.5a.75.75 0 00-1.5 0v2.5c0 .69-.56 1.25-1.25 1.25H4.75c-.69 0-1.25-.56-1.25-1.25v-2.5z" />
-            </svg>
-            <span>Tải bản cập nhật (.apk)</span>
-          </a>
+          {isNativeAndroidUpdater ? (
+            <button
+              type="button"
+              onClick={() => void handleNativeUpdateClick()}
+              disabled={isDownloading}
+              className={
+                (isNeu
+                  ? 'inline-flex items-center justify-center gap-2 rounded-full border border-[#3b6ae0] bg-[#2456D3] hover:bg-[#1e49b8] px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-[5px_5px_12px_#b8c2d4,-4px_-4px_10px_#ffffff] transition-all whitespace-nowrap'
+                  : isDarkOrange
+                    ? 'inline-flex items-center justify-center gap-2 rounded-full border border-[#FDBA74]/60 bg-[linear-gradient(135deg,#F97316,#EA580C)] hover:brightness-110 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-[4px_4px_12px_#0b0c0f,-2px_-2px_8px_#22262e,0_0_14px_rgba(249,115,22,0.28)] transition-all whitespace-nowrap'
+                    : isCement
+                      ? 'inline-flex items-center justify-center gap-2 rounded-full border border-[#EF4444]/60 bg-[#DC2626] hover:bg-[#B91C1C] px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-[5px_5px_12px_#6d7279,-4px_-4px_10px_#b2b9c2] transition-all whitespace-nowrap'
+                      : 'inline-flex items-center justify-center gap-2 rounded-full border border-t-white/60 border-white/25 bg-gradient-to-b from-sky-400/85 via-cyan-500/80 to-indigo-600/90 hover:from-sky-300/95 hover:to-indigo-500/95 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.5),0_12px_30px_rgba(56,189,248,0.35)] transition-all whitespace-nowrap') +
+                ' disabled:opacity-65 disabled:pointer-events-none'
+              }
+            >
+              {isDownloading ? (
+                <>
+                  <svg
+                    className="animate-spin h-4 w-4 shrink-0 text-white"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                    <path
+                      className="opacity-75"
+                      fill="currentColor"
+                      d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                    />
+                  </svg>
+                  <span>
+                    {indeterminate
+                      ? 'Đang tải bản cập nhật...'
+                      : `Đang tải... ${downloadPercent}%`}
+                  </span>
+                </>
+              ) : (
+                <>
+                  <svg className="h-4 w-4 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path d="M10.75 2.75a.75.75 0 00-1.5 0v8.614L6.295 8.235a.75.75 0 10-1.09 1.03l4.25 4.5a.75.75 0 001.09 0l4.25-4.5a.75.75 0 00-1.09-1.03l-2.955 3.129V2.75z" />
+                    <path d="M3.5 12.75a.75.75 0 00-1.5 0v2.5A2.75 2.75 0 004.75 18h10.5A2.75 2.75 0 0018 15.25v-2.5a.75.75 0 00-1.5 0v2.5c0 .69-.56 1.25-1.25 1.25H4.75c-.69 0-1.25-.56-1.25-1.25v-2.5z" />
+                  </svg>
+                  <span>
+                    {installStage === 'installing'
+                      ? 'Mở lại trình cài đặt'
+                      : installStage === 'permission-required'
+                        ? 'Cài đặt ngay'
+                        : 'Cập nhật ngay'}
+                  </span>
+                </>
+              )}
+            </button>
+          ) : (
+            <a
+              href={update.apkDownloadUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              download={update.apkFileName}
+              onClick={onClose}
+              className={
+                isNeu
+                  ? 'inline-flex items-center justify-center gap-2 rounded-full border border-[#3b6ae0] bg-[#2456D3] hover:bg-[#1e49b8] px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-[5px_5px_12px_#b8c2d4,-4px_-4px_10px_#ffffff] transition-all whitespace-nowrap'
+                  : isDarkOrange
+                    ? 'inline-flex items-center justify-center gap-2 rounded-full border border-[#FDBA74]/60 bg-[linear-gradient(135deg,#F97316,#EA580C)] hover:brightness-110 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-[4px_4px_12px_#0b0c0f,-2px_-2px_8px_#22262e,0_0_14px_rgba(249,115,22,0.28)] transition-all whitespace-nowrap'
+                    : isCement
+                      ? 'inline-flex items-center justify-center gap-2 rounded-full border border-[#EF4444]/60 bg-[#DC2626] hover:bg-[#B91C1C] px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-[5px_5px_12px_#6d7279,-4px_-4px_10px_#b2b9c2] transition-all whitespace-nowrap'
+                      : 'inline-flex items-center justify-center gap-2 rounded-full border border-t-white/60 border-white/25 bg-gradient-to-b from-sky-400/85 via-cyan-500/80 to-indigo-600/90 hover:from-sky-300/95 hover:to-indigo-500/95 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.5),0_12px_30px_rgba(56,189,248,0.35)] transition-all whitespace-nowrap'
+              }
+            >
+              <svg className="h-4 w-4 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d="M10.75 2.75a.75.75 0 00-1.5 0v8.614L6.295 8.235a.75.75 0 10-1.09 1.03l4.25 4.5a.75.75 0 001.09 0l4.25-4.5a.75.75 0 00-1.09-1.03l-2.955 3.129V2.75z" />
+                <path d="M3.5 12.75a.75.75 0 00-1.5 0v2.5A2.75 2.75 0 004.75 18h10.5A2.75 2.75 0 0018 15.25v-2.5a.75.75 0 00-1.5 0v2.5c0 .69-.56 1.25-1.25 1.25H4.75c-.69 0-1.25-.56-1.25-1.25v-2.5z" />
+              </svg>
+              <span>Tải bản cập nhật (.apk)</span>
+            </a>
+          )}
         </div>
       </div>
     </div>

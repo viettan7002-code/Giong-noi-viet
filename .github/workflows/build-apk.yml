@@ -88,13 +88,29 @@ jobs:
         run: |
           if [ ! -d "android" ] || [ ! -f "android/gradlew" ] || [ ! -f "android/gradle/wrapper/gradle-wrapper.jar" ]; then
             echo "Thư mục android hoặc gradlew chưa đầy đủ — đang khởi tạo lại bằng npx cap add android..."
+            rm -rf /tmp/custom-android-src
+            mkdir -p /tmp/custom-android-src
             if [ -f "android/app/src/main/AndroidManifest.xml" ]; then
-              cp "android/app/src/main/AndroidManifest.xml" /tmp/custom-AndroidManifest.xml
+              cp "android/app/src/main/AndroidManifest.xml" /tmp/custom-android-src/AndroidManifest.xml
+            fi
+            if [ -f "android/app/src/main/res/xml/file_paths.xml" ]; then
+              cp "android/app/src/main/res/xml/file_paths.xml" /tmp/custom-android-src/file_paths.xml
+            fi
+            if [ -d "android/app/src/main/java" ]; then
+              cp -r "android/app/src/main/java" /tmp/custom-android-src/java
             fi
             rm -rf android
             npx cap add android
-            if [ -f /tmp/custom-AndroidManifest.xml ]; then
-              cp /tmp/custom-AndroidManifest.xml android/app/src/main/AndroidManifest.xml
+            if [ -f /tmp/custom-android-src/AndroidManifest.xml ]; then
+              cp /tmp/custom-android-src/AndroidManifest.xml android/app/src/main/AndroidManifest.xml
+            fi
+            if [ -f /tmp/custom-android-src/file_paths.xml ]; then
+              mkdir -p android/app/src/main/res/xml
+              cp /tmp/custom-android-src/file_paths.xml android/app/src/main/res/xml/file_paths.xml
+            fi
+            if [ -d /tmp/custom-android-src/java ]; then
+              mkdir -p android/app/src/main/java
+              cp -rf /tmp/custom-android-src/java/* android/app/src/main/java/
             fi
           fi
           npx cap sync android
@@ -114,6 +130,7 @@ jobs:
             "<uses-permission android:name=\"android.permission.READ_MEDIA_AUDIO\" />",
             "<uses-permission android:name=\"android.permission.READ_EXTERNAL_STORAGE\" android:maxSdkVersion=\"32\" />",
             "<uses-permission android:name=\"android.permission.WRITE_EXTERNAL_STORAGE\" android:maxSdkVersion=\"32\" />",
+            "<uses-permission android:name=\"android.permission.REQUEST_INSTALL_PACKAGES\" />",
             "<uses-feature android:name=\"android.hardware.microphone\" android:required=\"false\" />"
           ];
           const missing = entries.filter((entry) => {
