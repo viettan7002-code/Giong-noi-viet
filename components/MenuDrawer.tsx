@@ -311,7 +311,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
             : isDarkOrange
               ? 'fixed inset-0 bg-black/75 backdrop-blur-sm transition-opacity'
               : isCement
-                ? 'fixed inset-0 bg-[#111827]/45 backdrop-blur-sm transition-opacity'
+                ? 'fixed inset-0 bg-[#1E293B]/40 backdrop-blur-sm transition-opacity'
                 : 'fixed inset-0 bg-slate-950/70 backdrop-blur-md transition-opacity'
         }
       />
@@ -324,7 +324,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
             : isDarkOrange
               ? 'relative z-10 w-full max-w-md h-full overflow-y-auto border-l border-[rgba(249,115,22,0.55)] bg-[#121418] text-[#F8FAFC] p-5 sm:p-6 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-[-12px_0_32px_rgba(0,0,0,0.75),0_0_16px_rgba(249,115,22,0.14)] flex flex-col gap-5'
               : isCement
-                ? 'relative z-10 w-full max-w-md h-full overflow-y-auto border-l border-[#b2b9c2]/60 bg-[#8E949C] text-[#111827] p-5 sm:p-6 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-[-12px_0_28px_rgba(82,86,92,0.55)] flex flex-col gap-5'
+                ? 'relative z-10 w-full max-w-md h-full overflow-y-auto border-l border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] text-[#7C2D12] p-5 sm:p-6 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-[-12px_0_28px_rgba(100,108,118,0.45)] flex flex-col gap-5'
                 : 'relative z-10 w-full max-w-md h-full overflow-y-auto border-l border-white/25 bg-gradient-to-b from-[#0c1631]/95 via-[#091229]/95 to-[#050814]/98 backdrop-blur-3xl backdrop-saturate-150 p-5 sm:p-6 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-[-20px_0_60px_rgba(0,0,0,0.65)] flex flex-col gap-5'
         }
       >
@@ -337,7 +337,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
               : isDarkOrange
                 ? 'border-[rgba(249,115,22,0.22)]'
                 : isCement
-                  ? 'border-[#72777e]/45'
+                  ? 'border-[rgba(234,88,12,0.35)]'
                   : 'border-white/15')
           }
         >
@@ -352,7 +352,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                   : isDarkOrange
                     ? 'border border-[rgba(249,115,22,0.55)] shadow-[3px_3px_8px_#0b0c0f,-2px_-2px_6px_#22262e,0_0_10px_rgba(249,115,22,0.15)]'
                     : isCement
-                      ? 'border border-[#b2b9c2]/65 shadow-[4px_4px_8px_#72777e,-4px_-4px_8px_#b2b9c2]'
+                      ? 'border border-[rgba(234,88,12,0.65)] shadow-[4px_4px_8px_#8d939a,-4px_-4px_8px_#dce4ee]'
                       : 'border border-white/30')
               }
             />
@@ -365,7 +365,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                     : isDarkOrange
                       ? 'text-[#F8FAFC]'
                       : isCement
-                        ? 'text-[#111827]'
+                        ? 'text-[#EA580C]'
                         : 'text-white')
                 }
               >
@@ -379,7 +379,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                     : isDarkOrange
                       ? 'text-[#94A3B8]'
                       : isCement
-                        ? 'text-[#374151]'
+                        ? 'text-[#7C2D12]'
                         : 'text-sky-200/80')
                 }
               >
@@ -397,7 +397,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                 : isDarkOrange
                   ? 'rounded-full border border-[rgba(249,115,22,0.55)] bg-[#181B20] p-2 text-[#F8FAFC] shadow-[4px_4px_8px_#0b0c0f,-3px_-3px_7px_#22262e,0_0_10px_rgba(249,115,22,0.14)] hover:text-[#FB923C] transition-all shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]/60'
                   : isCement
-                    ? 'rounded-full border border-[#b2b9c2]/60 bg-[#9298A0] p-2 text-[#111827] shadow-[4px_4px_8px_#72777e,-4px_-4px_8px_#b2b9c2] hover:text-[#DC2626] active:shadow-[inset_2px_2px_4px_#72777e,inset_-2px_-2px_4px_#b2b9c2] transition-all shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DC2626]/50'
+                    ? 'rounded-full border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] p-2 text-[#EA580C] shadow-[4px_4px_8px_#8d939a,-4px_-4px_8px_#dce4ee] hover:bg-[#EA580C]/10 active:shadow-[inset_2px_2px_4px_#8d939a,inset_-2px_-2px_4px_#dce4ee] transition-all shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C]/55'
                     : 'rounded-full border border-white/25 bg-white/10 hover:bg-white/20 p-2 text-slate-200 hover:text-white transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/70'
             }
           >
@@ -415,7 +415,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
               : isDarkOrange
                 ? 'grid grid-cols-2 gap-1.5 rounded-[16px] border border-[rgba(249,115,22,0.35)] bg-[#14161B] p-1 shadow-[inset_4px_4px_8px_#0b0c0f,inset_-3px_-3px_7px_#22262e]'
                 : isCement
-                  ? 'grid grid-cols-2 gap-1.5 rounded-[16px] border border-[#72777e]/35 bg-[#A1A7B0] p-1 shadow-[inset_4px_4px_8px_#72777e,inset_-4px_-4px_8px_#b2b9c2]'
+                  ? 'grid grid-cols-2 gap-1.5 rounded-[16px] border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] p-1 shadow-[inset_4px_4px_8px_#8d939a,inset_-4px_-4px_8px_#dce4ee]'
                   : 'grid grid-cols-2 gap-1.5 rounded-[16px] border border-white/15 bg-black/30 p-1'
           }
         >
@@ -430,14 +430,14 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                   : isDarkOrange
                     ? 'bg-[linear-gradient(135deg,#F97316,#EA580C)] text-white border border-[#FDBA74]/55 shadow-[4px_4px_10px_#0b0c0f,-2px_-2px_6px_#22262e,0_0_10px_rgba(249,115,22,0.22)]'
                     : isCement
-                      ? 'bg-[#DC2626] text-white shadow-[4px_4px_8px_#6d7279,-3px_-3px_7px_#b2b9c2]'
+                      ? 'bg-[linear-gradient(135deg,#F97316,#EA580C)] text-white border border-[#FDBA74]/75 shadow-[4px_4px_8px_#8d939a,-3px_-3px_7px_#dce4ee]'
                       : 'bg-gradient-to-b from-sky-400/70 to-indigo-500/70 text-white border border-t-white/45 border-white/20 shadow-md'
                 : isNeu
                   ? 'text-[#64748B] hover:text-[#1E293B]'
                   : isDarkOrange
                     ? 'text-[#94A3B8] hover:text-[#F8FAFC]'
                     : isCement
-                      ? 'text-[#374151] hover:text-[#111827]'
+                      ? 'text-[#EA580C] font-bold hover:text-[#9A3412]'
                       : 'text-slate-300 hover:text-white hover:bg-white/[0.06]')
             }
           >
@@ -454,14 +454,14 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                   : isDarkOrange
                     ? 'bg-[linear-gradient(135deg,#F97316,#EA580C)] text-white border border-[#FDBA74]/55 shadow-[4px_4px_10px_#0b0c0f,-2px_-2px_6px_#22262e,0_0_10px_rgba(249,115,22,0.22)]'
                     : isCement
-                      ? 'bg-[#DC2626] text-white shadow-[4px_4px_8px_#6d7279,-3px_-3px_7px_#b2b9c2]'
+                      ? 'bg-[linear-gradient(135deg,#F97316,#EA580C)] text-white border border-[#FDBA74]/75 shadow-[4px_4px_8px_#8d939a,-3px_-3px_7px_#dce4ee]'
                       : 'bg-gradient-to-b from-sky-400/70 to-indigo-500/70 text-white border border-t-white/45 border-white/20 shadow-md'
                 : isNeu
                   ? 'text-[#64748B] hover:text-[#1E293B]'
                   : isDarkOrange
                     ? 'text-[#94A3B8] hover:text-[#F8FAFC]'
                     : isCement
-                      ? 'text-[#374151] hover:text-[#111827]'
+                      ? 'text-[#EA580C] font-bold hover:text-[#9A3412]'
                       : 'text-slate-300 hover:text-white hover:bg-white/[0.06]')
             }
           >
@@ -478,7 +478,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                   : isDarkOrange
                     ? 'rounded-[24px] border border-[rgba(249,115,22,0.55)] bg-[#181B20] p-4 shadow-[6px_6px_14px_#0b0c0f,-4px_-4px_10px_#22262e,0_0_12px_rgba(249,115,22,0.15)] space-y-3.5'
                     : isCement
-                      ? 'rounded-[24px] border border-[#b2b9c2]/55 bg-[#9298A0] p-4 shadow-[7px_7px_14px_#72777e,-7px_-7px_14px_#b2b9c2] space-y-3.5'
+                      ? 'rounded-[24px] border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] p-4 shadow-[7px_7px_14px_#8d939a,-7px_-7px_14px_#dce4ee] space-y-3.5'
                       : 'rounded-[20px] border border-t-white/30 border-white/15 bg-white/[0.06] p-4 space-y-3.5'
               }
             >
@@ -491,7 +491,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                       : isDarkOrange
                         ? 'text-[#F8FAFC]'
                         : isCement
-                          ? 'text-[#111827]'
+                          ? 'text-[#EA580C]'
                           : 'text-white')
                   }
                 >
@@ -505,7 +505,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                       : isDarkOrange
                         ? 'text-[#94A3B8]'
                         : isCement
-                          ? 'text-[#374151]'
+                          ? 'text-[#7C2D12]'
                           : 'text-slate-300/85')
                   }
                 >
@@ -523,7 +523,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                       : isDarkOrange
                         ? 'text-[#F8FAFC]'
                         : isCement
-                          ? 'text-[#111827]'
+                          ? 'text-[#EA580C]'
                           : 'text-slate-200')
                   }
                 >
@@ -542,7 +542,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                       : isDarkOrange
                         ? 'w-full rounded-[14px] border border-[rgba(249,115,22,0.3)] bg-[#14161B] px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder:text-[#94A3B8]/70 shadow-[inset_4px_4px_8px_#0b0c0f,inset_-3px_-3px_7px_#22262e] focus:outline-none focus:border-[rgba(249,115,22,0.8)] focus:ring-2 focus:ring-[#F97316]/35'
                         : isCement
-                          ? 'w-full rounded-[14px] border border-[#72777e]/35 bg-[#A1A7B0] px-3.5 py-2.5 text-sm text-[#111827] placeholder:text-[#374151]/80 shadow-[inset_4px_4px_8px_#72777e,inset_-4px_-4px_8px_#b2b9c2] focus:outline-none focus:ring-2 focus:ring-[#DC2626]/45'
+                          ? 'w-full rounded-[14px] border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] px-3.5 py-2.5 text-sm text-[#7C2D12] placeholder:text-[#9A3412]/75 shadow-[inset_4px_4px_8px_#8d939a,inset_-4px_-4px_8px_#dce4ee] focus:outline-none focus:ring-2 focus:ring-[#EA580C]/45'
                           : 'w-full rounded-[14px] border border-white/25 bg-slate-950/55 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-300/60'
                   }
                 />
@@ -555,7 +555,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                     : isDarkOrange
                       ? 'rounded-[14px] border border-[rgba(249,115,22,0.28)] bg-[#14161B] p-3 shadow-[inset_4px_4px_8px_#0b0c0f,inset_-3px_-3px_7px_#22262e]'
                       : isCement
-                        ? 'rounded-[14px] border border-[#72777e]/35 bg-[#A1A7B0] p-3 shadow-[inset_4px_4px_8px_#72777e,inset_-4px_-4px_8px_#b2b9c2]'
+                        ? 'rounded-[14px] border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] p-3 shadow-[inset_4px_4px_8px_#8d939a,inset_-4px_-4px_8px_#dce4ee]'
                         : 'rounded-[14px] border border-white/12 bg-slate-950/45 p-3'
                 }
               >
@@ -567,7 +567,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                       : isDarkOrange
                         ? 'text-[#FB923C]'
                         : isCement
-                          ? 'text-[#DC2626]'
+                          ? 'text-[#EA580C]'
                           : 'text-sky-300')
                   }
                 >
@@ -581,7 +581,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                       : isDarkOrange
                         ? 'text-[#94A3B8]'
                         : isCement
-                          ? 'text-[#374151]'
+                          ? 'text-[#7C2D12]'
                           : 'text-slate-200/90')
                   }
                 >
@@ -603,7 +603,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                         : isDarkOrange
                           ? 'bg-[linear-gradient(135deg,#F97316,#EA580C)] hover:brightness-110 text-white border border-[#FDBA74]/60 shadow-[4px_4px_12px_#0b0c0f,-2px_-2px_8px_#22262e,0_0_14px_rgba(249,115,22,0.25)]'
                           : isCement
-                            ? 'bg-[#DC2626] hover:bg-[#B91C1C] text-white border border-[#EF4444]/60 shadow-[5px_5px_12px_#6d7279,-4px_-4px_10px_#b2b9c2]'
+                            ? 'bg-[linear-gradient(135deg,#F97316,#EA580C)] hover:brightness-110 text-white border border-[#FDBA74]/75 shadow-[5px_5px_12px_#8d939a,-4px_-4px_10px_#dce4ee]'
                             : 'bg-gradient-to-b from-sky-400/80 to-indigo-500/80 hover:from-sky-300/90 hover:to-indigo-500/90 text-white border border-t-white/50 border-white/20')
                   }
                 >
@@ -633,7 +633,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                       : isDarkOrange
                         ? 'rounded-full border border-[rgba(249,115,22,0.55)] bg-[#181B20] px-3.5 py-2.5 text-xs font-semibold text-[#F8FAFC] shadow-[4px_4px_8px_#0b0c0f,-3px_-3px_7px_#22262e,0_0_10px_rgba(249,115,22,0.12)] hover:text-[#FB923C] transition-all disabled:opacity-50 whitespace-nowrap'
                         : isCement
-                          ? 'rounded-full border border-[#b2b9c2]/60 bg-[#9298A0] px-3.5 py-2.5 text-xs font-semibold text-[#111827] shadow-[4px_4px_8px_#72777e,-4px_-4px_8px_#b2b9c2] hover:bg-[#9ba1a9] active:shadow-[inset_2px_2px_4px_#72777e,inset_-2px_-2px_4px_#b2b9c2] transition-all disabled:opacity-50 whitespace-nowrap'
+                          ? 'rounded-full border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] px-3.5 py-2.5 text-xs font-semibold text-[#EA580C] shadow-[4px_4px_8px_#8d939a,-4px_-4px_8px_#dce4ee] hover:bg-[#EA580C]/10 active:shadow-[inset_2px_2px_4px_#8d939a,inset_-2px_-2px_4px_#dce4ee] transition-all disabled:opacity-50 whitespace-nowrap'
                           : 'rounded-full border border-white/25 bg-white/[0.1] hover:bg-white/[0.18] px-3.5 py-2.5 text-xs font-semibold text-white transition-colors disabled:opacity-50 whitespace-nowrap'
                   }
                 >
@@ -658,7 +658,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                         : isDarkOrange
                           ? 'text-[#FB923C]'
                           : isCement
-                            ? 'text-[#1E293B]'
+                            ? 'text-[#EA580C] font-semibold'
                             : 'text-emerald-200')
                     }
                   >
@@ -679,7 +679,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                         : isDarkOrange
                           ? 'w-full rounded-full bg-[linear-gradient(135deg,#F97316,#EA580C)] hover:brightness-110 border border-[#FDBA74]/60 px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-[4px_4px_12px_#0b0c0f,-2px_-2px_8px_#22262e,0_0_14px_rgba(249,115,22,0.28)] transition-all disabled:opacity-50'
                           : isCement
-                            ? 'w-full rounded-full bg-[#1E293B] hover:bg-[#0F172A] border border-[#475569]/60 px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-[5px_5px_12px_#6d7279,-4px_-4px_10px_#b2b9c2] transition-all disabled:opacity-50'
+                            ? 'w-full rounded-full bg-[linear-gradient(135deg,#F97316,#EA580C)] hover:brightness-110 border border-[#FDBA74]/75 px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-[5px_5px_12px_#8d939a,-4px_-4px_10px_#dce4ee] transition-all disabled:opacity-50'
                             : 'w-full rounded-full bg-gradient-to-b from-emerald-400/85 to-teal-600/90 hover:from-emerald-300/90 hover:to-teal-500/95 border border-t-emerald-100/60 border-white/20 px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-[0_10px_28px_rgba(16,185,129,0.3)] transition-all disabled:opacity-50'
                     }
                   >
@@ -696,7 +696,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                       : isDarkOrange
                         ? 'rounded-[12px] border border-red-500/45 bg-[#1a1416] px-3 py-2.5 text-xs text-red-200 leading-relaxed break-words [overflow-wrap:anywhere]'
                         : isCement
-                          ? 'rounded-[12px] border border-[#DC2626]/45 bg-[#A1A7B0] px-3 py-2.5 text-xs font-medium text-[#991B1B] leading-relaxed break-words [overflow-wrap:anywhere]'
+                          ? 'rounded-[12px] border border-[rgba(234,88,12,0.85)] bg-[#B0B7C0] px-3 py-2.5 text-xs font-semibold text-[#7C2D12] shadow-[inset_3px_3px_6px_#8d939a,inset_-3px_-3px_6px_#dce4ee] leading-relaxed break-words [overflow-wrap:anywhere]'
                           : 'rounded-[12px] border border-red-400/35 bg-red-500/20 px-3 py-2.5 text-xs text-red-100 leading-relaxed break-words [overflow-wrap:anywhere]'
                   }
                 >
@@ -712,7 +712,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                       : isDarkOrange
                         ? 'rounded-[12px] border border-emerald-500/45 bg-[#141a18] px-3 py-2.5 text-xs text-emerald-200 leading-relaxed'
                         : isCement
-                          ? 'rounded-[12px] border border-[#1E293B]/35 bg-[#A1A7B0] px-3 py-2.5 text-xs font-medium text-[#111827] leading-relaxed'
+                          ? 'rounded-[12px] border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] px-3 py-2.5 text-xs font-semibold text-[#EA580C] shadow-[inset_3px_3px_6px_#8d939a,inset_-3px_-3px_6px_#dce4ee] leading-relaxed'
                           : 'rounded-[12px] border border-emerald-400/35 bg-emerald-500/20 px-3 py-2.5 text-xs text-emerald-100 leading-relaxed'
                   }
                 >
@@ -732,7 +732,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                       : isDarkOrange
                         ? 'text-[#FB923C]'
                         : isCement
-                          ? 'text-[#1E293B]'
+                          ? 'text-[#EA580C]'
                           : 'text-sky-200/85')
                   }
                 >
@@ -748,7 +748,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                       : isDarkOrange
                         ? 'rounded-[16px] border border-[rgba(249,115,22,0.28)] bg-[#14161B] px-4 py-5 text-center text-xs text-[#94A3B8] shadow-[inset_4px_4px_8px_#0b0c0f,inset_-3px_-3px_7px_#22262e]'
                         : isCement
-                          ? 'rounded-[16px] border border-[#72777e]/35 bg-[#A1A7B0] px-4 py-5 text-center text-xs text-[#374151] shadow-[inset_4px_4px_8px_#72777e,inset_-4px_-4px_8px_#b2b9c2]'
+                          ? 'rounded-[16px] border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] px-4 py-5 text-center text-xs text-[#7C2D12] shadow-[inset_4px_4px_8px_#8d939a,inset_-4px_-4px_8px_#dce4ee]'
                           : 'rounded-[16px] border border-white/10 bg-white/[0.03] px-4 py-5 text-center text-xs text-slate-400'
                   }
                 >
@@ -773,8 +773,8 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                                 : 'border-[rgba(249,115,22,0.45)] bg-[#181B20] shadow-[5px_5px_12px_#0b0c0f,-3px_-3px_8px_#22262e,0_0_10px_rgba(249,115,22,0.12)]'
                               : isCement
                                 ? isActive
-                                  ? 'border-[#DC2626]/65 bg-[#9298A0] shadow-[7px_7px_14px_#72777e,-7px_-7px_14px_#b2b9c2]'
-                                  : 'border-[#b2b9c2]/55 bg-[#9298A0] shadow-[5px_5px_10px_#72777e,-5px_-5px_10px_#b2b9c2]'
+                                  ? 'border-[#EA580C] bg-[#B0B7C0] shadow-[7px_7px_14px_#8d939a,-7px_-7px_14px_#dce4ee]'
+                                  : 'border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] shadow-[5px_5px_10px_#8d939a,-5px_-5px_10px_#dce4ee]'
                                 : isActive
                                   ? 'border-sky-300/60 bg-sky-500/15 shadow-[0_8px_24px_rgba(56,189,248,0.2)]'
                                   : 'border-white/15 bg-white/[0.05]')
@@ -790,7 +790,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                                   : isDarkOrange
                                     ? 'text-[#F8FAFC]'
                                     : isCement
-                                      ? 'text-[#111827]'
+                                      ? 'text-[#EA580C]'
                                       : 'text-white')
                               }
                             >
@@ -804,7 +804,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                                   : isDarkOrange
                                     ? 'text-[#94A3B8]'
                                     : isCement
-                                      ? 'text-[#374151]'
+                                      ? 'text-[#7C2D12]'
                                       : 'text-slate-300/85')
                               }
                             >
@@ -821,7 +821,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                                 : isDarkOrange
                                   ? 'rounded-lg border border-rose-500/45 bg-[#181B20] px-2 py-1 text-[11px] font-semibold text-rose-300 shadow-[3px_3px_6px_#0b0c0f,-2px_-2px_5px_#22262e] transition-colors shrink-0'
                                   : isCement
-                                    ? 'rounded-lg border border-[#b2b9c2]/60 bg-[#9298A0] px-2 py-1 text-[11px] font-semibold text-[#DC2626] shadow-[3px_3px_6px_#72777e,-3px_-3px_6px_#b2b9c2] transition-colors shrink-0'
+                                    ? 'rounded-lg border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] px-2 py-1 text-[11px] font-semibold text-[#EA580C] hover:bg-[linear-gradient(135deg,#F97316,#EA580C)] hover:text-white hover:border-[#FDBA74]/75 shadow-[3px_3px_6px_#8d939a,-3px_-3px_6px_#dce4ee] transition-all shrink-0'
                                     : 'rounded-lg border border-white/15 bg-white/5 hover:bg-rose-500/25 px-2 py-1 text-[11px] text-slate-300 hover:text-rose-100 transition-colors shrink-0'
                             }
                           >
@@ -835,7 +835,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                             onClose();
                           }}
                           className={
-                            'w-full rounded-full py-1.5 text-xs font-semibold transition-colors ' +
+                            'w-full rounded-full py-1.5 text-xs font-semibold transition-all ' +
                             (isNeu
                               ? isActive
                                 ? 'bg-[#2456D3] text-white shadow-[3px_3px_6px_#b8c2d4,-2px_-2px_6px_#ffffff]'
@@ -846,8 +846,8 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                                   : 'bg-[#181B20] text-[#F8FAFC] border border-[rgba(249,115,22,0.5)] shadow-[4px_4px_8px_#0b0c0f,-3px_-3px_7px_#22262e] hover:text-[#FB923C]'
                                 : isCement
                                   ? isActive
-                                    ? 'bg-[#DC2626] text-white border border-[#EF4444]/60 shadow-[4px_4px_8px_#6d7279,-3px_-3px_7px_#b2b9c2]'
-                                    : 'bg-[#9298A0] text-[#111827] border border-[#b2b9c2]/60 shadow-[4px_4px_8px_#72777e,-4px_-4px_8px_#b2b9c2] hover:text-[#DC2626]'
+                                    ? 'bg-[linear-gradient(135deg,#F97316,#EA580C)] text-white border border-[#FDBA74]/75 shadow-[4px_4px_8px_#8d939a,-3px_-3px_7px_#dce4ee]'
+                                    : 'bg-[#B0B7C0] text-[#EA580C] border border-[rgba(234,88,12,0.65)] shadow-[4px_4px_8px_#8d939a,-4px_-4px_8px_#dce4ee] hover:bg-[#EA580C]/10'
                                   : isActive
                                     ? 'bg-sky-400/30 text-sky-100 border border-sky-300/40'
                                     : 'bg-white/10 hover:bg-white/20 text-white border border-white/15')
@@ -870,7 +870,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                   : isDarkOrange
                     ? 'rounded-[24px] border border-[rgba(249,115,22,0.55)] bg-[#181B20] p-4 shadow-[6px_6px_14px_#0b0c0f,-4px_-4px_10px_#22262e,0_0_12px_rgba(249,115,22,0.15)] space-y-3.5'
                     : isCement
-                      ? 'rounded-[24px] border border-[#b2b9c2]/55 bg-[#9298A0] p-4 shadow-[7px_7px_14px_#72777e,-7px_-7px_14px_#b2b9c2] space-y-3.5'
+                      ? 'rounded-[24px] border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] p-4 shadow-[7px_7px_14px_#8d939a,-7px_-7px_14px_#dce4ee] space-y-3.5'
                       : 'rounded-[20px] border border-t-white/30 border-white/15 bg-white/[0.06] p-4 space-y-3.5'
               }
             >
@@ -883,7 +883,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                       : isDarkOrange
                         ? 'text-[#FB923C]'
                         : isCement
-                          ? 'text-[#1E293B]'
+                          ? 'text-[#EA580C]'
                           : 'text-sky-200/85')
                   }
                 >
@@ -898,7 +898,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                         : isDarkOrange
                           ? 'text-[#FB923C]'
                           : isCement
-                            ? 'text-[#DC2626]'
+                            ? 'text-[#EA580C]'
                             : 'text-emerald-300/90')
                     }
                   >
@@ -914,7 +914,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                     : isDarkOrange
                       ? 'flex items-center justify-between gap-3 rounded-[14px] border border-[rgba(249,115,22,0.28)] bg-[#14161B] px-3.5 py-3 shadow-[inset_4px_4px_8px_#0b0c0f,inset_-3px_-3px_7px_#22262e]'
                       : isCement
-                        ? 'flex items-center justify-between gap-3 rounded-[14px] border border-[#72777e]/35 bg-[#A1A7B0] px-3.5 py-3 shadow-[inset_4px_4px_8px_#72777e,inset_-4px_-4px_8px_#b2b9c2]'
+                        ? 'flex items-center justify-between gap-3 rounded-[14px] border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] px-3.5 py-3 shadow-[inset_4px_4px_8px_#8d939a,inset_-4px_-4px_8px_#dce4ee]'
                         : 'flex items-center justify-between gap-3 rounded-[14px] border border-white/12 bg-slate-950/45 px-3.5 py-3'
                 }
               >
@@ -927,7 +927,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                         : isDarkOrange
                           ? 'text-[#F8FAFC]'
                           : isCement
-                            ? 'text-[#111827]'
+                            ? 'text-[#EA580C]'
                             : 'text-white')
                     }
                   >
@@ -941,7 +941,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                         : isDarkOrange
                           ? 'text-[#94A3B8]'
                           : isCement
-                            ? 'text-[#374151]'
+                            ? 'text-[#7C2D12]'
                             : 'text-slate-300/80')
                     }
                   >
@@ -967,10 +967,10 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                             ? 'bg-[#F97316] border-[#FDBA74]/70'
                             : 'bg-[#121418] border-[rgba(249,115,22,0.35)]')
                         : isCement
-                          ? 'focus-visible:ring-[#DC2626]/50 ' +
+                          ? 'focus-visible:ring-[#EA580C]/55 ' +
                             (autoEmotion
-                              ? 'bg-[#DC2626] border-[#EF4444]/60'
-                              : 'bg-[#72777e]/65 border-[#b2b9c2]/60')
+                              ? 'bg-[linear-gradient(135deg,#F97316,#EA580C)] border-[#FDBA74]/75'
+                              : 'bg-[#8d939a]/65 border-[rgba(234,88,12,0.55)]')
                           : 'focus-visible:ring-sky-300/70 ' +
                             (autoEmotion
                               ? 'bg-sky-500 border-sky-300/60'
@@ -993,7 +993,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                     : isDarkOrange
                       ? 'flex items-center justify-between gap-3 rounded-[14px] border border-[rgba(249,115,22,0.28)] bg-[#14161B] px-3.5 py-3 shadow-[inset_4px_4px_8px_#0b0c0f,inset_-3px_-3px_7px_#22262e]'
                       : isCement
-                        ? 'flex items-center justify-between gap-3 rounded-[14px] border border-[#72777e]/35 bg-[#A1A7B0] px-3.5 py-3 shadow-[inset_4px_4px_8px_#72777e,inset_-4px_-4px_8px_#b2b9c2]'
+                        ? 'flex items-center justify-between gap-3 rounded-[14px] border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] px-3.5 py-3 shadow-[inset_4px_4px_8px_#8d939a,inset_-4px_-4px_8px_#dce4ee]'
                         : 'flex items-center justify-between gap-3 rounded-[14px] border border-white/12 bg-slate-950/45 px-3.5 py-3'
                 }
               >
@@ -1006,7 +1006,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                         : isDarkOrange
                           ? 'text-[#F8FAFC]'
                           : isCement
-                            ? 'text-[#111827]'
+                            ? 'text-[#EA580C]'
                             : 'text-white')
                     }
                   >
@@ -1020,7 +1020,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                         : isDarkOrange
                           ? 'text-[#94A3B8]'
                           : isCement
-                            ? 'text-[#374151]'
+                            ? 'text-[#7C2D12]'
                             : 'text-slate-300/80')
                     }
                   >
@@ -1046,10 +1046,10 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                             ? 'bg-[#F97316] border-[#FDBA74]/70'
                             : 'bg-[#121418] border-[rgba(249,115,22,0.35)]')
                         : isCement
-                          ? 'focus-visible:ring-[#DC2626]/50 ' +
+                          ? 'focus-visible:ring-[#EA580C]/55 ' +
                             (autoDialogue
-                              ? 'bg-[#DC2626] border-[#EF4444]/60'
-                              : 'bg-[#72777e]/65 border-[#b2b9c2]/60')
+                              ? 'bg-[linear-gradient(135deg,#F97316,#EA580C)] border-[#FDBA74]/75'
+                              : 'bg-[#8d939a]/65 border-[rgba(234,88,12,0.55)]')
                           : 'focus-visible:ring-sky-300/70 ' +
                             (autoDialogue
                               ? 'bg-sky-500 border-sky-300/60'
@@ -1074,7 +1074,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                   : isDarkOrange
                     ? 'rounded-[24px] border border-[rgba(249,115,22,0.55)] bg-[#181B20] p-4 shadow-[6px_6px_14px_#0b0c0f,-4px_-4px_10px_#22262e,0_0_12px_rgba(249,115,22,0.15)] space-y-3'
                     : isCement
-                      ? 'rounded-[24px] border border-[#b2b9c2]/55 bg-[#9298A0] p-4 shadow-[7px_7px_14px_#72777e,-7px_-7px_14px_#b2b9c2] space-y-3'
+                      ? 'rounded-[24px] border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] p-4 shadow-[7px_7px_14px_#8d939a,-7px_-7px_14px_#dce4ee] space-y-3'
                       : 'rounded-[20px] border border-t-white/30 border-white/15 bg-white/[0.06] p-4 space-y-3'
               }
             >
@@ -1087,7 +1087,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                       : isDarkOrange
                         ? 'text-[#FB923C]'
                         : isCement
-                          ? 'text-[#1E293B]'
+                          ? 'text-[#EA580C]'
                           : 'text-sky-200/85')
                   }
                 >
@@ -1101,7 +1101,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                       : isDarkOrange
                         ? 'text-[#94A3B8]'
                         : isCement
-                          ? 'text-[#374151]'
+                          ? 'text-[#7C2D12]'
                           : 'text-slate-300/75')
                   }
                 >
@@ -1122,7 +1122,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                       : isDarkOrange
                         ? 'border-[rgba(249,115,22,0.45)] bg-[#181B20] shadow-[5px_5px_10px_#0b0c0f,-3px_-3px_8px_#22262e,0_0_10px_rgba(249,115,22,0.1)] hover:border-[rgba(249,115,22,0.75)]'
                         : isCement
-                          ? 'border-[#b2b9c2]/55 bg-[#9298A0] shadow-[5px_5px_10px_#72777e,-5px_-5px_10px_#b2b9c2] hover:bg-[#9ba1a9]'
+                          ? 'border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] shadow-[5px_5px_10px_#8d939a,-5px_-5px_10px_#dce4ee] hover:bg-[#EA580C]/10'
                           : theme === 'dark'
                             ? 'border-emerald-400/50 bg-sky-500/15 shadow-[0_6px_20px_rgba(56,189,248,0.18)]'
                             : 'border-white/15 bg-slate-950/45 hover:bg-white/[0.08]')
@@ -1144,7 +1144,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                             : isDarkOrange
                               ? 'text-[#F8FAFC]'
                               : isCement
-                                ? 'text-[#111827]'
+                                ? 'text-[#EA580C]'
                                 : 'text-white')
                         }
                       >
@@ -1158,7 +1158,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                             : isDarkOrange
                               ? 'text-[#94A3B8]'
                               : isCement
-                                ? 'text-[#374151]'
+                                ? 'text-[#7C2D12]'
                                 : 'text-slate-300/80')
                         }
                       >
@@ -1190,7 +1190,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                       : isDarkOrange
                         ? 'border-[rgba(249,115,22,0.45)] bg-[#181B20] shadow-[5px_5px_10px_#0b0c0f,-3px_-3px_8px_#22262e,0_0_10px_rgba(249,115,22,0.1)] hover:border-[rgba(249,115,22,0.75)]'
                         : isCement
-                          ? 'border-[#b2b9c2]/55 bg-[#9298A0] shadow-[5px_5px_10px_#72777e,-5px_-5px_10px_#b2b9c2] hover:bg-[#9ba1a9]'
+                          ? 'border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] shadow-[5px_5px_10px_#8d939a,-5px_-5px_10px_#dce4ee] hover:bg-[#EA580C]/10'
                           : theme === 'light-neu'
                             ? 'border-emerald-400/50 bg-sky-500/15'
                             : 'border-white/15 bg-slate-950/45 hover:bg-white/[0.08]')
@@ -1212,7 +1212,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                             : isDarkOrange
                               ? 'text-[#F8FAFC]'
                               : isCement
-                                ? 'text-[#111827]'
+                                ? 'text-[#EA580C]'
                                 : 'text-white')
                         }
                       >
@@ -1226,7 +1226,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                             : isDarkOrange
                               ? 'text-[#94A3B8]'
                               : isCement
-                                ? 'text-[#374151]'
+                                ? 'text-[#7C2D12]'
                                 : 'text-slate-300/80')
                         }
                       >
@@ -1256,7 +1256,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                       : isDarkOrange
                         ? 'border-[rgba(249,115,22,0.8)] bg-[#14161B] shadow-[inset_4px_4px_8px_#0b0c0f,inset_-3px_-3px_7px_#22262e,0_0_12px_rgba(249,115,22,0.2)]'
                         : isCement
-                          ? 'border-[#b2b9c2]/55 bg-[#9298A0] shadow-[5px_5px_10px_#72777e,-5px_-5px_10px_#b2b9c2] hover:bg-[#9ba1a9]'
+                          ? 'border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] shadow-[5px_5px_10px_#8d939a,-5px_-5px_10px_#dce4ee] hover:bg-[#EA580C]/10'
                           : 'border-[rgba(249,115,22,0.45)] bg-slate-950/45 hover:bg-white/[0.08]')
                   }
                 >
@@ -1276,7 +1276,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                             : isDarkOrange
                               ? 'text-[#F8FAFC]'
                               : isCement
-                                ? 'text-[#111827]'
+                                ? 'text-[#EA580C]'
                                 : 'text-white')
                         }
                       >
@@ -1290,7 +1290,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                             : isDarkOrange
                               ? 'text-[#94A3B8]'
                               : isCement
-                                ? 'text-[#374151]'
+                                ? 'text-[#7C2D12]'
                                 : 'text-slate-300/80')
                         }
                       >
@@ -1320,16 +1320,16 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                       : isDarkOrange
                         ? 'border-[rgba(249,115,22,0.45)] bg-[#181B20] shadow-[5px_5px_10px_#0b0c0f,-3px_-3px_8px_#22262e,0_0_10px_rgba(249,115,22,0.1)] hover:border-[rgba(249,115,22,0.75)]'
                         : isCement
-                          ? 'border-[#DC2626]/65 bg-[#A1A7B0] shadow-[inset_4px_4px_8px_#72777e,inset_-4px_-4px_8px_#b2b9c2]'
-                          : 'border-white/20 bg-slate-950/45 hover:bg-white/[0.08]')
+                          ? 'border-[#EA580C] bg-[#B0B7C0] shadow-[inset_4px_4px_8px_#8d939a,inset_-4px_-4px_8px_#dce4ee]'
+                          : 'border-[rgba(234,88,12,0.45)] bg-slate-950/45 hover:bg-white/[0.08]')
                   }
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <span
                       aria-hidden="true"
-                      className="h-9 w-9 shrink-0 rounded-[10px] border border-[#b2b9c2]/70 bg-[#9298A0] flex items-center justify-center shadow-[3px_3px_6px_#72777e,-3px_-3px_6px_#b2b9c2]"
+                      className="h-9 w-9 shrink-0 rounded-[10px] border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] flex items-center justify-center shadow-[3px_3px_6px_#8d939a,-3px_-3px_6px_#dce4ee]"
                     >
-                      <span className="h-3.5 w-3.5 rounded-full bg-[#DC2626]" />
+                      <span className="h-3.5 w-3.5 rounded-full bg-[#EA580C]" />
                     </span>
                     <div className="min-w-0">
                       <div
@@ -1340,7 +1340,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                             : isDarkOrange
                               ? 'text-[#F8FAFC]'
                               : isCement
-                                ? 'text-[#111827]'
+                                ? 'text-[#EA580C]'
                                 : 'text-white')
                         }
                       >
@@ -1354,18 +1354,18 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                             : isDarkOrange
                               ? 'text-[#94A3B8]'
                               : isCement
-                                ? 'text-[#374151]'
+                                ? 'text-[#7C2D12]'
                                 : 'text-slate-300/80')
                         }
                       >
-                        Nardo Grey · Thể thao nổi khối
+                        Cement Grey · Viền & chữ cam
                       </div>
                     </div>
                   </div>
                   {theme === 'cement-neumorphism' && (
                     <span
                       aria-hidden="true"
-                      className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#DC2626] text-xs font-bold text-white shadow-sm"
+                      className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(135deg,#F97316,#EA580C)] text-xs font-bold text-white shadow-sm"
                     >
                       ✓
                     </span>
@@ -1383,7 +1383,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                   : isDarkOrange
                     ? 'rounded-[24px] border border-[rgba(249,115,22,0.55)] bg-[#181B20] p-4 shadow-[6px_6px_14px_#0b0c0f,-4px_-4px_10px_#22262e,0_0_12px_rgba(249,115,22,0.15)] space-y-3'
                     : isCement
-                      ? 'rounded-[24px] border border-[#b2b9c2]/55 bg-[#9298A0] p-4 shadow-[7px_7px_14px_#72777e,-7px_-7px_14px_#b2b9c2] space-y-3'
+                      ? 'rounded-[24px] border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] p-4 shadow-[7px_7px_14px_#8d939a,-7px_-7px_14px_#dce4ee] space-y-3'
                       : 'rounded-[20px] border border-t-white/30 border-white/15 bg-white/[0.06] p-4 space-y-3'
               }
             >
@@ -1396,7 +1396,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                       : isDarkOrange
                         ? 'text-[#F8FAFC]'
                         : isCement
-                          ? 'text-[#111827]'
+                          ? 'text-[#EA580C]'
                           : 'text-white')
                   }
                 >
@@ -1410,7 +1410,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                       : isDarkOrange
                         ? 'text-[#94A3B8]'
                         : isCement
-                          ? 'text-[#374151]'
+                          ? 'text-[#7C2D12]'
                           : 'text-slate-300/85')
                   }
                 >
@@ -1431,7 +1431,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                     : isDarkOrange
                       ? 'w-full rounded-[14px] border border-[rgba(249,115,22,0.3)] bg-[#14161B] px-3 py-2.5 text-xs font-mono text-[#F8FAFC] placeholder:text-[#94A3B8]/70 shadow-[inset_4px_4px_8px_#0b0c0f,inset_-3px_-3px_7px_#22262e] focus:outline-none focus:border-[rgba(249,115,22,0.8)] focus:ring-2 focus:ring-[#F97316]/35 resize-y'
                       : isCement
-                        ? 'w-full rounded-[14px] border border-[#72777e]/35 bg-[#A1A7B0] px-3 py-2.5 text-xs font-mono text-[#111827] placeholder:text-[#374151]/80 shadow-[inset_4px_4px_8px_#72777e,inset_-4px_-4px_8px_#b2b9c2] focus:outline-none focus:ring-2 focus:ring-[#DC2626]/45 resize-y'
+                        ? 'w-full rounded-[14px] border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] px-3 py-2.5 text-xs font-mono text-[#7C2D12] placeholder:text-[#9A3412]/75 shadow-[inset_4px_4px_8px_#8d939a,inset_-4px_-4px_8px_#dce4ee] focus:outline-none focus:ring-2 focus:ring-[#EA580C]/45 resize-y'
                         : 'w-full rounded-[14px] border border-white/25 bg-slate-950/60 px-3 py-2.5 text-xs font-mono text-white placeholder:text-slate-400/80 focus:outline-none focus:ring-2 focus:ring-sky-300/60 resize-y'
                 }
               />
@@ -1472,7 +1472,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                       : isDarkOrange
                         ? 'flex-1 rounded-full bg-[linear-gradient(135deg,#F97316,#EA580C)] hover:brightness-110 border border-[#FDBA74]/60 px-4 py-2.5 text-xs font-semibold text-white shadow-[4px_4px_12px_#0b0c0f,-2px_-2px_8px_#22262e,0_0_14px_rgba(249,115,22,0.28)] transition-all'
                         : isCement
-                          ? 'flex-1 rounded-full bg-[#DC2626] hover:bg-[#B91C1C] border border-[#EF4444]/60 px-4 py-2.5 text-xs font-semibold text-white shadow-[5px_5px_12px_#6d7279,-4px_-4px_10px_#b2b9c2] transition-all'
+                          ? 'flex-1 rounded-full bg-[linear-gradient(135deg,#F97316,#EA580C)] hover:brightness-110 border border-[#FDBA74]/75 px-4 py-2.5 text-xs font-semibold text-white shadow-[5px_5px_12px_#8d939a,-4px_-4px_10px_#dce4ee] transition-all'
                           : 'flex-1 rounded-full bg-gradient-to-b from-sky-400/90 to-indigo-600/90 hover:from-sky-300 hover:to-indigo-500 border border-t-white/50 border-white/20 px-4 py-2.5 text-xs font-semibold text-white shadow-md transition-all'
                   }
                 >
@@ -1490,14 +1490,14 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                         : isDarkOrange
                           ? 'border-emerald-500/45 bg-[#141a18] text-emerald-200'
                           : isCement
-                            ? 'border-[#1E293B]/35 bg-[#A1A7B0] font-medium text-[#111827]'
+                            ? 'border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] font-semibold text-[#EA580C] shadow-[inset_3px_3px_6px_#8d939a,inset_-3px_-3px_6px_#dce4ee]'
                             : 'border-emerald-400/35 bg-emerald-500/20 text-emerald-100'
                       : isNeu
                         ? 'border-red-200 bg-red-50 text-red-700'
                         : isDarkOrange
                           ? 'border-red-500/45 bg-[#1a1416] text-red-200'
                           : isCement
-                            ? 'border-[#DC2626]/45 bg-[#A1A7B0] font-medium text-[#991B1B]'
+                            ? 'border-[rgba(234,88,12,0.85)] bg-[#B0B7C0] font-semibold text-[#7C2D12] shadow-[inset_3px_3px_6px_#8d939a,inset_-3px_-3px_6px_#dce4ee]'
                             : 'border-red-400/35 bg-red-500/20 text-red-100')
                   }
                 >
@@ -1513,7 +1513,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                   : isDarkOrange
                     ? 'rounded-[24px] border border-[rgba(249,115,22,0.55)] bg-[#181B20] p-4 shadow-[6px_6px_14px_#0b0c0f,-4px_-4px_10px_#22262e,0_0_12px_rgba(249,115,22,0.15)] space-y-3'
                     : isCement
-                      ? 'rounded-[24px] border border-[#b2b9c2]/55 bg-[#9298A0] p-4 shadow-[7px_7px_14px_#72777e,-7px_-7px_14px_#b2b9c2] space-y-3'
+                      ? 'rounded-[24px] border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] p-4 shadow-[7px_7px_14px_#8d939a,-7px_-7px_14px_#dce4ee] space-y-3'
                       : 'rounded-[20px] border border-t-white/30 border-white/15 bg-white/[0.06] p-4 space-y-3'
               }
             >
@@ -1526,7 +1526,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                       : isDarkOrange
                         ? 'text-[#FB923C]'
                         : isCement
-                          ? 'text-[#1E293B]'
+                          ? 'text-[#EA580C]'
                           : 'text-sky-200')
                   }
                 >
@@ -1546,7 +1546,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                         : isDarkOrange
                           ? 'rounded-[10px] border border-red-500/45 bg-[#181B20] hover:bg-red-500/15 px-2.5 py-1 text-[11px] font-semibold text-red-300 shadow-[3px_3px_6px_#0b0c0f,-2px_-2px_5px_#22262e] transition-colors'
                           : isCement
-                            ? 'rounded-[10px] border border-[#b2b9c2]/60 bg-[#9298A0] px-2.5 py-1 text-[11px] font-semibold text-[#DC2626] shadow-[3px_3px_6px_#72777e,-3px_-3px_6px_#b2b9c2] hover:bg-[#9ba1a9] transition-colors'
+                            ? 'rounded-[10px] border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] px-2.5 py-1 text-[11px] font-semibold text-[#EA580C] shadow-[3px_3px_6px_#8d939a,-3px_-3px_6px_#dce4ee] hover:bg-[linear-gradient(135deg,#F97316,#EA580C)] hover:text-white hover:border-[#FDBA74]/75 transition-all'
                             : 'rounded-[10px] border border-red-400/35 bg-red-500/15 hover:bg-red-500/25 px-2.5 py-1 text-[11px] font-semibold text-red-200 transition-colors'
                     }
                   >
@@ -1564,7 +1564,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                       : isDarkOrange
                         ? 'text-[#94A3B8]'
                         : isCement
-                          ? 'text-[#374151]'
+                          ? 'text-[#7C2D12]'
                           : 'text-slate-300/75')
                   }
                 >
@@ -1577,7 +1577,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                         : isDarkOrange
                           ? 'text-[#FB923C]'
                           : isCement
-                            ? 'text-[#DC2626]'
+                            ? 'text-[#EA580C]'
                             : 'text-sky-200')
                     }
                   >
@@ -1604,7 +1604,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                         : isDarkOrange
                           ? 'border-emerald-500/45 bg-emerald-500/15 text-emerald-300'
                           : isCement
-                            ? 'border-[#1E293B]/35 bg-[#1E293B] text-white'
+                            ? 'border-[#FDBA74]/75 bg-[linear-gradient(135deg,#F97316,#EA580C)] text-white'
                             : 'border-emerald-400/45 bg-emerald-500/20 text-emerald-200'
                       : isExhausted
                         ? isNeu
@@ -1612,14 +1612,14 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                           : isDarkOrange
                             ? 'border-amber-500/45 bg-amber-500/15 text-amber-300'
                             : isCement
-                              ? 'border-[#DC2626]/45 bg-[#DC2626]/15 text-[#991B1B]'
+                              ? 'border-[rgba(234,88,12,0.75)] bg-[#B0B7C0] text-[#7C2D12]'
                               : 'border-amber-400/45 bg-amber-500/20 text-amber-200'
                         : isNeu
                           ? 'border-[#2456D3]/25 bg-[#2456D3]/10 text-[#2456D3]'
                           : isDarkOrange
                             ? 'border-[rgba(249,115,22,0.45)] bg-[#F97316]/15 text-[#FB923C]'
                             : isCement
-                              ? 'border-[#374151]/35 bg-[#8E949C] text-[#111827]'
+                              ? 'border-[rgba(234,88,12,0.6)] bg-[#B0B7C0] text-[#EA580C]'
                               : 'border-sky-300/30 bg-sky-500/15 text-sky-200';
 
                     return (
@@ -1637,8 +1637,8 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                                 : 'border-[rgba(249,115,22,0.28)] bg-[#14161B] shadow-[inset_4px_4px_8px_#0b0c0f,inset_-3px_-3px_7px_#22262e]'
                               : isCement
                                 ? isActive
-                                  ? 'border-[#DC2626]/60 bg-[#9298A0] shadow-[5px_5px_10px_#72777e,-5px_-5px_10px_#b2b9c2]'
-                                  : 'border-[#72777e]/35 bg-[#A1A7B0] shadow-[inset_3px_3px_6px_#72777e,inset_-3px_-3px_6px_#b2b9c2]'
+                                  ? 'border-[#EA580C] bg-[#B0B7C0] shadow-[5px_5px_10px_#8d939a,-5px_-5px_10px_#dce4ee]'
+                                  : 'border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] shadow-[inset_3px_3px_6px_#8d939a,inset_-3px_-3px_6px_#dce4ee]'
                                 : isActive
                                   ? 'border-emerald-300/40 bg-emerald-500/10'
                                   : 'border-white/15 bg-slate-950/45')
@@ -1654,7 +1654,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                                   : isDarkOrange
                                     ? 'text-[#94A3B8]'
                                     : isCement
-                                      ? 'text-[#374151]'
+                                      ? 'text-[#7C2D12]'
                                       : 'text-slate-400')
                               }
                             >
@@ -1668,7 +1668,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                                   : isDarkOrange
                                     ? 'text-[#F8FAFC]'
                                     : isCement
-                                      ? 'text-[#111827]'
+                                      ? 'text-[#EA580C]'
                                       : 'text-white')
                               }
                             >
@@ -1699,7 +1699,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                                   : isDarkOrange
                                     ? 'rounded-[10px] border border-[#FDBA74]/55 bg-[linear-gradient(135deg,#F97316,#EA580C)] hover:brightness-110 px-2.5 py-1 text-[11px] font-semibold text-white transition-all whitespace-nowrap'
                                     : isCement
-                                      ? 'rounded-[10px] border border-[#EF4444]/60 bg-[#DC2626] hover:bg-[#B91C1C] px-2.5 py-1 text-[11px] font-semibold text-white transition-colors whitespace-nowrap'
+                                      ? 'rounded-[10px] border border-[#FDBA74]/75 bg-[linear-gradient(135deg,#F97316,#EA580C)] hover:brightness-110 px-2.5 py-1 text-[11px] font-semibold text-white transition-all whitespace-nowrap shadow-[3px_3px_6px_#8d939a,-2px_-2px_5px_#dce4ee]'
                                       : 'rounded-[10px] border border-sky-300/35 bg-sky-500/20 hover:bg-sky-500/35 px-2.5 py-1 text-[11px] font-semibold text-sky-100 transition-colors whitespace-nowrap'
                               }
                             >
@@ -1719,7 +1719,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                                 : isDarkOrange
                                   ? 'rounded-[10px] border border-[rgba(249,115,22,0.45)] bg-[#181B20] hover:text-red-300 px-2.5 py-1 text-[11px] font-medium text-[#F8FAFC] shadow-[3px_3px_6px_#0b0c0f,-2px_-2px_5px_#22262e] transition-colors'
                                   : isCement
-                                    ? 'rounded-[10px] border border-[#b2b9c2]/60 bg-[#9298A0] hover:text-[#DC2626] px-2.5 py-1 text-[11px] font-medium text-[#111827] shadow-[3px_3px_6px_#72777e,-3px_-3px_6px_#b2b9c2] transition-colors'
+                                    ? 'rounded-[10px] border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] hover:bg-[linear-gradient(135deg,#F97316,#EA580C)] hover:text-white hover:border-[#FDBA74]/75 px-2.5 py-1 text-[11px] font-semibold text-[#EA580C] shadow-[3px_3px_6px_#8d939a,-3px_-3px_6px_#dce4ee] transition-all'
                                     : 'rounded-[10px] border border-white/15 bg-white/[0.08] hover:bg-red-500/25 hover:border-red-400/40 px-2.5 py-1 text-[11px] font-medium text-slate-200 hover:text-red-100 transition-colors'
                             }
                           >
@@ -1743,7 +1743,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
               : isDarkOrange
                 ? 'border-[rgba(249,115,22,0.22)] text-[#94A3B8]'
                 : isCement
-                  ? 'border-[#72777e]/45 text-[#374151]'
+                  ? 'border-[rgba(234,88,12,0.35)] text-[#7C2D12]'
                   : 'border-white/12 text-slate-400')
           }
         >
@@ -1757,7 +1757,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                     : isDarkOrange
                       ? 'text-[#F8FAFC]'
                       : isCement
-                        ? 'text-[#111827]'
+                        ? 'text-[#EA580C]'
                         : 'text-slate-200'
                 }
               >
@@ -1777,7 +1777,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                     : isDarkOrange
                       ? 'border-[rgba(249,115,22,0.55)] bg-[#181B20] text-[#FB923C] shadow-[4px_4px_8px_#0b0c0f,-3px_-3px_7px_#22262e,0_0_10px_rgba(249,115,22,0.12)] hover:text-[#FDBA74]'
                       : isCement
-                        ? 'border-[#b2b9c2]/60 bg-[#9298A0] text-[#1E293B] shadow-[4px_4px_8px_#72777e,-4px_-4px_8px_#b2b9c2] hover:text-[#DC2626] active:shadow-[inset_2px_2px_4px_#72777e,inset_-2px_-2px_4px_#b2b9c2]'
+                        ? 'border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] text-[#EA580C] shadow-[4px_4px_8px_#8d939a,-4px_-4px_8px_#dce4ee] hover:bg-[#EA580C]/10 active:shadow-[inset_2px_2px_4px_#8d939a,inset_-2px_-2px_4px_#dce4ee]'
                         : 'border-sky-300/35 bg-sky-500/15 hover:bg-sky-500/25 text-sky-100')
                 }
               >
@@ -1822,14 +1822,14 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                     : isDarkOrange
                       ? 'border-[rgba(249,115,22,0.4)] bg-[#14161B] text-[#FB923C]'
                       : isCement
-                        ? 'border-[#1E293B]/35 bg-[#A1A7B0] font-medium text-[#111827]'
+                        ? 'border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] font-semibold text-[#EA580C] shadow-[inset_2px_2px_4px_#8d939a,inset_-2px_-2px_4px_#dce4ee]'
                         : 'border-emerald-400/30 bg-emerald-500/15 text-emerald-100'
                   : isNeu
                     ? 'border-amber-200 bg-amber-50 text-amber-700'
                     : isDarkOrange
                       ? 'border-amber-500/40 bg-[#1a1714] text-amber-200'
                       : isCement
-                        ? 'border-[#DC2626]/45 bg-[#A1A7B0] font-medium text-[#991B1B]'
+                        ? 'border-[rgba(234,88,12,0.85)] bg-[#B0B7C0] font-semibold text-[#7C2D12] shadow-[inset_2px_2px_4px_#8d939a,inset_-2px_-2px_4px_#dce4ee]'
                         : 'border-amber-400/30 bg-amber-500/15 text-amber-100')
               }
             >
@@ -1847,7 +1847,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                   : isDarkOrange
                     ? 'text-[#FB923C]'
                     : isCement
-                      ? 'text-[#DC2626]'
+                      ? 'text-[#EA580C]'
                       : 'text-sky-200')
               }
             >

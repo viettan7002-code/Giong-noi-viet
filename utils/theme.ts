@@ -47,7 +47,7 @@ export function applyDocumentTheme(theme: AppTheme): void {
     html.classList.remove('dark');
     html.setAttribute('data-theme', 'cement-neumorphism');
     body.className =
-      'bg-[#8E949C] text-[#111827] antialiased selection:bg-[#DC2626]/25 selection:text-[#111827]';
+      'bg-[#B0B7C0] text-[#7C2D12] antialiased selection:bg-[#EA580C]/25 selection:text-[#7C2D12]';
   } else {
     html.classList.add('dark');
     html.removeAttribute('data-theme');
