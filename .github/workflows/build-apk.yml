@@ -7,6 +7,9 @@ on:
       - master
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build-android-apk:
     runs-on: ubuntu-latest
@@ -57,9 +60,24 @@ jobs:
           rm -f package-lock.json
           npm install --no-audit --no-fund --legacy-peer-deps
 
+      - name: Generate dynamic version
+        run: |
+          VERSION_TAG="v1.0.${{ github.run_number }}"
+          VERSION_NUM="1.0.${{ github.run_number }}"
+          echo "VERSION_TAG=$VERSION_TAG" >> "$GITHUB_ENV"
+          echo "VERSION_NUM=$VERSION_NUM" >> "$GITHUB_ENV"
+          echo "VITE_APP_VERSION=$VERSION_TAG" >> "$GITHUB_ENV"
+          echo "VITE_GITHUB_REPO=${{ github.repository }}" >> "$GITHUB_ENV"
+          node -e '
+            const fs = require("fs");
+            const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
+            pkg.version = process.env.VERSION_NUM || ("1.0." + (process.env.GITHUB_RUN_NUMBER || "1"));
+            fs.writeFileSync("package.json", JSON.stringify(pkg, null, 2) + "\n");
+          '
+
       - name: Build web bundle
         env:
-          VITE_APP_VERSION: 1.0.${{ github.run_number }}
+          VITE_APP_VERSION: ${{ env.VERSION_TAG }}
           VITE_GITHUB_REPO: ${{ github.repository }}
         run: npm run build
 
@@ -131,12 +149,68 @@ jobs:
           if (fs.existsSync(gradlePath)) {
             let content = fs.readFileSync(gradlePath, "utf8");
             const runNumber = Number(process.env.GITHUB_RUN_NUMBER || "1") || 1;
-            const versionName = "1.0." + runNumber;
+            const versionName = process.env.VERSION_NUM || ("1.0." + runNumber);
             content = content.replace(/versionCode\s+\d+/, "versionCode " + runNumber);
             content = content.replace(/versionName\s+"[^"]*"/, "versionName \"" + versionName + "\"");
             fs.writeFileSync(gradlePath, content, "utf8");
           }
           '
+
+      - name: Configure fixed debug keystore
+        run: |
+          mkdir -p "$HOME/.android" android/app
+          rm -f "$HOME/.android/debug.keystore" android/app/debug.keystore
+          if [ -f ".github/signing/debug.keystore" ]; then
+            cp -f ".github/signing/debug.keystore" "$HOME/.android/debug.keystore"
+            cp -f ".github/signing/debug.keystore" "android/app/debug.keystore"
+          else
+            keytool -genkeypair -v \
+              -keystore "$HOME/.android/debug.keystore" \
+              -storepass android \
+              -alias androiddebugkey \
+              -keypass android \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -startdate "2025/01/01 00:00:00" \
+              -dname "CN=GiongNoiViet,OU=Dev,O=TanNguyen,L=TayNinh,ST=TayNinh,C=VN"
+            cp -f "$HOME/.android/debug.keystore" "android/app/debug.keystore"
+          fi
+          node -e '
+          const fs = require("fs");
+          const gradlePath = "android/app/build.gradle";
+          if (fs.existsSync(gradlePath)) {
+            let content = fs.readFileSync(gradlePath, "utf8");
+            const signingBlock = [
+              "    signingConfigs {",
+              "        debug {",
+              "            storeFile file(\"debug.keystore\")",
+              "            storePassword \"android\"",
+              "            keyAlias \"androiddebugkey\"",
+              "            keyPassword \"android\"",
+              "        }",
+              "    }"
+            ].join("\n");
+            if (!content.includes("signingConfigs {")) {
+              content = content.replace(/(\n\s*buildTypes\s*\{)/, "\n" + signingBlock + "$1");
+            }
+            if (!content.includes("signingConfig signingConfigs.debug")) {
+              if (/buildTypes\s*\{[\s\S]*?\bdebug\s*\{/.test(content)) {
+                content = content.replace(
+                  /(buildTypes\s*\{[\s\S]*?\bdebug\s*\{)/,
+                  "$1\n            signingConfig signingConfigs.debug"
+                );
+              } else {
+                content = content.replace(
+                  /(buildTypes\s*\{)/,
+                  "$1\n        debug {\n            signingConfig signingConfigs.debug\n        }"
+                );
+              }
+            }
+            fs.writeFileSync(gradlePath, content, "utf8");
+          }
+          '
+          keytool -list -v -keystore android/app/debug.keystore -storepass android | grep -E "Alias|Owner|Valid|SHA1|SHA256" || true
 
       - name: Build Debug APK
         working-directory: android
@@ -153,15 +227,19 @@ jobs:
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          tag_name: v1.0.${{ github.run_number }}
-          name: Giọng Nói Việt v1.0.${{ github.run_number }}
+          tag_name: ${{ env.VERSION_TAG }}
+          name: Giọng Nói Việt ${{ env.VERSION_TAG }}
           body: |
-            Bản phát hành tự động **Giọng Nói Việt v1.0.${{ github.run_number }}**.
+            Bản phát hành tự động **Giọng Nói Việt ${{ env.VERSION_TAG }}**.
 
             - Tệp cài đặt Android: `app-debug.apk`
             - Tải tệp `.apk` trực tiếp trên điện thoại để cài đặt đè lên phiên bản cũ.
           draft: false
           prerelease: false
+          make_latest: true
+          fail_on_unmatched_files: true
           generate_release_notes: true
           files: android/app/build/outputs/apk/debug/app-debug.apk

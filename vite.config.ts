@@ -18,7 +18,8 @@ function readPackageVersion(): string {
 }
 
 export default defineConfig(() => {
-  const appVersion = process.env.VITE_APP_VERSION?.trim() || readPackageVersion();
+  const rawVersion = process.env.VITE_APP_VERSION?.trim() || readPackageVersion();
+  const appVersion = rawVersion.replace(/^[vV]+/, '').trim() || '1.0.0';
   const githubRepo = process.env.VITE_GITHUB_REPO?.trim() || 'viettan7002-code/App-m-i-';
 
   return {

@@ -784,7 +784,7 @@ export default function App() {
     setUpdateCheckNotice(null);
 
     try {
-      const result = await checkForAppUpdate();
+      const result = await checkForAppUpdate({ diagnose: true });
       if (result.status === 'update-available') {
         setUpdateInfo(result.update);
         setUpdateModalOpen(true);
@@ -799,8 +799,8 @@ export default function App() {
         });
       } else if (result.status === 'no-release') {
         setUpdateCheckNotice({
-          ok: true,
-          text: `Chưa có bản phát hành mới hơn v${APP_VERSION} trên GitHub Releases.`,
+          ok: false,
+          text: result.message,
         });
       } else {
         setUpdateCheckNotice({
