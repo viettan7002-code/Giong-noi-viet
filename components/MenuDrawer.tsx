@@ -85,6 +85,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
   onCheckForUpdate,
 }) => {
   const isNeu = theme === 'light-neu';
+  const isDarkOrange = theme === 'dark-neumorphism-orange';
   const [activeTab, setActiveTab] = useState<'clone' | 'apikeys'>(initialTab);
   const [profileName, setProfileName] = useState('Giọng của tôi');
   const [isRecording, setIsRecording] = useState(false);
@@ -306,7 +307,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
         className={
           isNeu
             ? 'fixed inset-0 bg-[#1E293B]/30 backdrop-blur-sm transition-opacity'
-            : 'fixed inset-0 bg-slate-950/70 backdrop-blur-md transition-opacity'
+            : isDarkOrange
+              ? 'fixed inset-0 bg-black/75 backdrop-blur-sm transition-opacity'
+              : 'fixed inset-0 bg-slate-950/70 backdrop-blur-md transition-opacity'
         }
       />
 
@@ -315,14 +318,20 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
         className={
           isNeu
             ? 'relative z-10 w-full max-w-md h-full overflow-y-auto border-l border-white/70 bg-[#E6ECF5] text-[#1E293B] p-5 sm:p-6 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-[-12px_0_32px_rgba(148,163,184,0.45)] flex flex-col gap-5'
-            : 'relative z-10 w-full max-w-md h-full overflow-y-auto border-l border-white/25 bg-gradient-to-b from-[#0c1631]/95 via-[#091229]/95 to-[#050814]/98 backdrop-blur-3xl backdrop-saturate-150 p-5 sm:p-6 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-[-20px_0_60px_rgba(0,0,0,0.65)] flex flex-col gap-5'
+            : isDarkOrange
+              ? 'relative z-10 w-full max-w-md h-full overflow-y-auto border-l border-[rgba(249,115,22,0.55)] bg-[#121418] text-[#F8FAFC] p-5 sm:p-6 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-[-12px_0_32px_rgba(0,0,0,0.75),0_0_16px_rgba(249,115,22,0.14)] flex flex-col gap-5'
+              : 'relative z-10 w-full max-w-md h-full overflow-y-auto border-l border-white/25 bg-gradient-to-b from-[#0c1631]/95 via-[#091229]/95 to-[#050814]/98 backdrop-blur-3xl backdrop-saturate-150 p-5 sm:p-6 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-[-20px_0_60px_rgba(0,0,0,0.65)] flex flex-col gap-5'
         }
       >
         {/* Top Bar */}
         <div
           className={
             'flex items-center justify-between gap-3 pb-4 border-b ' +
-            (isNeu ? 'border-[#cbd5e1]/80' : 'border-white/15')
+            (isNeu
+              ? 'border-[#cbd5e1]/80'
+              : isDarkOrange
+                ? 'border-[rgba(249,115,22,0.22)]'
+                : 'border-white/15')
           }
         >
           <div className="flex items-center gap-3 min-w-0">
@@ -333,14 +342,26 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                 'h-10 w-10 rounded-[12px] object-cover shrink-0 ' +
                 (isNeu
                   ? 'border border-white/80 shadow-[3px_3px_6px_#c8d0e0,-3px_-3px_6px_#ffffff]'
-                  : 'border border-white/30')
+                  : isDarkOrange
+                    ? 'border border-[rgba(249,115,22,0.55)] shadow-[3px_3px_8px_#0b0c0f,-2px_-2px_6px_#22262e,0_0_10px_rgba(249,115,22,0.15)]'
+                    : 'border border-white/30')
               }
             />
             <div className="min-w-0">
-              <h2 className={'text-base font-bold truncate ' + (isNeu ? 'text-[#1E293B]' : 'text-white')}>
+              <h2
+                className={
+                  'text-base font-bold truncate ' +
+                  (isNeu ? 'text-[#1E293B]' : isDarkOrange ? 'text-[#F8FAFC]' : 'text-white')
+                }
+              >
                 Menu GIỌNG NÓI VIỆT
               </h2>
-              <p className={'text-xs truncate ' + (isNeu ? 'text-[#64748B]' : 'text-sky-200/80')}>
+              <p
+                className={
+                  'text-xs truncate ' +
+                  (isNeu ? 'text-[#64748B]' : isDarkOrange ? 'text-[#94A3B8]' : 'text-sky-200/80')
+                }
+              >
                 Sao chép giọng nói & API Key
               </p>
             </div>
@@ -352,7 +373,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
             className={
               isNeu
                 ? 'rounded-full border border-white/70 bg-[#E6ECF5] p-2 text-[#1E293B] shadow-[4px_4px_8px_#c8d0e0,-4px_-4px_8px_#ffffff] hover:shadow-[2px_2px_4px_#c8d0e0,-2px_-2px_4px_#ffffff] active:shadow-[inset_2px_2px_4px_#c8d0e0,inset_-2px_-2px_4px_#ffffff] transition-all shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2456D3]/50'
-                : 'rounded-full border border-white/25 bg-white/10 hover:bg-white/20 p-2 text-slate-200 hover:text-white transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/70'
+                : isDarkOrange
+                  ? 'rounded-full border border-[rgba(249,115,22,0.55)] bg-[#181B20] p-2 text-[#F8FAFC] shadow-[4px_4px_8px_#0b0c0f,-3px_-3px_7px_#22262e,0_0_10px_rgba(249,115,22,0.14)] hover:text-[#FB923C] transition-all shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]/60'
+                  : 'rounded-full border border-white/25 bg-white/10 hover:bg-white/20 p-2 text-slate-200 hover:text-white transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/70'
             }
           >
             <svg className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
@@ -366,7 +389,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
           className={
             isNeu
               ? 'grid grid-cols-2 gap-1.5 rounded-[16px] border border-white/50 bg-[#E6ECF5] p-1 shadow-[inset_4px_4px_8px_#c8d0e0,inset_-4px_-4px_8px_#ffffff]'
-              : 'grid grid-cols-2 gap-1.5 rounded-[16px] border border-white/15 bg-black/30 p-1'
+              : isDarkOrange
+                ? 'grid grid-cols-2 gap-1.5 rounded-[16px] border border-[rgba(249,115,22,0.35)] bg-[#14161B] p-1 shadow-[inset_4px_4px_8px_#0b0c0f,inset_-3px_-3px_7px_#22262e]'
+                : 'grid grid-cols-2 gap-1.5 rounded-[16px] border border-white/15 bg-black/30 p-1'
           }
         >
           <button
@@ -377,10 +402,14 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
               (activeTab === 'clone'
                 ? isNeu
                   ? 'bg-[#2456D3] text-white shadow-[3px_3px_8px_#b8c2d4,-2px_-2px_6px_#ffffff]'
-                  : 'bg-gradient-to-b from-sky-400/70 to-indigo-500/70 text-white border border-t-white/45 border-white/20 shadow-md'
+                  : isDarkOrange
+                    ? 'bg-[linear-gradient(135deg,#F97316,#EA580C)] text-white border border-[#FDBA74]/55 shadow-[4px_4px_10px_#0b0c0f,-2px_-2px_6px_#22262e,0_0_10px_rgba(249,115,22,0.22)]'
+                    : 'bg-gradient-to-b from-sky-400/70 to-indigo-500/70 text-white border border-t-white/45 border-white/20 shadow-md'
                 : isNeu
                   ? 'text-[#64748B] hover:text-[#1E293B]'
-                  : 'text-slate-300 hover:text-white hover:bg-white/[0.06]')
+                  : isDarkOrange
+                    ? 'text-[#94A3B8] hover:text-[#F8FAFC]'
+                    : 'text-slate-300 hover:text-white hover:bg-white/[0.06]')
             }
           >
             Thu & Sao chép giọng
@@ -393,10 +422,14 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
               (activeTab === 'apikeys'
                 ? isNeu
                   ? 'bg-[#2456D3] text-white shadow-[3px_3px_8px_#b8c2d4,-2px_-2px_6px_#ffffff]'
-                  : 'bg-gradient-to-b from-sky-400/70 to-indigo-500/70 text-white border border-t-white/45 border-white/20 shadow-md'
+                  : isDarkOrange
+                    ? 'bg-[linear-gradient(135deg,#F97316,#EA580C)] text-white border border-[#FDBA74]/55 shadow-[4px_4px_10px_#0b0c0f,-2px_-2px_6px_#22262e,0_0_10px_rgba(249,115,22,0.22)]'
+                    : 'bg-gradient-to-b from-sky-400/70 to-indigo-500/70 text-white border border-t-white/45 border-white/20 shadow-md'
                 : isNeu
                   ? 'text-[#64748B] hover:text-[#1E293B]'
-                  : 'text-slate-300 hover:text-white hover:bg-white/[0.06]')
+                  : isDarkOrange
+                    ? 'text-[#94A3B8] hover:text-[#F8FAFC]'
+                    : 'text-slate-300 hover:text-white hover:bg-white/[0.06]')
             }
           >
             Quản lý API Key
@@ -409,14 +442,30 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
               className={
                 isNeu
                   ? 'rounded-[24px] border border-white/60 bg-[#E6ECF5] p-4 shadow-[8px_8px_16px_#c8d0e0,-8px_-8px_16px_#ffffff] space-y-3.5'
-                  : 'rounded-[20px] border border-t-white/30 border-white/15 bg-white/[0.06] p-4 space-y-3.5'
+                  : isDarkOrange
+                    ? 'rounded-[24px] border border-[rgba(249,115,22,0.55)] bg-[#181B20] p-4 shadow-[6px_6px_14px_#0b0c0f,-4px_-4px_10px_#22262e,0_0_12px_rgba(249,115,22,0.15)] space-y-3.5'
+                    : 'rounded-[20px] border border-t-white/30 border-white/15 bg-white/[0.06] p-4 space-y-3.5'
               }
             >
               <div>
-                <h3 className={'text-sm font-bold ' + (isNeu ? 'text-[#1E293B]' : 'text-white')}>
+                <h3
+                  className={
+                    'text-sm font-bold ' +
+                    (isNeu ? 'text-[#1E293B]' : isDarkOrange ? 'text-[#F8FAFC]' : 'text-white')
+                  }
+                >
                   Thu giọng để sao chép giọng của bạn
                 </h3>
-                <p className={'text-xs mt-1 leading-relaxed ' + (isNeu ? 'text-[#64748B]' : 'text-slate-300/85')}>
+                <p
+                  className={
+                    'text-xs mt-1 leading-relaxed ' +
+                    (isNeu
+                      ? 'text-[#64748B]'
+                      : isDarkOrange
+                        ? 'text-[#94A3B8]'
+                        : 'text-slate-300/85')
+                  }
+                >
                   Thu âm từ 5–20 giây (hoặc tải tệp ghi âm sẵn) để AI phân tích chất giọng, cao độ và nhịp nói riêng của bạn.
                 </p>
               </div>
@@ -424,7 +473,10 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
               <div>
                 <label
                   htmlFor="clone-voice-name"
-                  className={'block text-xs font-semibold mb-1.5 ' + (isNeu ? 'text-[#1E293B]' : 'text-slate-200')}
+                  className={
+                    'block text-xs font-semibold mb-1.5 ' +
+                    (isNeu ? 'text-[#1E293B]' : isDarkOrange ? 'text-[#F8FAFC]' : 'text-slate-200')
+                  }
                 >
                   Tên bản sao giọng nói
                 </label>
@@ -438,7 +490,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                   className={
                     isNeu
                       ? 'w-full rounded-[14px] border border-white/50 bg-[#E6ECF5] px-3.5 py-2.5 text-sm text-[#1E293B] placeholder:text-[#64748B]/75 shadow-[inset_4px_4px_8px_#c8d0e0,inset_-4px_-4px_8px_#ffffff] focus:outline-none focus:ring-2 focus:ring-[#2456D3]/45'
-                      : 'w-full rounded-[14px] border border-white/25 bg-slate-950/55 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-300/60'
+                      : isDarkOrange
+                        ? 'w-full rounded-[14px] border border-[rgba(249,115,22,0.3)] bg-[#14161B] px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder:text-[#94A3B8]/70 shadow-[inset_4px_4px_8px_#0b0c0f,inset_-3px_-3px_7px_#22262e] focus:outline-none focus:border-[rgba(249,115,22,0.8)] focus:ring-2 focus:ring-[#F97316]/35'
+                        : 'w-full rounded-[14px] border border-white/25 bg-slate-950/55 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-300/60'
                   }
                 />
               </div>
@@ -447,13 +501,25 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                 className={
                   isNeu
                     ? 'rounded-[14px] border border-white/40 bg-[#E6ECF5] p-3 shadow-[inset_3px_3px_6px_#c8d0e0,inset_-3px_-3px_6px_#ffffff]'
-                    : 'rounded-[14px] border border-white/12 bg-slate-950/45 p-3'
+                    : isDarkOrange
+                      ? 'rounded-[14px] border border-[rgba(249,115,22,0.28)] bg-[#14161B] p-3 shadow-[inset_4px_4px_8px_#0b0c0f,inset_-3px_-3px_7px_#22262e]'
+                      : 'rounded-[14px] border border-white/12 bg-slate-950/45 p-3'
                 }
               >
-                <div className={'text-[11px] font-semibold mb-1 ' + (isNeu ? 'text-[#2456D3]' : 'text-sky-300')}>
+                <div
+                  className={
+                    'text-[11px] font-semibold mb-1 ' +
+                    (isNeu ? 'text-[#2456D3]' : isDarkOrange ? 'text-[#FB923C]' : 'text-sky-300')
+                  }
+                >
                   Đoạn đọc mẫu gợi ý
                 </div>
-                <p className={'text-xs leading-relaxed italic ' + (isNeu ? 'text-[#64748B]' : 'text-slate-200/90')}>
+                <p
+                  className={
+                    'text-xs leading-relaxed italic ' +
+                    (isNeu ? 'text-[#64748B]' : isDarkOrange ? 'text-[#94A3B8]' : 'text-slate-200/90')
+                  }
+                >
                   "{SAMPLE_READING_SCRIPT}"
                 </p>
               </div>
@@ -469,7 +535,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                       ? 'bg-gradient-to-b from-rose-500 to-red-600 text-white border border-rose-200/50 shadow-[0_8px_22px_rgba(244,63,94,0.35)]'
                       : isNeu
                         ? 'bg-[#2456D3] hover:bg-[#1e49b8] text-white border border-[#3b6ae0] shadow-[5px_5px_10px_#b8c2d4,-4px_-4px_10px_#ffffff]'
-                        : 'bg-gradient-to-b from-sky-400/80 to-indigo-500/80 hover:from-sky-300/90 hover:to-indigo-500/90 text-white border border-t-white/50 border-white/20')
+                        : isDarkOrange
+                          ? 'bg-[linear-gradient(135deg,#F97316,#EA580C)] hover:brightness-110 text-white border border-[#FDBA74]/60 shadow-[4px_4px_12px_#0b0c0f,-2px_-2px_8px_#22262e,0_0_14px_rgba(249,115,22,0.25)]'
+                          : 'bg-gradient-to-b from-sky-400/80 to-indigo-500/80 hover:from-sky-300/90 hover:to-indigo-500/90 text-white border border-t-white/50 border-white/20')
                   }
                 >
                   {isRecording ? (
@@ -495,7 +563,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                   className={
                     isNeu
                       ? 'rounded-full border border-white/70 bg-[#E6ECF5] px-3.5 py-2.5 text-xs font-semibold text-[#1E293B] shadow-[4px_4px_8px_#c8d0e0,-4px_-4px_8px_#ffffff] hover:shadow-[2px_2px_4px_#c8d0e0,-2px_-2px_4px_#ffffff] transition-all disabled:opacity-50 whitespace-nowrap'
-                      : 'rounded-full border border-white/25 bg-white/[0.1] hover:bg-white/[0.18] px-3.5 py-2.5 text-xs font-semibold text-white transition-colors disabled:opacity-50 whitespace-nowrap'
+                      : isDarkOrange
+                        ? 'rounded-full border border-[rgba(249,115,22,0.55)] bg-[#181B20] px-3.5 py-2.5 text-xs font-semibold text-[#F8FAFC] shadow-[4px_4px_8px_#0b0c0f,-3px_-3px_7px_#22262e,0_0_10px_rgba(249,115,22,0.12)] hover:text-[#FB923C] transition-all disabled:opacity-50 whitespace-nowrap'
+                        : 'rounded-full border border-white/25 bg-white/[0.1] hover:bg-white/[0.18] px-3.5 py-2.5 text-xs font-semibold text-white transition-colors disabled:opacity-50 whitespace-nowrap'
                   }
                 >
                   Tải file âm thanh
@@ -511,7 +581,16 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
 
               {samplePreviewUrl && (
                 <div className="space-y-2.5 pt-1">
-                  <div className={'text-xs font-medium ' + (isNeu ? 'text-emerald-700' : 'text-emerald-200')}>
+                  <div
+                    className={
+                      'text-xs font-medium ' +
+                      (isNeu
+                        ? 'text-emerald-700'
+                        : isDarkOrange
+                          ? 'text-[#FB923C]'
+                          : 'text-emerald-200')
+                    }
+                  >
                     Bản thu mẫu sẵn sàng — nghe thử trước khi sao chép:
                   </div>
                   <audio
@@ -526,7 +605,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                     className={
                       isNeu
                         ? 'w-full rounded-full bg-[#2456D3] hover:bg-[#1e49b8] border border-[#3b6ae0] px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-[5px_5px_12px_#b8c2d4,-4px_-4px_10px_#ffffff] transition-all disabled:opacity-50'
-                        : 'w-full rounded-full bg-gradient-to-b from-emerald-400/85 to-teal-600/90 hover:from-emerald-300/90 hover:to-teal-500/95 border border-t-emerald-100/60 border-white/20 px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-[0_10px_28px_rgba(16,185,129,0.3)] transition-all disabled:opacity-50'
+                        : isDarkOrange
+                          ? 'w-full rounded-full bg-[linear-gradient(135deg,#F97316,#EA580C)] hover:brightness-110 border border-[#FDBA74]/60 px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-[4px_4px_12px_#0b0c0f,-2px_-2px_8px_#22262e,0_0_14px_rgba(249,115,22,0.28)] transition-all disabled:opacity-50'
+                          : 'w-full rounded-full bg-gradient-to-b from-emerald-400/85 to-teal-600/90 hover:from-emerald-300/90 hover:to-teal-500/95 border border-t-emerald-100/60 border-white/20 px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-[0_10px_28px_rgba(16,185,129,0.3)] transition-all disabled:opacity-50'
                     }
                   >
                     {cloning ? 'Đang phân tích & sao chép giọng...' : 'Phân tích & Sao chép giọng nói'}
@@ -539,7 +620,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                   className={
                     isNeu
                       ? 'rounded-[12px] border border-red-200 bg-red-50 px-3 py-2.5 text-xs text-red-700 leading-relaxed break-words [overflow-wrap:anywhere]'
-                      : 'rounded-[12px] border border-red-400/35 bg-red-500/20 px-3 py-2.5 text-xs text-red-100 leading-relaxed break-words [overflow-wrap:anywhere]'
+                      : isDarkOrange
+                        ? 'rounded-[12px] border border-red-500/45 bg-[#1a1416] px-3 py-2.5 text-xs text-red-200 leading-relaxed break-words [overflow-wrap:anywhere]'
+                        : 'rounded-[12px] border border-red-400/35 bg-red-500/20 px-3 py-2.5 text-xs text-red-100 leading-relaxed break-words [overflow-wrap:anywhere]'
                   }
                 >
                   {cloneError}
@@ -551,7 +634,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                   className={
                     isNeu
                       ? 'rounded-[12px] border border-emerald-200 bg-emerald-50 px-3 py-2.5 text-xs text-emerald-700 leading-relaxed'
-                      : 'rounded-[12px] border border-emerald-400/35 bg-emerald-500/20 px-3 py-2.5 text-xs text-emerald-100 leading-relaxed'
+                      : isDarkOrange
+                        ? 'rounded-[12px] border border-emerald-500/45 bg-[#141a18] px-3 py-2.5 text-xs text-emerald-200 leading-relaxed'
+                        : 'rounded-[12px] border border-emerald-400/35 bg-emerald-500/20 px-3 py-2.5 text-xs text-emerald-100 leading-relaxed'
                   }
                 >
                   {cloneSuccess}
@@ -565,7 +650,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                 <h3
                   className={
                     'text-xs font-bold uppercase tracking-wider ' +
-                    (isNeu ? 'text-[#2456D3]' : 'text-sky-200/85')
+                    (isNeu ? 'text-[#2456D3]' : isDarkOrange ? 'text-[#FB923C]' : 'text-sky-200/85')
                   }
                 >
                   Giọng nói đã sao chép ({clonedVoices.length})
@@ -577,7 +662,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                   className={
                     isNeu
                       ? 'rounded-[16px] border border-white/40 bg-[#E6ECF5] px-4 py-5 text-center text-xs text-[#64748B] shadow-[inset_3px_3px_6px_#c8d0e0,inset_-3px_-3px_6px_#ffffff]'
-                      : 'rounded-[16px] border border-white/10 bg-white/[0.03] px-4 py-5 text-center text-xs text-slate-400'
+                      : isDarkOrange
+                        ? 'rounded-[16px] border border-[rgba(249,115,22,0.28)] bg-[#14161B] px-4 py-5 text-center text-xs text-[#94A3B8] shadow-[inset_4px_4px_8px_#0b0c0f,inset_-3px_-3px_7px_#22262e]'
+                        : 'rounded-[16px] border border-white/10 bg-white/[0.03] px-4 py-5 text-center text-xs text-slate-400'
                   }
                 >
                   Chưa có bản sao giọng nói nào. Hãy thu âm ở trên để tạo giọng đọc của riêng bạn.
@@ -595,9 +682,13 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                             ? isActive
                               ? 'border-[#2456D3]/50 bg-[#E6ECF5] shadow-[6px_6px_12px_#c8d0e0,-6px_-6px_12px_#ffffff]'
                               : 'border-white/60 bg-[#E6ECF5] shadow-[5px_5px_10px_#c8d0e0,-5px_-5px_10px_#ffffff]'
-                            : isActive
-                              ? 'border-sky-300/60 bg-sky-500/15 shadow-[0_8px_24px_rgba(56,189,248,0.2)]'
-                              : 'border-white/15 bg-white/[0.05]')
+                            : isDarkOrange
+                              ? isActive
+                                ? 'border-[rgba(249,115,22,0.85)] bg-[#181B20] shadow-[6px_6px_14px_#0b0c0f,-4px_-4px_10px_#22262e,0_0_14px_rgba(249,115,22,0.22)]'
+                                : 'border-[rgba(249,115,22,0.45)] bg-[#181B20] shadow-[5px_5px_12px_#0b0c0f,-3px_-3px_8px_#22262e,0_0_10px_rgba(249,115,22,0.12)]'
+                              : isActive
+                                ? 'border-sky-300/60 bg-sky-500/15 shadow-[0_8px_24px_rgba(56,189,248,0.2)]'
+                                : 'border-white/15 bg-white/[0.05]')
                         }
                       >
                         <div className="flex items-start justify-between gap-2">
@@ -605,7 +696,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                             <div
                               className={
                                 'text-sm font-semibold truncate ' +
-                                (isNeu ? 'text-[#1E293B]' : 'text-white')
+                                (isNeu ? 'text-[#1E293B]' : isDarkOrange ? 'text-[#F8FAFC]' : 'text-white')
                               }
                             >
                               {cv.name}
@@ -613,7 +704,11 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                             <p
                               className={
                                 'text-xs mt-0.5 leading-snug ' +
-                                (isNeu ? 'text-[#64748B]' : 'text-slate-300/85')
+                                (isNeu
+                                  ? 'text-[#64748B]'
+                                  : isDarkOrange
+                                    ? 'text-[#94A3B8]'
+                                    : 'text-slate-300/85')
                               }
                             >
                               {cv.summaryVi}
@@ -626,7 +721,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                             className={
                               isNeu
                                 ? 'rounded-lg border border-white/60 bg-[#E6ECF5] px-2 py-1 text-[11px] font-semibold text-rose-600 shadow-[3px_3px_6px_#c8d0e0,-3px_-3px_6px_#ffffff] transition-colors shrink-0'
-                                : 'rounded-lg border border-white/15 bg-white/5 hover:bg-rose-500/25 px-2 py-1 text-[11px] text-slate-300 hover:text-rose-100 transition-colors shrink-0'
+                                : isDarkOrange
+                                  ? 'rounded-lg border border-rose-500/45 bg-[#181B20] px-2 py-1 text-[11px] font-semibold text-rose-300 shadow-[3px_3px_6px_#0b0c0f,-2px_-2px_5px_#22262e] transition-colors shrink-0'
+                                  : 'rounded-lg border border-white/15 bg-white/5 hover:bg-rose-500/25 px-2 py-1 text-[11px] text-slate-300 hover:text-rose-100 transition-colors shrink-0'
                             }
                           >
                             Xóa
@@ -644,9 +741,13 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                               ? isActive
                                 ? 'bg-[#2456D3] text-white shadow-[3px_3px_6px_#b8c2d4,-2px_-2px_6px_#ffffff]'
                                 : 'bg-[#E6ECF5] text-[#1E293B] border border-white/60 shadow-[4px_4px_8px_#c8d0e0,-4px_-4px_8px_#ffffff]'
-                              : isActive
-                                ? 'bg-sky-400/30 text-sky-100 border border-sky-300/40'
-                                : 'bg-white/10 hover:bg-white/20 text-white border border-white/15')
+                              : isDarkOrange
+                                ? isActive
+                                  ? 'bg-[linear-gradient(135deg,#F97316,#EA580C)] text-white border border-[#FDBA74]/55 shadow-[3px_3px_8px_#0b0c0f,-2px_-2px_6px_#22262e]'
+                                  : 'bg-[#181B20] text-[#F8FAFC] border border-[rgba(249,115,22,0.5)] shadow-[4px_4px_8px_#0b0c0f,-3px_-3px_7px_#22262e] hover:text-[#FB923C]'
+                                : isActive
+                                  ? 'bg-sky-400/30 text-sky-100 border border-sky-300/40'
+                                  : 'bg-white/10 hover:bg-white/20 text-white border border-white/15')
                           }
                         >
                           {isActive ? 'Đang chọn giọng này' : 'Sử dụng giọng này ngay'}
@@ -663,14 +764,16 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
               className={
                 isNeu
                   ? 'rounded-[24px] border border-white/60 bg-[#E6ECF5] p-4 shadow-[8px_8px_16px_#c8d0e0,-8px_-8px_16px_#ffffff] space-y-3.5'
-                  : 'rounded-[20px] border border-t-white/30 border-white/15 bg-white/[0.06] p-4 space-y-3.5'
+                  : isDarkOrange
+                    ? 'rounded-[24px] border border-[rgba(249,115,22,0.55)] bg-[#181B20] p-4 shadow-[6px_6px_14px_#0b0c0f,-4px_-4px_10px_#22262e,0_0_12px_rgba(249,115,22,0.15)] space-y-3.5'
+                    : 'rounded-[20px] border border-t-white/30 border-white/15 bg-white/[0.06] p-4 space-y-3.5'
               }
             >
               <div className="flex items-center justify-between gap-2">
                 <h3
                   className={
                     'text-xs font-bold uppercase tracking-wider ' +
-                    (isNeu ? 'text-[#2456D3]' : 'text-sky-200/85')
+                    (isNeu ? 'text-[#2456D3]' : isDarkOrange ? 'text-[#FB923C]' : 'text-sky-200/85')
                   }
                 >
                   Cài đặt sao chép & xử lý giọng
@@ -679,7 +782,11 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                   <span
                     className={
                       'text-[11px] font-semibold ' +
-                      (isNeu ? 'text-emerald-600' : 'text-emerald-300/90')
+                      (isNeu
+                        ? 'text-emerald-600'
+                        : isDarkOrange
+                          ? 'text-[#FB923C]'
+                          : 'text-emerald-300/90')
                     }
                   >
                     Fast Mode
@@ -691,14 +798,16 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                 className={
                   isNeu
                     ? 'flex items-center justify-between gap-3 rounded-[14px] border border-white/40 bg-[#E6ECF5] px-3.5 py-3 shadow-[inset_3px_3px_6px_#c8d0e0,inset_-3px_-3px_6px_#ffffff]'
-                    : 'flex items-center justify-between gap-3 rounded-[14px] border border-white/12 bg-slate-950/45 px-3.5 py-3'
+                    : isDarkOrange
+                      ? 'flex items-center justify-between gap-3 rounded-[14px] border border-[rgba(249,115,22,0.28)] bg-[#14161B] px-3.5 py-3 shadow-[inset_4px_4px_8px_#0b0c0f,inset_-3px_-3px_7px_#22262e]'
+                      : 'flex items-center justify-between gap-3 rounded-[14px] border border-white/12 bg-slate-950/45 px-3.5 py-3'
                 }
               >
                 <div className="min-w-0">
                   <div
                     className={
                       'text-xs sm:text-sm font-semibold ' +
-                      (isNeu ? 'text-[#1E293B]' : 'text-white')
+                      (isNeu ? 'text-[#1E293B]' : isDarkOrange ? 'text-[#F8FAFC]' : 'text-white')
                     }
                   >
                     Tự động nhận diện cảm xúc
@@ -706,7 +815,11 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                   <p
                     className={
                       'text-[11px] mt-0.5 leading-snug ' +
-                      (isNeu ? 'text-[#64748B]' : 'text-slate-300/80')
+                      (isNeu
+                        ? 'text-[#64748B]'
+                        : isDarkOrange
+                          ? 'text-[#94A3B8]'
+                          : 'text-slate-300/80')
                     }
                   >
                     Phân tích cảm xúc theo ngữ pháp & dấu câu trước khi tạo âm thanh.
@@ -725,10 +838,15 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                         (autoEmotion
                           ? 'bg-[#2456D3] border-[#2456D3]'
                           : 'bg-[#cbd5e1] border-white/60')
-                      : 'focus-visible:ring-sky-300/70 ' +
-                        (autoEmotion
-                          ? 'bg-sky-500 border-sky-300/60'
-                          : 'bg-slate-700/80 border-white/20'))
+                      : isDarkOrange
+                        ? 'focus-visible:ring-[#F97316]/60 ' +
+                          (autoEmotion
+                            ? 'bg-[#F97316] border-[#FDBA74]/70'
+                            : 'bg-[#121418] border-[rgba(249,115,22,0.35)]')
+                        : 'focus-visible:ring-sky-300/70 ' +
+                          (autoEmotion
+                            ? 'bg-sky-500 border-sky-300/60'
+                            : 'bg-slate-700/80 border-white/20'))
                   }
                 >
                   <span
@@ -744,14 +862,16 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                 className={
                   isNeu
                     ? 'flex items-center justify-between gap-3 rounded-[14px] border border-white/40 bg-[#E6ECF5] px-3.5 py-3 shadow-[inset_3px_3px_6px_#c8d0e0,inset_-3px_-3px_6px_#ffffff]'
-                    : 'flex items-center justify-between gap-3 rounded-[14px] border border-white/12 bg-slate-950/45 px-3.5 py-3'
+                    : isDarkOrange
+                      ? 'flex items-center justify-between gap-3 rounded-[14px] border border-[rgba(249,115,22,0.28)] bg-[#14161B] px-3.5 py-3 shadow-[inset_4px_4px_8px_#0b0c0f,inset_-3px_-3px_7px_#22262e]'
+                      : 'flex items-center justify-between gap-3 rounded-[14px] border border-white/12 bg-slate-950/45 px-3.5 py-3'
                 }
               >
                 <div className="min-w-0">
                   <div
                     className={
                       'text-xs sm:text-sm font-semibold ' +
-                      (isNeu ? 'text-[#1E293B]' : 'text-white')
+                      (isNeu ? 'text-[#1E293B]' : isDarkOrange ? 'text-[#F8FAFC]' : 'text-white')
                     }
                   >
                     Tự động đối thoại Nam - Nữ
@@ -759,7 +879,11 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                   <p
                     className={
                       'text-[11px] mt-0.5 leading-snug ' +
-                      (isNeu ? 'text-[#64748B]' : 'text-slate-300/80')
+                      (isNeu
+                        ? 'text-[#64748B]'
+                        : isDarkOrange
+                          ? 'text-[#94A3B8]'
+                          : 'text-slate-300/80')
                     }
                   >
                     Tách vai Nam, Nữ, Người dẫn chuyện và tự động đổi giọng theo nhân vật.
@@ -778,10 +902,15 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                         (autoDialogue
                           ? 'bg-[#2456D3] border-[#2456D3]'
                           : 'bg-[#cbd5e1] border-white/60')
-                      : 'focus-visible:ring-sky-300/70 ' +
-                        (autoDialogue
-                          ? 'bg-sky-500 border-sky-300/60'
-                          : 'bg-slate-700/80 border-white/20'))
+                      : isDarkOrange
+                        ? 'focus-visible:ring-[#F97316]/60 ' +
+                          (autoDialogue
+                            ? 'bg-[#F97316] border-[#FDBA74]/70'
+                            : 'bg-[#121418] border-[rgba(249,115,22,0.35)]')
+                        : 'focus-visible:ring-sky-300/70 ' +
+                          (autoDialogue
+                            ? 'bg-sky-500 border-sky-300/60'
+                            : 'bg-slate-700/80 border-white/20'))
                   }
                 >
                   <span
@@ -799,19 +928,26 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
               className={
                 isNeu
                   ? 'rounded-[24px] border border-white/60 bg-[#E6ECF5] p-4 shadow-[8px_8px_16px_#c8d0e0,-8px_-8px_16px_#ffffff] space-y-3'
-                  : 'rounded-[20px] border border-t-white/30 border-white/15 bg-white/[0.06] p-4 space-y-3'
+                  : isDarkOrange
+                    ? 'rounded-[24px] border border-[rgba(249,115,22,0.55)] bg-[#181B20] p-4 shadow-[6px_6px_14px_#0b0c0f,-4px_-4px_10px_#22262e,0_0_12px_rgba(249,115,22,0.15)] space-y-3'
+                    : 'rounded-[20px] border border-t-white/30 border-white/15 bg-white/[0.06] p-4 space-y-3'
               }
             >
               <div className="flex items-center justify-between gap-2">
                 <h3
                   className={
                     'text-xs font-bold uppercase tracking-wider ' +
-                    (isNeu ? 'text-[#2456D3]' : 'text-sky-200/85')
+                    (isNeu ? 'text-[#2456D3]' : isDarkOrange ? 'text-[#FB923C]' : 'text-sky-200/85')
                   }
                 >
                   Chọn giao diện
                 </h3>
-                <span className={'text-[11px] font-medium ' + (isNeu ? 'text-[#64748B]' : 'text-slate-300/75')}>
+                <span
+                  className={
+                    'text-[11px] font-medium ' +
+                    (isNeu ? 'text-[#64748B]' : isDarkOrange ? 'text-[#94A3B8]' : 'text-slate-300/75')
+                  }
+                >
                   Tự động lưu
                 </span>
               </div>
@@ -826,9 +962,11 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                     'w-full flex items-center justify-between gap-3 rounded-[16px] border px-3.5 py-3 text-left transition-all ' +
                     (isNeu
                       ? 'border-white/60 bg-[#E6ECF5] shadow-[5px_5px_10px_#c8d0e0,-5px_-5px_10px_#ffffff] hover:shadow-[3px_3px_6px_#c8d0e0,-3px_-3px_6px_#ffffff]'
-                      : theme === 'dark'
-                        ? 'border-emerald-400/50 bg-sky-500/15 shadow-[0_6px_20px_rgba(56,189,248,0.18)]'
-                        : 'border-white/15 bg-slate-950/45 hover:bg-white/[0.08]')
+                      : isDarkOrange
+                        ? 'border-[rgba(249,115,22,0.45)] bg-[#181B20] shadow-[5px_5px_10px_#0b0c0f,-3px_-3px_8px_#22262e,0_0_10px_rgba(249,115,22,0.1)] hover:border-[rgba(249,115,22,0.75)]'
+                        : theme === 'dark'
+                          ? 'border-emerald-400/50 bg-sky-500/15 shadow-[0_6px_20px_rgba(56,189,248,0.18)]'
+                          : 'border-white/15 bg-slate-950/45 hover:bg-white/[0.08]')
                   }
                 >
                   <div className="flex items-center gap-3 min-w-0">
@@ -839,11 +977,25 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                       <span className="h-3.5 w-3.5 rounded-full bg-gradient-to-tr from-sky-400 to-indigo-500" />
                     </span>
                     <div className="min-w-0">
-                      <div className={'text-xs sm:text-sm font-semibold truncate ' + (isNeu ? 'text-[#1E293B]' : 'text-white')}>
-                        Tối hiện đại (Gốc)
+                      <div
+                        className={
+                          'text-xs sm:text-sm font-semibold truncate ' +
+                          (isNeu ? 'text-[#1E293B]' : isDarkOrange ? 'text-[#F8FAFC]' : 'text-white')
+                        }
+                      >
+                        Tối hiện đại (Mặc định)
                       </div>
-                      <div className={'text-[11px] truncate ' + (isNeu ? 'text-[#64748B]' : 'text-slate-300/80')}>
-                        Giao diện mặc định · Kính mờ tối
+                      <div
+                        className={
+                          'text-[11px] truncate ' +
+                          (isNeu
+                            ? 'text-[#64748B]'
+                            : isDarkOrange
+                              ? 'text-[#94A3B8]'
+                              : 'text-slate-300/80')
+                        }
+                      >
+                        Giao diện gốc · Kính mờ tối
                       </div>
                     </div>
                   </div>
@@ -868,9 +1020,11 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                       ? theme === 'light-neu'
                         ? 'border-[#2456D3]/45 bg-[#E6ECF5] shadow-[inset_4px_4px_8px_#c8d0e0,inset_-4px_-4px_8px_#ffffff]'
                         : 'border-white/60 bg-[#E6ECF5] shadow-[5px_5px_10px_#c8d0e0,-5px_-5px_10px_#ffffff]'
-                      : theme === 'light-neu'
-                        ? 'border-emerald-400/50 bg-sky-500/15'
-                        : 'border-white/15 bg-slate-950/45 hover:bg-white/[0.08]')
+                      : isDarkOrange
+                        ? 'border-[rgba(249,115,22,0.45)] bg-[#181B20] shadow-[5px_5px_10px_#0b0c0f,-3px_-3px_8px_#22262e,0_0_10px_rgba(249,115,22,0.1)] hover:border-[rgba(249,115,22,0.75)]'
+                        : theme === 'light-neu'
+                          ? 'border-emerald-400/50 bg-sky-500/15'
+                          : 'border-white/15 bg-slate-950/45 hover:bg-white/[0.08]')
                   }
                 >
                   <div className="flex items-center gap-3 min-w-0">
@@ -881,11 +1035,25 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                       <span className="h-3.5 w-3.5 rounded-full bg-[#2456D3]" />
                     </span>
                     <div className="min-w-0">
-                      <div className={'text-xs sm:text-sm font-semibold truncate ' + (isNeu ? 'text-[#1E293B]' : 'text-white')}>
-                        Sáng nổi khối
+                      <div
+                        className={
+                          'text-xs sm:text-sm font-semibold truncate ' +
+                          (isNeu ? 'text-[#1E293B]' : isDarkOrange ? 'text-[#F8FAFC]' : 'text-white')
+                        }
+                      >
+                        Sáng nổi khối (Light Neumorphism)
                       </div>
-                      <div className={'text-[11px] truncate ' + (isNeu ? 'text-[#64748B]' : 'text-slate-300/80')}>
-                        Light Neumorphism · Nền dịu mắt
+                      <div
+                        className={
+                          'text-[11px] truncate ' +
+                          (isNeu
+                            ? 'text-[#64748B]'
+                            : isDarkOrange
+                              ? 'text-[#94A3B8]'
+                              : 'text-slate-300/80')
+                        }
+                      >
+                        Soft UI · Nền dịu mắt
                       </div>
                     </div>
                   </div>
@@ -893,6 +1061,60 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                     <span
                       aria-hidden="true"
                       className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-xs font-bold text-white shadow-sm"
+                    >
+                      ✓
+                    </span>
+                  )}
+                </button>
+
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={theme === 'dark-neumorphism-orange'}
+                  onClick={() => onChangeTheme('dark-neumorphism-orange')}
+                  className={
+                    'w-full flex items-center justify-between gap-3 rounded-[16px] border px-3.5 py-3 text-left transition-all ' +
+                    (isNeu
+                      ? 'border-white/60 bg-[#E6ECF5] shadow-[5px_5px_10px_#c8d0e0,-5px_-5px_10px_#ffffff] hover:shadow-[3px_3px_6px_#c8d0e0,-3px_-3px_6px_#ffffff]'
+                      : isDarkOrange
+                        ? 'border-[rgba(249,115,22,0.8)] bg-[#14161B] shadow-[inset_4px_4px_8px_#0b0c0f,inset_-3px_-3px_7px_#22262e,0_0_12px_rgba(249,115,22,0.2)]'
+                        : 'border-[rgba(249,115,22,0.45)] bg-slate-950/45 hover:bg-white/[0.08]')
+                  }
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <span
+                      aria-hidden="true"
+                      className="h-9 w-9 shrink-0 rounded-[10px] border border-[rgba(249,115,22,0.65)] bg-[#181B20] flex items-center justify-center shadow-[3px_3px_6px_#0b0c0f,-2px_-2px_5px_#22262e,0_0_8px_rgba(249,115,22,0.2)]"
+                    >
+                      <span className="h-3.5 w-3.5 rounded-full bg-[#F97316]" />
+                    </span>
+                    <div className="min-w-0">
+                      <div
+                        className={
+                          'text-xs sm:text-sm font-semibold truncate ' +
+                          (isNeu ? 'text-[#1E293B]' : isDarkOrange ? 'text-[#F8FAFC]' : 'text-white')
+                        }
+                      >
+                        Tối nổi khối viền cam
+                      </div>
+                      <div
+                        className={
+                          'text-[11px] truncate ' +
+                          (isNeu
+                            ? 'text-[#64748B]'
+                            : isDarkOrange
+                              ? 'text-[#94A3B8]'
+                              : 'text-slate-300/80')
+                        }
+                      >
+                        Dark Neumorphism · Viền chỉ cam
+                      </div>
+                    </div>
+                  </div>
+                  {theme === 'dark-neumorphism-orange' && (
+                    <span
+                      aria-hidden="true"
+                      className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#F97316] text-xs font-bold text-white shadow-[0_0_10px_rgba(249,115,22,0.45)]"
                     >
                       ✓
                     </span>
@@ -907,14 +1129,30 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
               className={
                 isNeu
                   ? 'rounded-[24px] border border-white/60 bg-[#E6ECF5] p-4 shadow-[8px_8px_16px_#c8d0e0,-8px_-8px_16px_#ffffff] space-y-3'
-                  : 'rounded-[20px] border border-t-white/30 border-white/15 bg-white/[0.06] p-4 space-y-3'
+                  : isDarkOrange
+                    ? 'rounded-[24px] border border-[rgba(249,115,22,0.55)] bg-[#181B20] p-4 shadow-[6px_6px_14px_#0b0c0f,-4px_-4px_10px_#22262e,0_0_12px_rgba(249,115,22,0.15)] space-y-3'
+                    : 'rounded-[20px] border border-t-white/30 border-white/15 bg-white/[0.06] p-4 space-y-3'
               }
             >
               <div>
-                <h3 className={'text-sm font-bold ' + (isNeu ? 'text-[#1E293B]' : 'text-white')}>
+                <h3
+                  className={
+                    'text-sm font-bold ' +
+                    (isNeu ? 'text-[#1E293B]' : isDarkOrange ? 'text-[#F8FAFC]' : 'text-white')
+                  }
+                >
                   Quản lý Gemini API Key
                 </h3>
-                <p className={'text-xs mt-1 leading-relaxed ' + (isNeu ? 'text-[#64748B]' : 'text-slate-300/85')}>
+                <p
+                  className={
+                    'text-xs mt-1 leading-relaxed ' +
+                    (isNeu
+                      ? 'text-[#64748B]'
+                      : isDarkOrange
+                        ? 'text-[#94A3B8]'
+                        : 'text-slate-300/85')
+                  }
+                >
                   Ứng dụng gọi trực tiếp Gemini API trên thiết bị (không cần máy chủ trung gian). Dán 1 hoặc nhiều key (mỗi key 1 dòng — hỗ trợ thoải mái 10–20 key), hệ thống sẽ tự động xoay vòng khi có key hết lượt.
                 </p>
               </div>
@@ -929,7 +1167,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                 className={
                   isNeu
                     ? 'w-full rounded-[14px] border border-white/50 bg-[#E6ECF5] px-3 py-2.5 text-xs font-mono text-[#1E293B] placeholder:text-[#64748B]/75 shadow-[inset_4px_4px_8px_#c8d0e0,inset_-4px_-4px_8px_#ffffff] focus:outline-none focus:ring-2 focus:ring-[#2456D3]/45 resize-y'
-                    : 'w-full rounded-[14px] border border-white/25 bg-slate-950/60 px-3 py-2.5 text-xs font-mono text-white placeholder:text-slate-400/80 focus:outline-none focus:ring-2 focus:ring-sky-300/60 resize-y'
+                    : isDarkOrange
+                      ? 'w-full rounded-[14px] border border-[rgba(249,115,22,0.3)] bg-[#14161B] px-3 py-2.5 text-xs font-mono text-[#F8FAFC] placeholder:text-[#94A3B8]/70 shadow-[inset_4px_4px_8px_#0b0c0f,inset_-3px_-3px_7px_#22262e] focus:outline-none focus:border-[rgba(249,115,22,0.8)] focus:ring-2 focus:ring-[#F97316]/35 resize-y'
+                      : 'w-full rounded-[14px] border border-white/25 bg-slate-950/60 px-3 py-2.5 text-xs font-mono text-white placeholder:text-slate-400/80 focus:outline-none focus:ring-2 focus:ring-sky-300/60 resize-y'
                 }
               />
 
@@ -966,7 +1206,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                   className={
                     isNeu
                       ? 'flex-1 rounded-full bg-[#2456D3] hover:bg-[#1e49b8] border border-[#3b6ae0] px-4 py-2.5 text-xs font-semibold text-white shadow-[5px_5px_12px_#b8c2d4,-4px_-4px_10px_#ffffff] transition-all'
-                      : 'flex-1 rounded-full bg-gradient-to-b from-sky-400/90 to-indigo-600/90 hover:from-sky-300 hover:to-indigo-500 border border-t-white/50 border-white/20 px-4 py-2.5 text-xs font-semibold text-white shadow-md transition-all'
+                      : isDarkOrange
+                        ? 'flex-1 rounded-full bg-[linear-gradient(135deg,#F97316,#EA580C)] hover:brightness-110 border border-[#FDBA74]/60 px-4 py-2.5 text-xs font-semibold text-white shadow-[4px_4px_12px_#0b0c0f,-2px_-2px_8px_#22262e,0_0_14px_rgba(249,115,22,0.28)] transition-all'
+                        : 'flex-1 rounded-full bg-gradient-to-b from-sky-400/90 to-indigo-600/90 hover:from-sky-300 hover:to-indigo-500 border border-t-white/50 border-white/20 px-4 py-2.5 text-xs font-semibold text-white shadow-md transition-all'
                   }
                 >
                   Lưu danh sách Key
@@ -980,10 +1222,14 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                     (keyNotice.ok
                       ? isNeu
                         ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
-                        : 'border-emerald-400/35 bg-emerald-500/20 text-emerald-100'
+                        : isDarkOrange
+                          ? 'border-emerald-500/45 bg-[#141a18] text-emerald-200'
+                          : 'border-emerald-400/35 bg-emerald-500/20 text-emerald-100'
                       : isNeu
                         ? 'border-red-200 bg-red-50 text-red-700'
-                        : 'border-red-400/35 bg-red-500/20 text-red-100')
+                        : isDarkOrange
+                          ? 'border-red-500/45 bg-[#1a1416] text-red-200'
+                          : 'border-red-400/35 bg-red-500/20 text-red-100')
                   }
                 >
                   {keyNotice.text}
@@ -995,14 +1241,16 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
               className={
                 isNeu
                   ? 'rounded-[24px] border border-white/60 bg-[#E6ECF5] p-4 shadow-[8px_8px_16px_#c8d0e0,-8px_-8px_16px_#ffffff] space-y-3'
-                  : 'rounded-[20px] border border-t-white/30 border-white/15 bg-white/[0.06] p-4 space-y-3'
+                  : isDarkOrange
+                    ? 'rounded-[24px] border border-[rgba(249,115,22,0.55)] bg-[#181B20] p-4 shadow-[6px_6px_14px_#0b0c0f,-4px_-4px_10px_#22262e,0_0_12px_rgba(249,115,22,0.15)] space-y-3'
+                    : 'rounded-[20px] border border-t-white/30 border-white/15 bg-white/[0.06] p-4 space-y-3'
               }
             >
               <div className="flex items-center justify-between gap-2">
                 <h4
                   className={
                     'text-xs font-bold uppercase tracking-wider ' +
-                    (isNeu ? 'text-[#2456D3]' : 'text-sky-200')
+                    (isNeu ? 'text-[#2456D3]' : isDarkOrange ? 'text-[#FB923C]' : 'text-sky-200')
                   }
                 >
                   Danh sách API Key đã lưu ({apiKeysList.length})
@@ -1018,7 +1266,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                     className={
                       isNeu
                         ? 'rounded-[10px] border border-red-200 bg-red-50 hover:bg-red-100 px-2.5 py-1 text-[11px] font-semibold text-red-600 transition-colors'
-                        : 'rounded-[10px] border border-red-400/35 bg-red-500/15 hover:bg-red-500/25 px-2.5 py-1 text-[11px] font-semibold text-red-200 transition-colors'
+                        : isDarkOrange
+                          ? 'rounded-[10px] border border-red-500/45 bg-[#181B20] hover:bg-red-500/15 px-2.5 py-1 text-[11px] font-semibold text-red-300 shadow-[3px_3px_6px_#0b0c0f,-2px_-2px_5px_#22262e] transition-colors'
+                          : 'rounded-[10px] border border-red-400/35 bg-red-500/15 hover:bg-red-500/25 px-2.5 py-1 text-[11px] font-semibold text-red-200 transition-colors'
                     }
                   >
                     Xóa tất cả
@@ -1030,11 +1280,20 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                 <p
                   className={
                     'text-xs leading-relaxed py-2 ' +
-                    (isNeu ? 'text-[#64748B]' : 'text-slate-300/75')
+                    (isNeu
+                      ? 'text-[#64748B]'
+                      : isDarkOrange
+                        ? 'text-[#94A3B8]'
+                        : 'text-slate-300/75')
                   }
                 >
                   Chưa có API Key nào được lưu trên thiết bị. Hãy dán key ở ô phía trên rồi nhấn{' '}
-                  <span className={'font-semibold ' + (isNeu ? 'text-[#2456D3]' : 'text-sky-200')}>
+                  <span
+                    className={
+                      'font-semibold ' +
+                      (isNeu ? 'text-[#2456D3]' : isDarkOrange ? 'text-[#FB923C]' : 'text-sky-200')
+                    }
+                  >
                     Lưu danh sách Key
                   </span>
                   .
@@ -1055,14 +1314,20 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                     const statusBadgeClass = isActive
                       ? isNeu
                         ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
-                        : 'border-emerald-400/45 bg-emerald-500/20 text-emerald-200'
+                        : isDarkOrange
+                          ? 'border-emerald-500/45 bg-emerald-500/15 text-emerald-300'
+                          : 'border-emerald-400/45 bg-emerald-500/20 text-emerald-200'
                       : isExhausted
                         ? isNeu
                           ? 'border-amber-200 bg-amber-50 text-amber-700'
-                          : 'border-amber-400/45 bg-amber-500/20 text-amber-200'
+                          : isDarkOrange
+                            ? 'border-amber-500/45 bg-amber-500/15 text-amber-300'
+                            : 'border-amber-400/45 bg-amber-500/20 text-amber-200'
                         : isNeu
                           ? 'border-[#2456D3]/25 bg-[#2456D3]/10 text-[#2456D3]'
-                          : 'border-sky-300/30 bg-sky-500/15 text-sky-200';
+                          : isDarkOrange
+                            ? 'border-[rgba(249,115,22,0.45)] bg-[#F97316]/15 text-[#FB923C]'
+                            : 'border-sky-300/30 bg-sky-500/15 text-sky-200';
 
                     return (
                       <li
@@ -1073,9 +1338,13 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                             ? isActive
                               ? 'border-emerald-300 bg-[#E6ECF5] shadow-[4px_4px_8px_#c8d0e0,-4px_-4px_8px_#ffffff]'
                               : 'border-white/50 bg-[#E6ECF5] shadow-[inset_3px_3px_6px_#c8d0e0,inset_-3px_-3px_6px_#ffffff]'
-                            : isActive
-                              ? 'border-emerald-300/40 bg-emerald-500/10'
-                              : 'border-white/15 bg-slate-950/45')
+                            : isDarkOrange
+                              ? isActive
+                                ? 'border-[rgba(249,115,22,0.75)] bg-[#181B20] shadow-[4px_4px_8px_#0b0c0f,-3px_-3px_7px_#22262e,0_0_10px_rgba(249,115,22,0.16)]'
+                                : 'border-[rgba(249,115,22,0.28)] bg-[#14161B] shadow-[inset_4px_4px_8px_#0b0c0f,inset_-3px_-3px_7px_#22262e]'
+                              : isActive
+                                ? 'border-emerald-300/40 bg-emerald-500/10'
+                                : 'border-white/15 bg-slate-950/45')
                         }
                       >
                         <div className="min-w-0 space-y-1">
@@ -1083,7 +1352,11 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                             <span
                               className={
                                 'text-[11px] font-semibold tabular-nums ' +
-                                (isNeu ? 'text-[#64748B]' : 'text-slate-400')
+                                (isNeu
+                                  ? 'text-[#64748B]'
+                                  : isDarkOrange
+                                    ? 'text-[#94A3B8]'
+                                    : 'text-slate-400')
                               }
                             >
                               #{idx + 1}
@@ -1091,7 +1364,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                             <span
                               className={
                                 'font-mono text-xs font-semibold truncate ' +
-                                (isNeu ? 'text-[#1E293B]' : 'text-white')
+                                (isNeu ? 'text-[#1E293B]' : isDarkOrange ? 'text-[#F8FAFC]' : 'text-white')
                               }
                             >
                               {item.maskedKey}
@@ -1118,7 +1391,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                               className={
                                 isNeu
                                   ? 'rounded-[10px] border border-white/60 bg-[#2456D3] hover:bg-[#1e49b8] px-2.5 py-1 text-[11px] font-semibold text-white transition-colors whitespace-nowrap'
-                                  : 'rounded-[10px] border border-sky-300/35 bg-sky-500/20 hover:bg-sky-500/35 px-2.5 py-1 text-[11px] font-semibold text-sky-100 transition-colors whitespace-nowrap'
+                                  : isDarkOrange
+                                    ? 'rounded-[10px] border border-[#FDBA74]/55 bg-[linear-gradient(135deg,#F97316,#EA580C)] hover:brightness-110 px-2.5 py-1 text-[11px] font-semibold text-white transition-all whitespace-nowrap'
+                                    : 'rounded-[10px] border border-sky-300/35 bg-sky-500/20 hover:bg-sky-500/35 px-2.5 py-1 text-[11px] font-semibold text-sky-100 transition-colors whitespace-nowrap'
                               }
                             >
                               {isExhausted ? 'Thử lại' : 'Dùng key'}
@@ -1134,7 +1409,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                             className={
                               isNeu
                                 ? 'rounded-[10px] border border-white/60 bg-[#E6ECF5] hover:text-red-600 px-2.5 py-1 text-[11px] font-medium text-[#1E293B] shadow-[3px_3px_6px_#c8d0e0,-3px_-3px_6px_#ffffff] transition-colors'
-                                : 'rounded-[10px] border border-white/15 bg-white/[0.08] hover:bg-red-500/25 hover:border-red-400/40 px-2.5 py-1 text-[11px] font-medium text-slate-200 hover:text-red-100 transition-colors'
+                                : isDarkOrange
+                                  ? 'rounded-[10px] border border-[rgba(249,115,22,0.45)] bg-[#181B20] hover:text-red-300 px-2.5 py-1 text-[11px] font-medium text-[#F8FAFC] shadow-[3px_3px_6px_#0b0c0f,-2px_-2px_5px_#22262e] transition-colors'
+                                  : 'rounded-[10px] border border-white/15 bg-white/[0.08] hover:bg-red-500/25 hover:border-red-400/40 px-2.5 py-1 text-[11px] font-medium text-slate-200 hover:text-red-100 transition-colors'
                             }
                           >
                             Xóa
@@ -1152,13 +1429,21 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
         <div
           className={
             'mt-auto pt-4 border-t space-y-2.5 text-xs ' +
-            (isNeu ? 'border-[#cbd5e1]/80 text-[#64748B]' : 'border-white/12 text-slate-400')
+            (isNeu
+              ? 'border-[#cbd5e1]/80 text-[#64748B]'
+              : isDarkOrange
+                ? 'border-[rgba(249,115,22,0.22)] text-[#94A3B8]'
+                : 'border-white/12 text-slate-400')
           }
         >
           <div className="flex items-center justify-between gap-2">
             <span className="font-mono font-semibold tabular-nums">
               Phiên bản{' '}
-              <span className={isNeu ? 'text-[#1E293B]' : 'text-slate-200'}>
+              <span
+                className={
+                  isNeu ? 'text-[#1E293B]' : isDarkOrange ? 'text-[#F8FAFC]' : 'text-slate-200'
+                }
+              >
                 v{APP_VERSION}
               </span>
             </span>
@@ -1172,7 +1457,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                   'inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-semibold transition-all disabled:opacity-55 whitespace-nowrap ' +
                   (isNeu
                     ? 'border-white/70 bg-[#E6ECF5] text-[#2456D3] shadow-[3px_3px_6px_#c8d0e0,-3px_-3px_6px_#ffffff] hover:shadow-[2px_2px_4px_#c8d0e0,-2px_-2px_4px_#ffffff] active:shadow-[inset_2px_2px_4px_#c8d0e0,inset_-2px_-2px_4px_#ffffff]'
-                    : 'border-sky-300/35 bg-sky-500/15 hover:bg-sky-500/25 text-sky-100')
+                    : isDarkOrange
+                      ? 'border-[rgba(249,115,22,0.55)] bg-[#181B20] text-[#FB923C] shadow-[4px_4px_8px_#0b0c0f,-3px_-3px_7px_#22262e,0_0_10px_rgba(249,115,22,0.12)] hover:text-[#FDBA74]'
+                      : 'border-sky-300/35 bg-sky-500/15 hover:bg-sky-500/25 text-sky-100')
                 }
               >
                 {checkingUpdate ? (
@@ -1213,10 +1500,14 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                 (updateCheckNotice.ok
                   ? isNeu
                     ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
-                    : 'border-emerald-400/30 bg-emerald-500/15 text-emerald-100'
+                    : isDarkOrange
+                      ? 'border-[rgba(249,115,22,0.4)] bg-[#14161B] text-[#FB923C]'
+                      : 'border-emerald-400/30 bg-emerald-500/15 text-emerald-100'
                   : isNeu
                     ? 'border-amber-200 bg-amber-50 text-amber-700'
-                    : 'border-amber-400/30 bg-amber-500/15 text-amber-100')
+                    : isDarkOrange
+                      ? 'border-amber-500/40 bg-[#1a1714] text-amber-200'
+                      : 'border-amber-400/30 bg-amber-500/15 text-amber-100')
               }
             >
               {updateCheckNotice.text}
@@ -1225,7 +1516,12 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
 
           <div className="text-center">
             GIỌNG NÓI VIỆT · Nhà phát triển:{' '}
-            <span className={'font-semibold ' + (isNeu ? 'text-[#2456D3]' : 'text-sky-200')}>
+            <span
+              className={
+                'font-semibold ' +
+                (isNeu ? 'text-[#2456D3]' : isDarkOrange ? 'text-[#FB923C]' : 'text-sky-200')
+              }
+            >
               Tân Nguyễn
             </span>
           </div>

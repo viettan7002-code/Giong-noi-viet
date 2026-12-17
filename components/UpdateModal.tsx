@@ -33,6 +33,8 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
   theme = 'dark',
 }) => {
   const isNeu = theme === 'light-neu';
+  const isDarkOrange = theme === 'dark-neumorphism-orange';
+  const isGlass = theme === 'dark';
 
   useEffect(() => {
     if (!open) return;
@@ -57,7 +59,9 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
         className={
           isNeu
             ? 'fixed inset-0 bg-[#1E293B]/35 backdrop-blur-sm transition-opacity'
-            : 'fixed inset-0 bg-black/75 backdrop-blur-md transition-opacity'
+            : isDarkOrange
+              ? 'fixed inset-0 bg-black/75 backdrop-blur-sm transition-opacity'
+              : 'fixed inset-0 bg-black/75 backdrop-blur-md transition-opacity'
         }
         onClick={onClose}
         aria-hidden="true"
@@ -71,10 +75,12 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
         className={
           isNeu
             ? 'relative z-10 flex max-h-[88vh] w-full max-w-lg flex-col overflow-hidden rounded-[24px] border border-white/70 bg-[#E6ECF5] text-[#1E293B] shadow-[12px_12px_28px_#b8c2d4,-12px_-12px_28px_#ffffff]'
-            : 'relative z-10 flex max-h-[88vh] w-full max-w-lg flex-col overflow-hidden rounded-[28px] border border-t-white/40 border-l-white/25 border-r-white/15 border-b-white/10 bg-[#091229]/95 backdrop-blur-3xl backdrop-saturate-150 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.34),0_28px_70px_-15px_rgba(0,0,0,0.85)]'
+            : isDarkOrange
+              ? 'relative z-10 flex max-h-[88vh] w-full max-w-lg flex-col overflow-hidden rounded-[24px] border border-[rgba(249,115,22,0.55)] bg-[#181B20] text-[#F8FAFC] shadow-[6px_6px_14px_#0b0c0f,-4px_-4px_10px_#22262e,0_0_16px_rgba(249,115,22,0.18)]'
+              : 'relative z-10 flex max-h-[88vh] w-full max-w-lg flex-col overflow-hidden rounded-[28px] border border-t-white/40 border-l-white/25 border-r-white/15 border-b-white/10 bg-[#091229]/95 backdrop-blur-3xl backdrop-saturate-150 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.34),0_28px_70px_-15px_rgba(0,0,0,0.85)]'
         }
       >
-        {!isNeu && (
+        {isGlass && (
           <span
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-white/70 to-transparent"
@@ -85,7 +91,11 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
         <div
           className={
             'flex items-center justify-between gap-4 border-b px-5 py-4 sm:px-6 ' +
-            (isNeu ? 'border-[#cbd5e1]/80' : 'border-white/12')
+            (isNeu
+              ? 'border-[#cbd5e1]/80'
+              : isDarkOrange
+                ? 'border-[rgba(249,115,22,0.22)]'
+                : 'border-white/12')
           }
         >
           <div className="flex items-center gap-3 min-w-0">
@@ -93,7 +103,9 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
               className={
                 isNeu
                   ? 'flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] border border-white/70 bg-[#E6ECF5] text-[#2456D3] shadow-[4px_4px_8px_#c8d0e0,-4px_-4px_8px_#ffffff]'
-                  : 'flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] border border-t-white/40 border-white/20 bg-gradient-to-b from-sky-400/25 to-indigo-500/20 text-sky-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.3)]'
+                  : isDarkOrange
+                    ? 'flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] border border-[rgba(249,115,22,0.55)] bg-[#181B20] text-[#FB923C] shadow-[4px_4px_8px_#0b0c0f,-3px_-3px_7px_#22262e,0_0_10px_rgba(249,115,22,0.15)]'
+                    : 'flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] border border-t-white/40 border-white/20 bg-gradient-to-b from-sky-400/25 to-indigo-500/20 text-sky-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.3)]'
               }
             >
               <svg className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
@@ -108,7 +120,7 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
               <h2
                 className={
                   'text-base sm:text-lg font-bold tracking-tight truncate ' +
-                  (isNeu ? 'text-[#1E293B]' : 'text-white')
+                  (isNeu ? 'text-[#1E293B]' : isDarkOrange ? 'text-[#F8FAFC]' : 'text-white')
                 }
               >
                 Đã có phiên bản mới!
@@ -116,7 +128,11 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
               <p
                 className={
                   'text-xs font-medium truncate ' +
-                  (isNeu ? 'text-[#64748B]' : 'text-sky-200/80')
+                  (isNeu
+                    ? 'text-[#64748B]'
+                    : isDarkOrange
+                      ? 'text-[#94A3B8]'
+                      : 'text-sky-200/80')
                 }
               >
                 {update.releaseName}
@@ -131,7 +147,9 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
             className={
               isNeu
                 ? 'rounded-full border border-white/70 bg-[#E6ECF5] p-2 text-[#1E293B] shadow-[4px_4px_8px_#c8d0e0,-4px_-4px_8px_#ffffff] hover:shadow-[2px_2px_4px_#c8d0e0,-2px_-2px_4px_#ffffff] transition-all shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2456D3]/50'
-                : 'rounded-full border border-white/25 bg-white/10 hover:bg-white/20 p-2 text-slate-200 hover:text-white transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/70'
+                : isDarkOrange
+                  ? 'rounded-full border border-[rgba(249,115,22,0.55)] bg-[#181B20] p-2 text-[#F8FAFC] shadow-[4px_4px_8px_#0b0c0f,-3px_-3px_7px_#22262e,0_0_10px_rgba(249,115,22,0.14)] hover:text-[#FB923C] transition-all shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]/60'
+                  : 'rounded-full border border-white/25 bg-white/10 hover:bg-white/20 p-2 text-slate-200 hover:text-white transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/70'
             }
           >
             <svg className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
@@ -147,19 +165,28 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
             className={
               isNeu
                 ? 'rounded-[18px] border border-white/60 bg-[#E6ECF5] p-3.5 shadow-[inset_4px_4px_8px_#c8d0e0,inset_-4px_-4px_8px_#ffffff] flex flex-wrap items-center justify-between gap-2'
-                : 'rounded-[18px] border border-white/15 bg-white/[0.06] p-3.5 flex flex-wrap items-center justify-between gap-2'
+                : isDarkOrange
+                  ? 'rounded-[18px] border border-[rgba(249,115,22,0.3)] bg-[#14161B] p-3.5 shadow-[inset_4px_4px_8px_#0b0c0f,inset_-3px_-3px_7px_#22262e] flex flex-wrap items-center justify-between gap-2'
+                  : 'rounded-[18px] border border-white/15 bg-white/[0.06] p-3.5 flex flex-wrap items-center justify-between gap-2'
             }
           >
             <div className="flex items-center gap-2 text-xs font-mono">
               <span
                 className={
                   'rounded-[8px] px-2 py-1 font-semibold ' +
-                  (isNeu ? 'bg-[#dce4f0] text-[#64748B]' : 'bg-white/10 text-slate-300')
+                  (isNeu
+                    ? 'bg-[#dce4f0] text-[#64748B]'
+                    : isDarkOrange
+                      ? 'bg-[#22262e] text-[#94A3B8]'
+                      : 'bg-white/10 text-slate-300')
                 }
               >
                 v{currentVersion}
               </span>
-              <span aria-hidden="true" className={isNeu ? 'text-[#64748B]' : 'text-slate-400'}>
+              <span
+                aria-hidden="true"
+                className={isNeu || isDarkOrange ? 'text-[#64748B]' : 'text-slate-400'}
+              >
                 →
               </span>
               <span
@@ -167,7 +194,9 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
                   'rounded-[8px] px-2.5 py-1 font-bold ' +
                   (isNeu
                     ? 'bg-[#2456D3] text-white'
-                    : 'bg-emerald-500/25 border border-emerald-400/40 text-emerald-200')
+                    : isDarkOrange
+                      ? 'bg-[linear-gradient(135deg,#F97316,#EA580C)] text-white border border-[#FDBA74]/50'
+                      : 'bg-emerald-500/25 border border-emerald-400/40 text-emerald-200')
                 }
               >
                 v{update.latestVersion}
@@ -177,7 +206,11 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
             <div
               className={
                 'text-[11px] font-medium flex items-center gap-2 ' +
-                (isNeu ? 'text-[#64748B]' : 'text-slate-300/80')
+                (isNeu
+                  ? 'text-[#64748B]'
+                  : isDarkOrange
+                    ? 'text-[#94A3B8]'
+                    : 'text-slate-300/80')
               }
             >
               {sizeLabel && <span className="font-mono">{sizeLabel}</span>}
@@ -191,7 +224,11 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
             <h3
               className={
                 'text-xs font-bold uppercase tracking-wider ' +
-                (isNeu ? 'text-[#2456D3]' : 'text-sky-200/85')
+                (isNeu
+                  ? 'text-[#2456D3]'
+                  : isDarkOrange
+                    ? 'text-[#FB923C]'
+                    : 'text-sky-200/85')
               }
             >
               Nội dung cập nhật
@@ -200,7 +237,9 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
               className={
                 isNeu
                   ? 'max-h-56 overflow-y-auto rounded-[16px] border border-white/50 bg-[#E6ECF5] p-3.5 text-xs sm:text-sm leading-relaxed text-[#1E293B] whitespace-pre-wrap break-words shadow-[inset_3px_3px_6px_#c8d0e0,inset_-3px_-3px_6px_#ffffff]'
-                  : 'max-h-56 overflow-y-auto rounded-[16px] border border-white/12 bg-slate-950/55 p-3.5 text-xs sm:text-sm leading-relaxed text-slate-100/95 whitespace-pre-wrap break-words'
+                  : isDarkOrange
+                    ? 'max-h-56 overflow-y-auto rounded-[16px] border border-[rgba(249,115,22,0.3)] bg-[#14161B] p-3.5 text-xs sm:text-sm leading-relaxed text-[#F8FAFC] whitespace-pre-wrap break-words shadow-[inset_4px_4px_8px_#0b0c0f,inset_-3px_-3px_7px_#22262e]'
+                    : 'max-h-56 overflow-y-auto rounded-[16px] border border-white/12 bg-slate-950/55 p-3.5 text-xs sm:text-sm leading-relaxed text-slate-100/95 whitespace-pre-wrap break-words'
               }
             >
               {update.body}
@@ -210,7 +249,11 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
           <p
             className={
               'text-[11px] leading-relaxed ' +
-              (isNeu ? 'text-[#64748B]' : 'text-slate-300/80')
+              (isNeu
+                ? 'text-[#64748B]'
+                : isDarkOrange
+                  ? 'text-[#94A3B8]'
+                  : 'text-slate-300/80')
             }
           >
             Tệp <span className="font-mono font-semibold">{update.apkFileName}</span> sẽ được tải trực tiếp từ GitHub Releases để cài đặt đè lên phiên bản hiện tại trên điện thoại.
@@ -221,7 +264,11 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
         <div
           className={
             'flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2.5 border-t px-5 py-4 sm:px-6 ' +
-            (isNeu ? 'border-[#cbd5e1]/80' : 'border-white/12')
+            (isNeu
+              ? 'border-[#cbd5e1]/80'
+              : isDarkOrange
+                ? 'border-[rgba(249,115,22,0.22)]'
+                : 'border-white/12')
           }
         >
           <button
@@ -230,7 +277,9 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
             className={
               isNeu
                 ? 'rounded-full border border-white/70 bg-[#E6ECF5] px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#1E293B] shadow-[4px_4px_8px_#c8d0e0,-4px_-4px_8px_#ffffff] hover:shadow-[2px_2px_4px_#c8d0e0,-2px_-2px_4px_#ffffff] active:shadow-[inset_3px_3px_6px_#c8d0e0,inset_-3px_-3px_6px_#ffffff] transition-all'
-                : 'rounded-full border border-t-white/40 border-white/20 bg-white/[0.1] hover:bg-white/[0.18] px-5 py-2.5 text-xs sm:text-sm font-semibold text-white/95 transition-colors'
+                : isDarkOrange
+                  ? 'rounded-full border border-[rgba(249,115,22,0.55)] bg-[#181B20] px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#F8FAFC] shadow-[4px_4px_8px_#0b0c0f,-3px_-3px_7px_#22262e,0_0_10px_rgba(249,115,22,0.14)] hover:text-[#FB923C] transition-all'
+                  : 'rounded-full border border-t-white/40 border-white/20 bg-white/[0.1] hover:bg-white/[0.18] px-5 py-2.5 text-xs sm:text-sm font-semibold text-white/95 transition-colors'
             }
           >
             Để sau
@@ -245,7 +294,9 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
             className={
               isNeu
                 ? 'inline-flex items-center justify-center gap-2 rounded-full border border-[#3b6ae0] bg-[#2456D3] hover:bg-[#1e49b8] px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-[5px_5px_12px_#b8c2d4,-4px_-4px_10px_#ffffff] transition-all whitespace-nowrap'
-                : 'inline-flex items-center justify-center gap-2 rounded-full border border-t-white/60 border-white/25 bg-gradient-to-b from-sky-400/85 via-cyan-500/80 to-indigo-600/90 hover:from-sky-300/95 hover:to-indigo-500/95 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.5),0_12px_30px_rgba(56,189,248,0.35)] transition-all whitespace-nowrap'
+                : isDarkOrange
+                  ? 'inline-flex items-center justify-center gap-2 rounded-full border border-[#FDBA74]/60 bg-[linear-gradient(135deg,#F97316,#EA580C)] hover:brightness-110 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-[4px_4px_12px_#0b0c0f,-2px_-2px_8px_#22262e,0_0_14px_rgba(249,115,22,0.28)] transition-all whitespace-nowrap'
+                  : 'inline-flex items-center justify-center gap-2 rounded-full border border-t-white/60 border-white/25 bg-gradient-to-b from-sky-400/85 via-cyan-500/80 to-indigo-600/90 hover:from-sky-300/95 hover:to-indigo-500/95 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.5),0_12px_30px_rgba(56,189,248,0.35)] transition-all whitespace-nowrap'
             }
           >
             <svg className="h-4 w-4 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">

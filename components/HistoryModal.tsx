@@ -52,6 +52,8 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
   theme = 'dark',
 }) => {
   const isNeu = theme === 'light-neu';
+  const isDarkOrange = theme === 'dark-neumorphism-orange';
+  const isGlass = theme === 'dark';
   const [playingId, setPlayingId] = useState<string | null>(null);
   const [confirmClearAll, setConfirmClearAll] = useState(false);
 
@@ -202,7 +204,9 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
         className={
           isNeu
             ? 'fixed inset-0 bg-[#1E293B]/30 backdrop-blur-sm transition-opacity'
-            : 'fixed inset-0 bg-black/70 backdrop-blur-md transition-opacity'
+            : isDarkOrange
+              ? 'fixed inset-0 bg-black/75 backdrop-blur-sm transition-opacity'
+              : 'fixed inset-0 bg-black/70 backdrop-blur-md transition-opacity'
         }
         onClick={onClose}
         aria-hidden="true"
@@ -224,10 +228,12 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
         className={
           isNeu
             ? 'relative z-10 flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-[24px] border border-white/70 bg-[#E6ECF5] text-[#1E293B] shadow-[12px_12px_28px_#b8c2d4,-12px_-12px_28px_#ffffff]'
-            : 'relative z-10 flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-[28px] border border-t-white/40 border-l-white/25 border-r-white/15 border-b-white/10 bg-[#091229]/95 backdrop-blur-3xl backdrop-saturate-150 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.34),0_28px_70px_-15px_rgba(0,0,0,0.85)]'
+            : isDarkOrange
+              ? 'relative z-10 flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-[24px] border border-[rgba(249,115,22,0.55)] bg-[#181B20] text-[#F8FAFC] shadow-[6px_6px_14px_#0b0c0f,-4px_-4px_10px_#22262e,0_0_16px_rgba(249,115,22,0.18)]'
+              : 'relative z-10 flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-[28px] border border-t-white/40 border-l-white/25 border-r-white/15 border-b-white/10 bg-[#091229]/95 backdrop-blur-3xl backdrop-saturate-150 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.34),0_28px_70px_-15px_rgba(0,0,0,0.85)]'
         }
       >
-        {!isNeu && (
+        {isGlass && (
           <span
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-white/70 to-transparent"
@@ -238,7 +244,11 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
         <div
           className={
             'flex items-center justify-between gap-4 border-b px-5 py-4 sm:px-6 ' +
-            (isNeu ? 'border-[#cbd5e1]/80' : 'border-white/12')
+            (isNeu
+              ? 'border-[#cbd5e1]/80'
+              : isDarkOrange
+                ? 'border-[rgba(249,115,22,0.22)]'
+                : 'border-white/12')
           }
         >
           <div className="flex items-center gap-3 min-w-0">
@@ -246,7 +256,9 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
               className={
                 isNeu
                   ? 'flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] border border-white/70 bg-[#E6ECF5] text-[#2456D3] shadow-[4px_4px_8px_#c8d0e0,-4px_-4px_8px_#ffffff]'
-                  : 'flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] border border-t-white/40 border-white/20 bg-gradient-to-b from-sky-400/25 to-indigo-500/20 text-sky-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.3)]'
+                  : isDarkOrange
+                    ? 'flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] border border-[rgba(249,115,22,0.55)] bg-[#181B20] text-[#FB923C] shadow-[4px_4px_8px_#0b0c0f,-3px_-3px_7px_#22262e,0_0_10px_rgba(249,115,22,0.15)]'
+                    : 'flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] border border-t-white/40 border-white/20 bg-gradient-to-b from-sky-400/25 to-indigo-500/20 text-sky-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.3)]'
               }
             >
               <svg
@@ -268,7 +280,7 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
               <h2
                 className={
                   'text-base sm:text-lg font-bold truncate ' +
-                  (isNeu ? 'text-[#1E293B]' : 'text-white')
+                  (isNeu ? 'text-[#1E293B]' : isDarkOrange ? 'text-[#F8FAFC]' : 'text-white')
                 }
               >
                 Lịch sử bản thu
@@ -276,7 +288,11 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
               <p
                 className={
                   'text-xs tabular-nums truncate ' +
-                  (isNeu ? 'text-[#64748B]' : 'text-slate-300/80')
+                  (isNeu
+                    ? 'text-[#64748B]'
+                    : isDarkOrange
+                      ? 'text-[#94A3B8]'
+                      : 'text-slate-300/80')
                 }
               >
                 {items.length}/{MAX_HISTORY_RECORDS} bản thu gần nhất · Lưu trực tiếp trên thiết bị
@@ -291,7 +307,9 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
             className={
               isNeu
                 ? 'rounded-full border border-white/70 bg-[#E6ECF5] p-2.5 text-[#1E293B] shadow-[4px_4px_8px_#c8d0e0,-4px_-4px_8px_#ffffff] hover:shadow-[2px_2px_4px_#c8d0e0,-2px_-2px_4px_#ffffff] active:shadow-[inset_2px_2px_4px_#c8d0e0,inset_-2px_-2px_4px_#ffffff] transition-all shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2456D3]/50'
-                : 'rounded-full border border-white/25 bg-white/10 hover:bg-white/20 p-2.5 text-slate-200 hover:text-white transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/70'
+                : isDarkOrange
+                  ? 'rounded-full border border-[rgba(249,115,22,0.55)] bg-[#181B20] p-2.5 text-[#F8FAFC] shadow-[4px_4px_8px_#0b0c0f,-3px_-3px_7px_#22262e,0_0_10px_rgba(249,115,22,0.14)] hover:text-[#FB923C] transition-all shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]/60'
+                  : 'rounded-full border border-white/25 bg-white/10 hover:bg-white/20 p-2.5 text-slate-200 hover:text-white transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/70'
             }
           >
             <svg className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
@@ -308,7 +326,9 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                 className={
                   isNeu
                     ? 'flex h-14 w-14 items-center justify-center rounded-full border border-white/60 bg-[#E6ECF5] text-[#64748B] shadow-[inset_4px_4px_8px_#c8d0e0,inset_-4px_-4px_8px_#ffffff]'
-                    : 'flex h-14 w-14 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] text-slate-400'
+                    : isDarkOrange
+                      ? 'flex h-14 w-14 items-center justify-center rounded-full border border-[rgba(249,115,22,0.45)] bg-[#14161B] text-[#FB923C] shadow-[inset_4px_4px_8px_#0b0c0f,inset_-3px_-3px_7px_#22262e]'
+                      : 'flex h-14 w-14 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] text-slate-400'
                 }
               >
                 <svg
@@ -327,10 +347,24 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                 </svg>
               </div>
               <div className="space-y-1 max-w-sm">
-                <p className={'text-sm font-semibold ' + (isNeu ? 'text-[#1E293B]' : 'text-white')}>
+                <p
+                  className={
+                    'text-sm font-semibold ' +
+                    (isNeu ? 'text-[#1E293B]' : isDarkOrange ? 'text-[#F8FAFC]' : 'text-white')
+                  }
+                >
                   Chưa có bản thu nào
                 </p>
-                <p className={'text-xs leading-relaxed ' + (isNeu ? 'text-[#64748B]' : 'text-slate-300/80')}>
+                <p
+                  className={
+                    'text-xs leading-relaxed ' +
+                    (isNeu
+                      ? 'text-[#64748B]'
+                      : isDarkOrange
+                        ? 'text-[#94A3B8]'
+                        : 'text-slate-300/80')
+                  }
+                >
                   Mỗi khi bạn tạo giọng nói thành công, file âm thanh WAV và văn bản sẽ tự động được lưu tại đây để nghe lại hoặc tải về bất cứ lúc nào.
                 </p>
               </div>
@@ -344,37 +378,56 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                   className={
                     isNeu
                       ? 'rounded-[20px] border border-white/60 bg-[#E6ECF5] p-4 shadow-[6px_6px_12px_#c8d0e0,-6px_-6px_12px_#ffffff] space-y-3'
-                      : 'rounded-[20px] border border-t-white/25 border-white/12 bg-white/[0.05] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] transition-colors hover:bg-white/[0.08] space-y-3'
+                      : isDarkOrange
+                        ? 'rounded-[20px] border border-[rgba(249,115,22,0.5)] bg-[#181B20] p-4 shadow-[6px_6px_14px_#0b0c0f,-4px_-4px_10px_#22262e,0_0_12px_rgba(249,115,22,0.14)] space-y-3'
+                        : 'rounded-[20px] border border-t-white/25 border-white/12 bg-white/[0.05] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] transition-colors hover:bg-white/[0.08] space-y-3'
                   }
                 >
                   {/* Unboxed Metadata Row */}
                   <div
                     className={
                       'flex flex-wrap items-center gap-x-2 gap-y-1 text-xs ' +
-                      (isNeu ? 'text-[#64748B]' : 'text-slate-300/85')
+                      (isNeu
+                        ? 'text-[#64748B]'
+                        : isDarkOrange
+                          ? 'text-[#94A3B8]'
+                          : 'text-slate-300/85')
                     }
                   >
                     <span
                       className={
                         'font-mono tabular-nums ' +
-                        (isNeu ? 'text-[#2456D3]' : 'text-sky-200/90')
+                        (isNeu
+                          ? 'text-[#2456D3]'
+                          : isDarkOrange
+                            ? 'text-[#FB923C]'
+                            : 'text-sky-200/90')
                       }
                     >
                       {formatCreatedAt(record.createdAt)}
                     </span>
-                    <span aria-hidden="true" className={isNeu ? 'text-[#94a3b8]' : 'text-white/30'}>
+                    <span aria-hidden="true" className={isNeu || isDarkOrange ? 'text-[#64748B]' : 'text-white/30'}>
                       ·
                     </span>
-                    <span className={'font-semibold ' + (isNeu ? 'text-[#1E293B]' : 'text-white/95')}>
+                    <span
+                      className={
+                        'font-semibold ' +
+                        (isNeu ? 'text-[#1E293B]' : isDarkOrange ? 'text-[#F8FAFC]' : 'text-white/95')
+                      }
+                    >
                       {record.modeLabel}
                     </span>
-                    <span aria-hidden="true" className={isNeu ? 'text-[#94a3b8]' : 'text-white/30'}>
+                    <span aria-hidden="true" className={isNeu || isDarkOrange ? 'text-[#64748B]' : 'text-white/30'}>
                       ·
                     </span>
                     <span
                       className={
                         'truncate max-w-[220px] ' +
-                        (isNeu ? 'text-[#64748B]' : 'text-slate-200/90')
+                        (isNeu
+                          ? 'text-[#64748B]'
+                          : isDarkOrange
+                            ? 'text-[#94A3B8]'
+                            : 'text-slate-200/90')
                       }
                     >
                       {record.voiceName}
@@ -385,7 +438,11 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                   <p
                     className={
                       'text-sm leading-relaxed line-clamp-2 break-words [overflow-wrap:anywhere] ' +
-                      (isNeu ? 'text-[#1E293B]' : 'text-slate-100/95')
+                      (isNeu
+                        ? 'text-[#1E293B]'
+                        : isDarkOrange
+                          ? 'text-[#F8FAFC]'
+                          : 'text-slate-100/95')
                     }
                   >
                     {record.text}
@@ -402,9 +459,13 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                           ? isPlaying
                             ? 'bg-[#2456D3] text-white border border-[#3b6ae0] shadow-[4px_4px_10px_#b8c2d4,-2px_-2px_6px_#ffffff]'
                             : 'border border-white/70 bg-[#E6ECF5] text-[#1E293B] shadow-[4px_4px_8px_#c8d0e0,-4px_-4px_8px_#ffffff] hover:shadow-[2px_2px_4px_#c8d0e0,-2px_-2px_4px_#ffffff]'
-                          : isPlaying
-                            ? 'bg-gradient-to-b from-sky-400/85 to-indigo-600/85 text-white border border-t-white/55 border-white/25 shadow-[0_8px_20px_rgba(56,189,248,0.35)]'
-                            : 'border border-t-white/35 border-white/20 bg-white/[0.1] hover:bg-white/[0.18] text-white')
+                          : isDarkOrange
+                            ? isPlaying
+                              ? 'bg-[linear-gradient(135deg,#F97316,#EA580C)] text-white border border-[#FDBA74]/60 shadow-[4px_4px_10px_#0b0c0f,-2px_-2px_6px_#22262e,0_0_12px_rgba(249,115,22,0.28)]'
+                              : 'border border-[rgba(249,115,22,0.5)] bg-[#181B20] text-[#F8FAFC] shadow-[4px_4px_8px_#0b0c0f,-3px_-3px_7px_#22262e,0_0_10px_rgba(249,115,22,0.12)] hover:text-[#FB923C]'
+                            : isPlaying
+                              ? 'bg-gradient-to-b from-sky-400/85 to-indigo-600/85 text-white border border-t-white/55 border-white/25 shadow-[0_8px_20px_rgba(56,189,248,0.35)]'
+                              : 'border border-t-white/35 border-white/20 bg-white/[0.1] hover:bg-white/[0.18] text-white')
                       }
                     >
                       {isPlaying ? (
@@ -430,7 +491,9 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                       className={
                         isNeu
                           ? 'inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-white/70 bg-[#E6ECF5] px-3.5 py-2 text-xs font-semibold text-[#1E293B] shadow-[4px_4px_8px_#c8d0e0,-4px_-4px_8px_#ffffff] hover:shadow-[2px_2px_4px_#c8d0e0,-2px_-2px_4px_#ffffff] transition-all active:scale-95 whitespace-nowrap shrink-0'
-                          : 'inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-t-white/35 border-white/20 bg-white/[0.08] hover:bg-white/[0.16] px-3.5 py-2 text-xs font-semibold text-slate-100 transition-colors active:scale-95 whitespace-nowrap shrink-0'
+                          : isDarkOrange
+                            ? 'inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-[rgba(249,115,22,0.5)] bg-[#181B20] px-3.5 py-2 text-xs font-semibold text-[#F8FAFC] shadow-[4px_4px_8px_#0b0c0f,-3px_-3px_7px_#22262e,0_0_10px_rgba(249,115,22,0.12)] hover:text-[#FB923C] transition-all active:scale-95 whitespace-nowrap shrink-0'
+                            : 'inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-t-white/35 border-white/20 bg-white/[0.08] hover:bg-white/[0.16] px-3.5 py-2 text-xs font-semibold text-slate-100 transition-colors active:scale-95 whitespace-nowrap shrink-0'
                       }
                     >
                       <svg className="h-3.5 w-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
@@ -448,7 +511,9 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                       className={
                         isNeu
                           ? 'inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-white/70 bg-[#E6ECF5] px-3.5 py-2 text-xs font-semibold text-[#2456D3] shadow-[4px_4px_8px_#c8d0e0,-4px_-4px_8px_#ffffff] hover:shadow-[2px_2px_4px_#c8d0e0,-2px_-2px_4px_#ffffff] transition-all active:scale-95 whitespace-nowrap shrink-0'
-                          : 'inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-sky-300/35 bg-sky-500/15 hover:bg-sky-500/25 px-3.5 py-2 text-xs font-semibold text-sky-100 transition-colors active:scale-95 whitespace-nowrap shrink-0'
+                          : isDarkOrange
+                            ? 'inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-[rgba(249,115,22,0.5)] bg-[#181B20] px-3.5 py-2 text-xs font-semibold text-[#FB923C] shadow-[4px_4px_8px_#0b0c0f,-3px_-3px_7px_#22262e,0_0_10px_rgba(249,115,22,0.12)] hover:text-[#FDBA74] transition-all active:scale-95 whitespace-nowrap shrink-0'
+                            : 'inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-sky-300/35 bg-sky-500/15 hover:bg-sky-500/25 px-3.5 py-2 text-xs font-semibold text-sky-100 transition-colors active:scale-95 whitespace-nowrap shrink-0'
                       }
                     >
                       <svg className="h-3.5 w-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
@@ -463,7 +528,9 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                       className={
                         isNeu
                           ? 'ml-auto inline-flex min-h-[40px] items-center justify-center rounded-full border border-white/70 bg-[#E6ECF5] px-3.5 py-2 text-xs font-semibold text-rose-600 shadow-[4px_4px_8px_#c8d0e0,-4px_-4px_8px_#ffffff] hover:shadow-[2px_2px_4px_#c8d0e0,-2px_-2px_4px_#ffffff] transition-all active:scale-95 whitespace-nowrap shrink-0'
-                          : 'ml-auto inline-flex min-h-[40px] items-center justify-center rounded-full border border-rose-300/30 bg-rose-500/15 hover:bg-rose-500/25 px-3.5 py-2 text-xs font-semibold text-rose-200 transition-colors active:scale-95 whitespace-nowrap shrink-0'
+                          : isDarkOrange
+                            ? 'ml-auto inline-flex min-h-[40px] items-center justify-center rounded-full border border-rose-500/45 bg-[#181B20] px-3.5 py-2 text-xs font-semibold text-rose-300 shadow-[4px_4px_8px_#0b0c0f,-3px_-3px_7px_#22262e] hover:text-rose-200 transition-all active:scale-95 whitespace-nowrap shrink-0'
+                            : 'ml-auto inline-flex min-h-[40px] items-center justify-center rounded-full border border-rose-300/30 bg-rose-500/15 hover:bg-rose-500/25 px-3.5 py-2 text-xs font-semibold text-rose-200 transition-colors active:scale-95 whitespace-nowrap shrink-0'
                       }
                     >
                       Xóa
@@ -480,12 +547,21 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
           <div
             className={
               'flex flex-wrap items-center justify-between gap-3 border-t px-5 py-3.5 sm:px-6 ' +
-              (isNeu ? 'border-[#cbd5e1]/80 bg-[#dce4f0]/60' : 'border-white/12 bg-black/20')
+              (isNeu
+                ? 'border-[#cbd5e1]/80 bg-[#dce4f0]/60'
+                : isDarkOrange
+                  ? 'border-[rgba(249,115,22,0.22)] bg-[#14161B]'
+                  : 'border-white/12 bg-black/20')
             }
           >
             {confirmClearAll ? (
               <div className="flex flex-wrap items-center gap-2 w-full justify-between">
-                <span className={'text-xs font-medium ' + (isNeu ? 'text-rose-600' : 'text-rose-200')}>
+                <span
+                  className={
+                    'text-xs font-medium ' +
+                    (isNeu ? 'text-rose-600' : isDarkOrange ? 'text-rose-300' : 'text-rose-200')
+                  }
+                >
                   Xóa toàn bộ {items.length} bản thu khỏi thiết bị?
                 </span>
                 <div className="flex items-center gap-2">
@@ -495,7 +571,9 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                     className={
                       isNeu
                         ? 'min-h-[40px] rounded-full border border-white/70 bg-[#E6ECF5] px-4 py-2 text-xs font-semibold text-[#1E293B] shadow-[4px_4px_8px_#c8d0e0,-4px_-4px_8px_#ffffff] transition-all whitespace-nowrap'
-                        : 'min-h-[40px] rounded-full border border-white/20 bg-white/10 hover:bg-white/20 px-4 py-2 text-xs font-semibold text-slate-200 transition-colors whitespace-nowrap'
+                        : isDarkOrange
+                          ? 'min-h-[40px] rounded-full border border-[rgba(249,115,22,0.5)] bg-[#181B20] px-4 py-2 text-xs font-semibold text-[#F8FAFC] shadow-[4px_4px_8px_#0b0c0f,-3px_-3px_7px_#22262e] transition-all whitespace-nowrap'
+                          : 'min-h-[40px] rounded-full border border-white/20 bg-white/10 hover:bg-white/20 px-4 py-2 text-xs font-semibold text-slate-200 transition-colors whitespace-nowrap'
                     }
                   >
                     Hủy
@@ -511,7 +589,16 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
               </div>
             ) : (
               <>
-                <span className={'text-xs ' + (isNeu ? 'text-[#64748B]' : 'text-slate-300/75')}>
+                <span
+                  className={
+                    'text-xs ' +
+                    (isNeu
+                      ? 'text-[#64748B]'
+                      : isDarkOrange
+                        ? 'text-[#94A3B8]'
+                        : 'text-slate-300/75')
+                  }
+                >
                   Tự động giữ tối đa {MAX_HISTORY_RECORDS} bản thu mới nhất
                 </span>
                 <button
@@ -520,7 +607,9 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                   className={
                     isNeu
                       ? 'min-h-[40px] rounded-full border border-white/70 bg-[#E6ECF5] px-4 py-2 text-xs font-semibold text-rose-600 shadow-[4px_4px_8px_#c8d0e0,-4px_-4px_8px_#ffffff] hover:shadow-[2px_2px_4px_#c8d0e0,-2px_-2px_4px_#ffffff] transition-all whitespace-nowrap shrink-0'
-                      : 'min-h-[40px] rounded-full border border-rose-300/35 bg-rose-500/15 hover:bg-rose-500/25 px-4 py-2 text-xs font-semibold text-rose-200 transition-colors whitespace-nowrap shrink-0'
+                      : isDarkOrange
+                        ? 'min-h-[40px] rounded-full border border-rose-500/45 bg-[#181B20] px-4 py-2 text-xs font-semibold text-rose-300 shadow-[4px_4px_8px_#0b0c0f,-3px_-3px_7px_#22262e] hover:text-rose-200 transition-all whitespace-nowrap shrink-0'
+                        : 'min-h-[40px] rounded-full border border-rose-300/35 bg-rose-500/15 hover:bg-rose-500/25 px-4 py-2 text-xs font-semibold text-rose-200 transition-colors whitespace-nowrap shrink-0'
                   }
                 >
                   Xóa tất cả lịch sử
