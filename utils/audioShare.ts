@@ -1,0 +1,93 @@
+import { ApkInstaller, isAndroidNativeAudioShareAvailable } from './apkInstaller';
+
+const pad2 = (n: number): string => String(n).padStart(2, '0');
+
+export function formatAudioFileName(timestamp: number = Date.now()): string {
+  const date = new Date(Number.isFinite(timestamp) ? timestamp : Date.now());
+  const year = date.getFullYear();
+  const month = pad2(date.getMonth() + 1);
+  const day = pad2(date.getDate());
+  const hours = pad2(date.getHours());
+  const minutes = pad2(date.getMinutes());
+  return `GiongNoiViet_${year}${month}${day}_${hours}${minutes}.wav`;
+}
+
+export function blobToBase64(blob: Blob): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      const result = typeof reader.result === 'string' ? reader.result : '';
+      const commaIdx = result.indexOf(',');
+      resolve(commaIdx >= 0 ? result.slice(commaIdx + 1) : result);
+    };
+    reader.onerror = () => reject(new Error('Không thể đọc dữ liệu âm thanh.'));
+    reader.readAsDataURL(blob);
+  });
+}
+
+export async function downloadWavBlob(blob: Blob, fileName: string): Promise<void> {
+  let downloadHref = URL.createObjectURL(blob);
+  let createdObjectUrl = true;
+
+  const isCapacitorNative = Boolean(
+    (window as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor?.isNativePlatform?.()
+  );
+
+  if (isCapacitorNative) {
+    try {
+      const base64 = await blobToBase64(blob);
+      URL.revokeObjectURL(downloadHref);
+      createdObjectUrl = false;
+      downloadHref = `data:audio/wav;base64,${base64}`;
+    } catch {
+      // Fallback to object URL
+    }
+  }
+
+  const anchor = document.createElement('a');
+  anchor.href = downloadHref;
+  anchor.download = fileName;
+  document.body.appendChild(anchor);
+  anchor.click();
+  document.body.removeChild(anchor);
+
+  if (createdObjectUrl) {
+    window.setTimeout(() => URL.revokeObjectURL(downloadHref), 1500);
+  }
+}
+
+export type ShareAudioOutcome = 'native' | 'web-share' | 'download' | 'cancelled';
+
+export async function shareWavBlob(blob: Blob, fileName: string): Promise<ShareAudioOutcome> {
+  if (isAndroidNativeAudioShareAvailable()) {
+    const base64Data = await blobToBase64(blob);
+    await ApkInstaller.shareAudioFile({ base64Data, fileName });
+    return 'native';
+  }
+
+  if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+    try {
+      const wavFile = new File([blob], fileName, { type: 'audio/wav' });
+      const canShareFiles =
+        typeof navigator.canShare === 'function'
+          ? navigator.canShare({ files: [wavFile] })
+          : true;
+
+      if (canShareFiles) {
+        await navigator.share({
+          files: [wavFile],
+          title: fileName,
+        });
+        return 'web-share';
+      }
+    } catch (err: unknown) {
+      if ((err as { name?: string } | undefined)?.name === 'AbortError') {
+        return 'cancelled';
+      }
+      // Fall through to browser download fallback
+    }
+  }
+
+  await downloadWavBlob(blob, fileName);
+  return 'download';
+}

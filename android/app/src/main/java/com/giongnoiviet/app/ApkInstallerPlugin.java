@@ -1,10 +1,12 @@
 package com.giongnoiviet.app;
 
+import android.content.ClipData;
 import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Build;
 import android.provider.Settings;
+import android.util.Base64;
 import androidx.activity.result.ActivityResult;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.FileProvider;
@@ -290,6 +292,104 @@ public class ApkInstallerPlugin extends Plugin {
         data.put("totalBytes", totalBytes);
         data.put("indeterminate", indeterminate);
         notifyListeners(EVENT_DOWNLOAD_PROGRESS, data);
+    }
+
+    @PluginMethod
+    public void shareAudioFile(PluginCall call) {
+        String rawBase64 = call.getString("base64Data");
+        if (rawBase64 == null || rawBase64.trim().isEmpty()) {
+            call.reject("Thiếu dữ liệu âm thanh để chia sẻ.");
+            return;
+        }
+
+        String rawFileName = call.getString("fileName");
+        final String safeFileName = sanitizeWavFileName(rawFileName);
+
+        executor.execute(() -> {
+            try {
+                String cleanBase64 = rawBase64.trim();
+                if (cleanBase64.startsWith("data:")) {
+                    int commaIdx = cleanBase64.indexOf(',');
+                    if (commaIdx >= 0) {
+                        cleanBase64 = cleanBase64.substring(commaIdx + 1);
+                    }
+                }
+
+                byte[] audioBytes = Base64.decode(cleanBase64, Base64.DEFAULT);
+                if (audioBytes == null || audioBytes.length == 0) {
+                    throw new IOException("Dữ liệu file âm thanh bị trống.");
+                }
+
+                Context context = getContext();
+                File sharedDir = new File(context.getCacheDir(), "shared_audio");
+                if (!sharedDir.exists() && !sharedDir.mkdirs()) {
+                    throw new IOException("Không thể tạo thư mục tạm để chia sẻ.");
+                }
+
+                long now = System.currentTimeMillis();
+                File[] existingFiles = sharedDir.listFiles();
+                if (existingFiles != null) {
+                    for (File existing : existingFiles) {
+                        if (existing.isFile() && (now - existing.lastModified()) > 3_600_000L) {
+                            //noinspection ResultOfMethodCallIgnored
+                            existing.delete();
+                        }
+                    }
+                }
+
+                File audioFile = new File(sharedDir, safeFileName);
+                try (FileOutputStream fos = new FileOutputStream(audioFile, false)) {
+                    fos.write(audioBytes);
+                    fos.flush();
+                }
+
+                AppCompatActivity activity = getActivity();
+                if (activity == null) {
+                    call.reject("Không thể mở hộp thoại chia sẻ trên màn hình hiện tại.");
+                    return;
+                }
+
+                activity.runOnUiThread(() -> {
+                    try {
+                        String authority = context.getPackageName() + ".fileprovider";
+                        Uri audioUri = FileProvider.getUriForFile(context, authority, audioFile);
+
+                        Intent shareIntent = new Intent(Intent.ACTION_SEND);
+                        shareIntent.setType("audio/wav");
+                        shareIntent.putExtra(Intent.EXTRA_STREAM, audioUri);
+                        shareIntent.putExtra(Intent.EXTRA_SUBJECT, safeFileName);
+                        shareIntent.setClipData(ClipData.newRawUri(safeFileName, audioUri));
+                        shareIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+
+                        Intent chooserIntent = Intent.createChooser(shareIntent, "Chia sẻ file âm thanh");
+                        chooserIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+
+                        activity.startActivity(chooserIntent);
+
+                        JSObject ret = new JSObject();
+                        ret.put("status", "shared");
+                        ret.put("fileName", safeFileName);
+                        call.resolve(ret);
+                    } catch (Exception uiErr) {
+                        call.reject("Không thể mở bảng chia sẻ Android: " + uiErr.getMessage(), uiErr);
+                    }
+                });
+            } catch (Exception e) {
+                call.reject("Chia sẻ file âm thanh thất bại: " + e.getMessage(), e);
+            }
+        });
+    }
+
+    private static String sanitizeWavFileName(String rawName) {
+        String name = rawName == null ? "" : rawName.trim();
+        name = name.replaceAll("[^a-zA-Z0-9._-]", "_");
+        if (name.isEmpty()) {
+            name = "GiongNoiViet.wav";
+        }
+        if (!name.toLowerCase().endsWith(".wav")) {
+            name = name + ".wav";
+        }
+        return name;
     }
 
     @Override

@@ -12,8 +12,14 @@ export interface ApkDownloadInstallResult {
   message?: string;
 }
 
+export interface ShareAudioResult {
+  status: 'shared';
+  fileName?: string;
+}
+
 export interface ApkInstallerPlugin {
   downloadAndInstall(options: { url: string }): Promise<ApkDownloadInstallResult>;
+  shareAudioFile(options: { base64Data: string; fileName: string }): Promise<ShareAudioResult>;
   addListener(
     eventName: 'downloadProgress',
     listenerFunc: (event: ApkDownloadProgressEvent) => void
@@ -32,4 +38,8 @@ export function isAndroidNativeUpdaterAvailable(): boolean {
   } catch {
     return false;
   }
+}
+
+export function isAndroidNativeAudioShareAvailable(): boolean {
+  return isAndroidNativeUpdaterAvailable();
 }

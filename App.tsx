@@ -34,6 +34,11 @@ import {
   checkForAppUpdate,
   type ReleaseUpdateInfo,
 } from './utils/appUpdater';
+import {
+  downloadWavBlob,
+  formatAudioFileName,
+  shareWavBlob,
+} from './utils/audioShare';
 
 const ThemeContext = createContext<AppTheme>('dark');
 
@@ -610,6 +615,7 @@ export default function App() {
   const [liveModelText, setLiveModelText] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [audioUrl, setAudioUrl] = useState<string | null>(null);
+  const [sharingAudio, setSharingAudio] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [menuInitialTab, setMenuInitialTab] = useState<'clone' | 'apikeys'>('clone');
   const [historyOpen, setHistoryOpen] = useState(false);
@@ -894,6 +900,7 @@ export default function App() {
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const audioBlobRef = useRef<Blob | null>(null);
+  const audioCreatedAtRef = useRef<number>(Date.now());
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const mediaStreamRef = useRef<MediaStream | null>(null);
   const audioChunksRef = useRef<Blob[]>([]);
@@ -1158,6 +1165,7 @@ export default function App() {
       }
 
       audioBlobRef.current = wavBlob;
+      audioCreatedAtRef.current = Date.now();
       const url = URL.createObjectURL(wavBlob);
       setAudioUrl(url);
 
@@ -1213,46 +1221,44 @@ export default function App() {
 
   const handleDownload = useCallback(async () => {
     if (!audioUrl) return;
-    const fileName = `studio_tts_${voiceId}.wav`;
+    const fileName = formatAudioFileName(audioCreatedAtRef.current);
     const blob = audioBlobRef.current;
 
-    if (blob && typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
-      try {
-        const wavFile = new File([blob], fileName, { type: 'audio/wav' });
-        if (typeof navigator.canShare === 'function' && navigator.canShare({ files: [wavFile] })) {
-          await navigator.share({
-            files: [wavFile],
-            title: fileName,
-          });
-          return;
-        }
-      } catch (err: unknown) {
-        if ((err as { name?: string } | undefined)?.name === 'AbortError') {
-          return;
-        }
-      }
-    }
-
-    let downloadHref = audioUrl;
-    const isCapacitorNative = Boolean(
-      (window as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor?.isNativePlatform?.()
-    );
-    if (blob && isCapacitorNative) {
-      try {
-        const base64 = await blobToBase64(blob);
-        downloadHref = `data:audio/wav;base64,${base64}`;
-      } catch {
-        downloadHref = audioUrl;
-      }
+    if (blob) {
+      await downloadWavBlob(blob, fileName);
+      return;
     }
 
     const a = document.createElement('a');
-    a.href = downloadHref;
+    a.href = audioUrl;
     a.download = fileName;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
-  }, [audioUrl, voiceId]);
+  }, [audioUrl]);
+
+  const handleShareAudio = useCallback(async () => {
+    if (!audioUrl || sharingAudio) return;
+    const fileName = formatAudioFileName(audioCreatedAtRef.current);
+    let blob = audioBlobRef.current;
+
+    setSharingAudio(true);
+    setError(null);
+    try {
+      if (!blob) {
+        const res = await fetch(audioUrl);
+        blob = await res.blob();
+        audioBlobRef.current = blob;
+      }
+      await shareWavBlob(blob, fileName);
+    } catch (err: unknown) {
+      console.error(err);
+      const errMsg = err instanceof Error ? err.message : 'Không thể chia sẻ file âm thanh.';
+      setError(errMsg);
+    } finally {
+      setSharingAudio(false);
+    }
+  }, [audioUrl, sharingAudio]);
 
   const stopRecordingCleanup = useCallback(() => {
     if (timerRef.current !== null) {
@@ -2780,6 +2786,41 @@ export default function App() {
                     className="px-6 py-3.5"
                   >
                     Tải file (.wav)
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="liquid"
+                    onClick={handleShareAudio}
+                    disabled={!audioUrl || sharingAudio}
+                    aria-label="Chia sẻ file âm thanh WAV"
+                    className="px-5 py-3.5 gap-2"
+                  >
+                    <svg
+                      className={
+                        'h-4 w-4 shrink-0 ' +
+                        (isNeu
+                          ? 'text-[#2456D3]'
+                          : isNavyOrange
+                            ? 'text-[#FB923C]'
+                            : isCement
+                              ? 'text-[#EA580C]'
+                              : isEarth
+                                ? 'text-[#FDBA74]'
+                                : 'text-sky-200')
+                      }
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      strokeWidth={2}
+                      aria-hidden="true"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"
+                      />
+                    </svg>
+                    <span>Chia sẻ</span>
                   </Button>
                 </div>
 

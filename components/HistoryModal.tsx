@@ -5,6 +5,11 @@ import {
   type VoiceHistoryRecord,
 } from '../utils/historyDb';
 import type { AppTheme } from '../utils/theme';
+import {
+  downloadWavBlob,
+  formatAudioFileName,
+  shareWavBlob,
+} from '../utils/audioShare';
 
 interface HistoryModalProps {
   open: boolean;
@@ -15,18 +20,6 @@ interface HistoryModalProps {
   onClearAll: () => Promise<void> | void;
   theme?: AppTheme;
 }
-
-const blobToBase64 = (blob: Blob): Promise<string> =>
-  new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onloadend = () => {
-      const result = typeof reader.result === 'string' ? reader.result : '';
-      const commaIdx = result.indexOf(',');
-      resolve(commaIdx >= 0 ? result.slice(commaIdx + 1) : result);
-    };
-    reader.onerror = () => reject(new Error('Không thể đọc dữ liệu âm thanh.'));
-    reader.readAsDataURL(blob);
-  });
 
 const formatCreatedAt = (timestamp: number): string => {
   try {
@@ -57,6 +50,8 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
   const isEarth = theme === 'earth-grey-high-relief';
   const isGlass = theme === 'dark';
   const [playingId, setPlayingId] = useState<string | null>(null);
+  const [sharingId, setSharingId] = useState<string | null>(null);
+  const [shareError, setShareError] = useState<string | null>(null);
   const [confirmClearAll, setConfirmClearAll] = useState(false);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -79,6 +74,7 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
     if (!open) {
       stopPlayback();
       setConfirmClearAll(false);
+      setShareError(null);
     }
   }, [open, stopPlayback]);
 
@@ -130,56 +126,29 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
 
   const handleDownloadItem = useCallback(async (record: VoiceHistoryRecord) => {
     const blob = createHistoryAudioBlob(record);
-    const safeTimestamp = new Date(record.createdAt)
-      .toISOString()
-      .slice(0, 19)
-      .replace(/[:T]/g, '-');
-    const fileName = `giongnoiviet_${safeTimestamp}.wav`;
-
-    if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
-      try {
-        const wavFile = new File([blob], fileName, { type: 'audio/wav' });
-        if (typeof navigator.canShare === 'function' && navigator.canShare({ files: [wavFile] })) {
-          await navigator.share({
-            files: [wavFile],
-            title: fileName,
-          });
-          return;
-        }
-      } catch (err: unknown) {
-        if ((err as { name?: string } | undefined)?.name === 'AbortError') {
-          return;
-        }
-      }
-    }
-
-    let downloadHref = URL.createObjectURL(blob);
-    let createdObjectUrl = true;
-    const isCapacitorNative = Boolean(
-      (window as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor?.isNativePlatform?.()
-    );
-    if (isCapacitorNative) {
-      try {
-        const base64 = await blobToBase64(blob);
-        URL.revokeObjectURL(downloadHref);
-        createdObjectUrl = false;
-        downloadHref = `data:audio/wav;base64,${base64}`;
-      } catch {
-        // Fallback to object URL
-      }
-    }
-
-    const a = document.createElement('a');
-    a.href = downloadHref;
-    a.download = fileName;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-
-    if (createdObjectUrl) {
-      window.setTimeout(() => URL.revokeObjectURL(downloadHref), 1500);
-    }
+    const fileName = formatAudioFileName(record.createdAt);
+    await downloadWavBlob(blob, fileName);
   }, []);
+
+  const handleShareItem = useCallback(
+    async (record: VoiceHistoryRecord) => {
+      if (sharingId) return;
+      setShareError(null);
+      setSharingId(record.id);
+      try {
+        const blob = createHistoryAudioBlob(record);
+        const fileName = formatAudioFileName(record.createdAt);
+        await shareWavBlob(blob, fileName);
+      } catch (err: unknown) {
+        const errMsg =
+          err instanceof Error ? err.message : 'Không thể chia sẻ file âm thanh lúc này.';
+        setShareError(errMsg);
+      } finally {
+        setSharingId(null);
+      }
+    },
+    [sharingId]
+  );
 
   const handleDeleteRecord = useCallback(
     async (id: string) => {
@@ -354,6 +323,25 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
 
         {/* Scrollable History List */}
         <div className="flex-1 overflow-y-auto px-5 py-4 sm:px-6 space-y-3">
+          {shareError && (
+            <div
+              role="alert"
+              className={
+                'rounded-[16px] border px-4 py-2.5 text-xs leading-relaxed ' +
+                (isNeu
+                  ? 'border-red-200 bg-red-50 text-red-700 font-medium'
+                  : isNavyOrange
+                    ? 'border-red-500/60 bg-[#111C35] text-red-200 font-medium'
+                    : isCement
+                      ? 'border-[rgba(234,88,12,0.8)] bg-[#B0B7C0] text-[#7C2D12] font-semibold'
+                      : isEarth
+                        ? 'border-[rgba(249,115,22,0.85)] bg-[#4E4A44] text-[#FFFBEB] font-bold'
+                        : 'border-red-400/35 bg-red-500/20 text-red-100 font-medium')
+              }
+            >
+              {shareError}
+            </div>
+          )}
           {items.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-12 text-center space-y-3">
               <div
@@ -612,6 +600,29 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                         <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                       </svg>
                       <span>Tải WAV</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => handleShareItem(record)}
+                      disabled={sharingId === record.id}
+                      aria-label="Chia sẻ file âm thanh WAV"
+                      className={
+                        isNeu
+                          ? 'inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-white/70 bg-[#E6ECF5] px-3.5 py-2 text-xs font-semibold text-[#2456D3] shadow-[4px_4px_8px_#c8d0e0,-4px_-4px_8px_#ffffff] hover:shadow-[2px_2px_4px_#c8d0e0,-2px_-2px_4px_#ffffff] transition-all active:scale-95 disabled:opacity-50 whitespace-nowrap shrink-0'
+                          : isNavyOrange
+                            ? 'inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-[rgba(249,115,22,0.65)] bg-[#162447] px-3.5 py-2 text-xs font-semibold text-[#FB923C] shadow-[4px_4px_8px_#091022,-3px_-3px_7px_#1f3363,0_0_10px_rgba(249,115,22,0.12)] hover:text-[#FDBA74] transition-all active:scale-95 disabled:opacity-50 whitespace-nowrap shrink-0'
+                            : isCement
+                              ? 'inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] px-3.5 py-2 text-xs font-semibold text-[#EA580C] shadow-[4px_4px_8px_#8d939a,-4px_-4px_8px_#dce4ee] hover:bg-[#EA580C]/10 active:shadow-[inset_2px_2px_4px_#8d939a,inset_-2px_-2px_4px_#dce4ee] transition-all disabled:opacity-50 whitespace-nowrap shrink-0'
+                              : isEarth
+                                ? 'inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-[rgba(249,115,22,0.75)] bg-[#635E57] px-3.5 py-2 text-xs font-bold text-[#FDBA74] shadow-[5px_5px_10px_#383531,-4px_-4px_8px_#7e7870,0_0_8px_rgba(249,115,22,0.18)] hover:text-[#FFFBEB] transition-all active:scale-95 disabled:opacity-50 whitespace-nowrap shrink-0'
+                                : 'inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-sky-300/35 bg-sky-500/15 hover:bg-sky-500/25 px-3.5 py-2 text-xs font-semibold text-sky-100 transition-colors active:scale-95 disabled:opacity-50 whitespace-nowrap shrink-0'
+                      }
+                    >
+                      <svg className="h-3.5 w-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+                      </svg>
+                      <span>Chia sẻ</span>
                     </button>
 
                     <button
