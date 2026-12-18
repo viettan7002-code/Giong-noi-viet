@@ -162,78 +162,167 @@ jobs:
         run: |
           node -e '
           const fs = require("fs");
+          const runNumber = Number(process.env.GITHUB_RUN_NUMBER || "1") || 1;
+          const versionCode = runNumber + 200;
+          const versionName = process.env.VERSION_NUM || ("1.0." + runNumber);
+
           const gradlePath = "android/app/build.gradle";
           if (fs.existsSync(gradlePath)) {
             let content = fs.readFileSync(gradlePath, "utf8");
-            const runNumber = Number(process.env.GITHUB_RUN_NUMBER || "1") || 1;
-            const versionName = process.env.VERSION_NUM || ("1.0." + runNumber);
-            content = content.replace(/versionCode\s+\d+/, "versionCode " + runNumber);
+            content = content.replace(/versionCode\s+\d+/, "versionCode " + versionCode);
             content = content.replace(/versionName\s+"[^"]*"/, "versionName \"" + versionName + "\"");
             fs.writeFileSync(gradlePath, content, "utf8");
+            console.log("Updated build.gradle -> versionCode:", versionCode, "versionName:", versionName);
+          }
+
+          const ktsPath = "android/app/build.gradle.kts";
+          if (fs.existsSync(ktsPath)) {
+            let content = fs.readFileSync(ktsPath, "utf8");
+            content = content.replace(/versionCode\s*=\s*\d+/, "versionCode = " + versionCode);
+            content = content.replace(/versionName\s*=\s*"[^"]*"/, "versionName = \"" + versionName + "\"");
+            fs.writeFileSync(ktsPath, content, "utf8");
+            console.log("Updated build.gradle.kts -> versionCode:", versionCode, "versionName:", versionName);
           }
           '
 
-      - name: Configure fixed debug keystore
+      - name: Configure fixed project keystore & signingConfigs
         run: |
-          mkdir -p "$HOME/.android" android/app
-          rm -f "$HOME/.android/debug.keystore" android/app/debug.keystore
-          if [ -f ".github/signing/debug.keystore" ]; then
-            cp -f ".github/signing/debug.keystore" "$HOME/.android/debug.keystore"
-            cp -f ".github/signing/debug.keystore" "android/app/debug.keystore"
-          else
-            keytool -genkeypair -v \
-              -keystore "$HOME/.android/debug.keystore" \
-              -storepass android \
-              -alias androiddebugkey \
-              -keypass android \
-              -keyalg RSA \
-              -keysize 2048 \
-              -validity 10000 \
-              -startdate "2025/01/01 00:00:00" \
-              -dname "CN=GiongNoiViet,OU=Dev,O=TanNguyen,L=TayNinh,ST=TayNinh,C=VN"
-            cp -f "$HOME/.android/debug.keystore" "android/app/debug.keystore"
+          if [ ! -f "giongnoiviet-key.jks" ]; then
+            echo "::error::Không tìm thấy file chữ ký cố định giongnoiviet-key.jks ở thư mục gốc dự án!"
+            exit 1
           fi
+          mkdir -p android/app
+          cp -f "giongnoiviet-key.jks" "android/app/giongnoiviet-key.jks"
           node -e '
           const fs = require("fs");
+
+          function findMatchingBrace(str, openIdx) {
+            let depth = 0;
+            for (let i = openIdx; i < str.length; i++) {
+              if (str[i] === "{") depth++;
+              else if (str[i] === "}") {
+                depth--;
+                if (depth === 0) return i;
+              }
+            }
+            return -1;
+          }
+
+          function removeNamedBlock(str, blockName) {
+            const re = new RegExp("\\n?[ \\t]*" + blockName + "\\s*\\{");
+            let match;
+            while ((match = re.exec(str)) !== null) {
+              const openIdx = str.indexOf("{", match.index);
+              const closeIdx = findMatchingBrace(str, openIdx);
+              if (closeIdx === -1) break;
+              str = str.slice(0, match.index) + str.slice(closeIdx + 1);
+            }
+            return str;
+          }
+
           const gradlePath = "android/app/build.gradle";
           if (fs.existsSync(gradlePath)) {
             let content = fs.readFileSync(gradlePath, "utf8");
+            content = removeNamedBlock(content, "signingConfigs");
+
             const signingBlock = [
               "    signingConfigs {",
-              "        debug {",
-              "            storeFile file(\"debug.keystore\")",
-              "            storePassword \"android\"",
-              "            keyAlias \"androiddebugkey\"",
-              "            keyPassword \"android\"",
+              "        config {",
+              "            storeFile file(\"giongnoiviet-key.jks\")",
+              "            storePassword \"123456\"",
+              "            keyAlias \"giongnoiviet\"",
+              "            keyPassword \"123456\"",
               "        }",
               "    }"
             ].join("\n");
-            if (!content.includes("signingConfigs {")) {
-              content = content.replace(/(\n\s*buildTypes\s*\{)/, "\n" + signingBlock + "$1");
+
+            const btMatch = /\n[ \t]*buildTypes\s*\{/.exec(content);
+            if (!btMatch) {
+              throw new Error("Không tìm thấy khối buildTypes trong android/app/build.gradle");
             }
-            if (!content.includes("signingConfig signingConfigs.debug")) {
-              if (/buildTypes\s*\{[\s\S]*?\bdebug\s*\{/.test(content)) {
-                content = content.replace(
-                  /(buildTypes\s*\{[\s\S]*?\bdebug\s*\{)/,
-                  "$1\n            signingConfig signingConfigs.debug"
-                );
-              } else {
-                content = content.replace(
-                  /(buildTypes\s*\{)/,
-                  "$1\n        debug {\n            signingConfig signingConfigs.debug\n        }"
-                );
-              }
+            content = content.slice(0, btMatch.index) + "\n" + signingBlock + content.slice(btMatch.index);
+
+            const btOpen = content.indexOf("{", btMatch.index + signingBlock.length + 1);
+            const btClose = findMatchingBrace(content, btOpen);
+            if (btClose === -1) {
+              throw new Error("Cú pháp khối buildTypes không hợp lệ");
             }
+
+            let btBody = content.slice(btOpen + 1, btClose);
+            btBody = btBody.replace(/^[ \t]*signingConfig\s+[^\n]*\n?/gm, "");
+
+            if (/\bdebug\s*\{/.test(btBody)) {
+              btBody = btBody.replace(/(\bdebug\s*\{)/, "$1\n            signingConfig signingConfigs.config");
+            } else {
+              btBody = "\n        debug {\n            signingConfig signingConfigs.config\n        }" + btBody;
+            }
+
+            if (/\brelease\s*\{/.test(btBody)) {
+              btBody = btBody.replace(/(\brelease\s*\{)/, "$1\n            signingConfig signingConfigs.config");
+            } else {
+              btBody = btBody + "\n        release {\n            signingConfig signingConfigs.config\n        }\n    ";
+            }
+
+            content = content.slice(0, btOpen + 1) + btBody + content.slice(btClose);
             fs.writeFileSync(gradlePath, content, "utf8");
+            console.log("=== Updated android/app/build.gradle (signingConfigs & buildTypes) ===");
+          }
+
+          const ktsPath = "android/app/build.gradle.kts";
+          if (fs.existsSync(ktsPath)) {
+            let content = fs.readFileSync(ktsPath, "utf8");
+            content = removeNamedBlock(content, "signingConfigs");
+
+            const signingBlockKts = [
+              "    signingConfigs {",
+              "        create(\"config\") {",
+              "            storeFile = file(\"giongnoiviet-key.jks\")",
+              "            storePassword = \"123456\"",
+              "            keyAlias = \"giongnoiviet\"",
+              "            keyPassword = \"123456\"",
+              "        }",
+              "    }"
+            ].join("\n");
+
+            const btMatch = /\n[ \t]*buildTypes\s*\{/.exec(content);
+            if (!btMatch) {
+              throw new Error("Không tìm thấy khối buildTypes trong android/app/build.gradle.kts");
+            }
+            content = content.slice(0, btMatch.index) + "\n" + signingBlockKts + content.slice(btMatch.index);
+
+            const btOpen = content.indexOf("{", btMatch.index + signingBlockKts.length + 1);
+            const btClose = findMatchingBrace(content, btOpen);
+            let btBody = content.slice(btOpen + 1, btClose);
+            btBody = btBody.replace(/^[ \t]*signingConfig\s*=\s*[^\n]*\n?/gm, "");
+
+            if (/(?:getByName\("debug"\)|named\("debug"\)|\bdebug)\s*\{/.test(btBody)) {
+              btBody = btBody.replace(/((?:getByName\("debug"\)|named\("debug"\)|\bdebug)\s*\{)/, "$1\n            signingConfig = signingConfigs.getByName(\"config\")");
+            } else {
+              btBody = "\n        getByName(\"debug\") {\n            signingConfig = signingConfigs.getByName(\"config\")\n        }" + btBody;
+            }
+
+            if (/(?:getByName\("release"\)|named\("release"\)|\brelease)\s*\{/.test(btBody)) {
+              btBody = btBody.replace(/((?:getByName\("release"\)|named\("release"\)|\brelease)\s*\{)/, "$1\n            signingConfig = signingConfigs.getByName(\"config\")");
+            } else {
+              btBody = btBody + "\n        getByName(\"release\") {\n            signingConfig = signingConfigs.getByName(\"config\")\n        }\n    ";
+            }
+
+            content = content.slice(0, btOpen + 1) + btBody + content.slice(btClose);
+            fs.writeFileSync(ktsPath, content, "utf8");
+            console.log("=== Updated android/app/build.gradle.kts (signingConfigs & buildTypes) ===");
           }
           '
-          keytool -list -v -keystore android/app/debug.keystore -storepass android | grep -E "Alias|Owner|Valid|SHA1|SHA256" || true
+          keytool -list -v -keystore android/app/giongnoiviet-key.jks -storepass 123456 | grep -E "Alias|Owner|Valid|SHA1|SHA256"
 
       - name: Build Debug APK
         working-directory: android
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon --stacktrace
+          APKSIGNER=$(find "${ANDROID_HOME:-/usr/local/lib/android/sdk}/build-tools" -name apksigner 2>/dev/null | sort -V | tail -n 1 || true)
+          if [ -n "$APKSIGNER" ]; then
+            "$APKSIGNER" verify --print-certs app/build/outputs/apk/debug/app-debug.apk
+          fi
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
