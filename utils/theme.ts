@@ -2,7 +2,8 @@ export type AppTheme =
   | 'dark'
   | 'light-neu'
   | 'cement-neumorphism'
-  | 'navy-neumorphism-orange';
+  | 'navy-neumorphism-orange'
+  | 'earth-grey-high-relief';
 
 export const THEME_STORAGE_KEY = 'giongnoiviet_theme_v1';
 
@@ -13,6 +14,7 @@ export function loadSavedTheme(): AppTheme {
     if (saved === 'light-neu') return 'light-neu';
     if (saved === 'cement-neumorphism') return 'cement-neumorphism';
     if (saved === 'navy-neumorphism-orange') return 'navy-neumorphism-orange';
+    if (saved === 'earth-grey-high-relief') return 'earth-grey-high-relief';
     if (saved === 'dark-neumorphism-orange') {
       window.localStorage.setItem(THEME_STORAGE_KEY, 'navy-neumorphism-orange');
       return 'navy-neumorphism-orange';
@@ -52,6 +54,11 @@ export function applyDocumentTheme(theme: AppTheme): void {
     html.setAttribute('data-theme', 'navy-neumorphism-orange');
     body.className =
       'bg-[#0F172A] text-[#F8FAFC] antialiased selection:bg-[#F97316]/30 selection:text-white';
+  } else if (theme === 'earth-grey-high-relief') {
+    html.classList.add('dark');
+    html.setAttribute('data-theme', 'earth-grey-high-relief');
+    body.className =
+      'bg-[#58544E] text-[#FFFBEB] font-semibold antialiased selection:bg-[#F97316]/35 selection:text-white';
   } else {
     html.classList.add('dark');
     html.removeAttribute('data-theme');
