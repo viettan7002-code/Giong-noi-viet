@@ -3,7 +3,8 @@ export type AppTheme =
   | 'light-neu'
   | 'cement-neumorphism'
   | 'navy-neumorphism-orange'
-  | 'earth-grey-high-relief';
+  | 'earth-grey-high-relief'
+  | 'cosmic-orange-neumorphism';
 
 export const THEME_STORAGE_KEY = 'giongnoiviet_theme_v1';
 
@@ -15,6 +16,7 @@ export function loadSavedTheme(): AppTheme {
     if (saved === 'cement-neumorphism') return 'cement-neumorphism';
     if (saved === 'navy-neumorphism-orange') return 'navy-neumorphism-orange';
     if (saved === 'earth-grey-high-relief') return 'earth-grey-high-relief';
+    if (saved === 'cosmic-orange-neumorphism') return 'cosmic-orange-neumorphism';
     if (saved === 'dark-neumorphism-orange') {
       window.localStorage.setItem(THEME_STORAGE_KEY, 'navy-neumorphism-orange');
       return 'navy-neumorphism-orange';
@@ -59,6 +61,11 @@ export function applyDocumentTheme(theme: AppTheme): void {
     html.setAttribute('data-theme', 'earth-grey-high-relief');
     body.className =
       'bg-[#58544E] text-[#FFFBEB] font-semibold antialiased selection:bg-[#F97316]/35 selection:text-white';
+  } else if (theme === 'cosmic-orange-neumorphism') {
+    html.classList.add('dark');
+    html.setAttribute('data-theme', 'cosmic-orange-neumorphism');
+    body.className =
+      'bg-[#8F3814] [background-image:linear-gradient(145deg,#B85226,#8F3814)] min-h-screen text-[#FFFDF9] font-semibold antialiased selection:bg-[#18181B]/60 selection:text-[#FDBA74]';
   } else {
     html.classList.add('dark');
     html.removeAttribute('data-theme');

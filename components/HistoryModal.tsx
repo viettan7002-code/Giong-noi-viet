@@ -48,6 +48,7 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
   const isNavyOrange = theme === 'navy-neumorphism-orange';
   const isCement = theme === 'cement-neumorphism';
   const isEarth = theme === 'earth-grey-high-relief';
+  const isCosmicOrange = theme === 'cosmic-orange-neumorphism';
   const isGlass = theme === 'dark';
   const [playingId, setPlayingId] = useState<string | null>(null);
   const [sharingId, setSharingId] = useState<string | null>(null);
@@ -181,7 +182,9 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                 ? 'fixed inset-0 bg-[#1E293B]/40 backdrop-blur-sm transition-opacity'
                 : isEarth
                   ? 'fixed inset-0 bg-[#24211E]/75 backdrop-blur-sm transition-opacity'
-                  : 'fixed inset-0 bg-black/70 backdrop-blur-md transition-opacity'
+                  : isCosmicOrange
+                    ? 'fixed inset-0 bg-[#2E1105]/75 backdrop-blur-sm transition-opacity'
+                    : 'fixed inset-0 bg-black/70 backdrop-blur-md transition-opacity'
         }
         onClick={onClose}
         aria-hidden="true"
@@ -209,7 +212,9 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                 ? 'relative z-10 flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-[24px] border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] text-[#7C2D12] shadow-[10px_10px_22px_#8d939a,-8px_-8px_20px_#dce4ee]'
                 : isEarth
                   ? 'relative z-10 flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-[24px] border border-[rgba(249,115,22,0.75)] bg-[#635E57] text-[#FFFBEB] font-semibold shadow-[10px_10px_20px_#383531,-6px_-6px_14px_#7e7870,0_0_12px_rgba(249,115,22,0.2)]'
-                  : 'relative z-10 flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-[28px] border border-t-white/40 border-l-white/25 border-r-white/15 border-b-white/10 bg-[#091229]/95 backdrop-blur-3xl backdrop-saturate-150 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.34),0_28px_70px_-15px_rgba(0,0,0,0.85)]'
+                  : isCosmicOrange
+                    ? 'relative z-10 flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-[26px] border border-[rgba(254,215,170,0.45)] bg-[#A6471E] text-[#FFFDF9] font-semibold shadow-[9px_9px_18px_#66250b,-6px_-6px_14px_#cf6233]'
+                    : 'relative z-10 flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-[28px] border border-t-white/40 border-l-white/25 border-r-white/15 border-b-white/10 bg-[#091229]/95 backdrop-blur-3xl backdrop-saturate-150 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.34),0_28px_70px_-15px_rgba(0,0,0,0.85)]'
         }
       >
         {isGlass && (
@@ -231,7 +236,9 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                   ? 'border-[rgba(234,88,12,0.35)]'
                   : isEarth
                     ? 'border-[rgba(249,115,22,0.4)]'
-                    : 'border-white/12')
+                    : isCosmicOrange
+                      ? 'border-[rgba(254,215,170,0.28)]'
+                      : 'border-white/12')
           }
         >
           <div className="flex items-center gap-3 min-w-0">
@@ -245,7 +252,9 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                       ? 'flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] text-[#EA580C] shadow-[4px_4px_8px_#8d939a,-4px_-4px_8px_#dce4ee]'
                       : isEarth
                         ? 'flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] border border-[rgba(249,115,22,0.75)] bg-[#635E57] text-[#FDBA74] shadow-[5px_5px_10px_#383531,-4px_-4px_8px_#7e7870,0_0_8px_rgba(249,115,22,0.18)]'
-                        : 'flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] border border-t-white/40 border-white/20 bg-gradient-to-b from-sky-400/25 to-indigo-500/20 text-sky-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.3)]'
+                        : isCosmicOrange
+                          ? 'flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] border border-[rgba(254,215,170,0.45)] bg-[#A6471E] text-[#FDE68A] shadow-[4px_4px_9px_#66250b,-3px_-3px_7px_#cf6233]'
+                          : 'flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] border border-t-white/40 border-white/20 bg-gradient-to-b from-sky-400/25 to-indigo-500/20 text-sky-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.3)]'
               }
             >
               <svg
@@ -275,7 +284,9 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                         ? 'text-[#EA580C]'
                         : isEarth
                           ? 'font-extrabold text-[#FFFBEB]'
-                          : 'text-white')
+                          : isCosmicOrange
+                            ? 'font-extrabold text-[#FFFDF9]'
+                            : 'text-white')
                 }
               >
                 Lịch sử bản thu
@@ -291,7 +302,9 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                         ? 'text-[#7C2D12]'
                         : isEarth
                           ? 'font-semibold text-[#FDBA74]'
-                          : 'text-slate-300/80')
+                          : isCosmicOrange
+                            ? 'font-semibold text-[#FDE68A]'
+                            : 'text-slate-300/80')
                 }
               >
                 {items.length}/{MAX_HISTORY_RECORDS} bản thu gần nhất · Lưu trực tiếp trên thiết bị
@@ -312,7 +325,9 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                     ? 'rounded-full border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] p-2.5 text-[#EA580C] shadow-[4px_4px_8px_#8d939a,-4px_-4px_8px_#dce4ee] hover:bg-[#EA580C]/10 active:shadow-[inset_2px_2px_4px_#8d939a,inset_-2px_-2px_4px_#dce4ee] transition-all shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C]/55'
                     : isEarth
                       ? 'rounded-full border border-[rgba(249,115,22,0.75)] bg-[#635E57] p-2.5 text-[#FFFBEB] shadow-[5px_5px_10px_#383531,-4px_-4px_8px_#7e7870,0_0_8px_rgba(249,115,22,0.18)] hover:text-[#FDBA74] transition-all shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]/60'
-                      : 'rounded-full border border-white/25 bg-white/10 hover:bg-white/20 p-2.5 text-slate-200 hover:text-white transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/70'
+                      : isCosmicOrange
+                        ? 'rounded-full border border-[rgba(254,215,170,0.45)] bg-[#A6471E] p-2.5 text-[#FFFDF9] shadow-[4px_4px_9px_#66250b,-3px_-3px_7px_#cf6233] hover:text-[#FDE68A] transition-all shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FDBA74]/60'
+                        : 'rounded-full border border-white/25 bg-white/10 hover:bg-white/20 p-2.5 text-slate-200 hover:text-white transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/70'
             }
           >
             <svg className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
@@ -336,7 +351,9 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                       ? 'border-[rgba(234,88,12,0.8)] bg-[#B0B7C0] text-[#7C2D12] font-semibold'
                       : isEarth
                         ? 'border-[rgba(249,115,22,0.85)] bg-[#4E4A44] text-[#FFFBEB] font-bold'
-                        : 'border-red-400/35 bg-red-500/20 text-red-100 font-medium')
+                        : isCosmicOrange
+                          ? 'border-[rgba(254,215,170,0.65)] bg-[#873512] text-[#FFFDF9] font-bold'
+                          : 'border-red-400/35 bg-red-500/20 text-red-100 font-medium')
               }
             >
               {shareError}
@@ -354,7 +371,9 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                         ? 'flex h-14 w-14 items-center justify-center rounded-full border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] text-[#EA580C] shadow-[inset_4px_4px_8px_#8d939a,inset_-4px_-4px_8px_#dce4ee]'
                         : isEarth
                           ? 'flex h-14 w-14 items-center justify-center rounded-full border border-[rgba(249,115,22,0.75)] bg-[#4E4A44] text-[#FDBA74] shadow-[inset_5px_5px_10px_#383531,inset_-4px_-4px_9px_#7e7870,0_0_10px_rgba(249,115,22,0.18)]'
-                          : 'flex h-14 w-14 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] text-slate-400'
+                          : isCosmicOrange
+                            ? 'flex h-14 w-14 items-center justify-center rounded-full border border-[rgba(254,215,170,0.45)] bg-[#873512] text-[#FDE68A] shadow-[inset_5px_5px_10px_#66250b,inset_-4px_-4px_9px_#cf6233]'
+                            : 'flex h-14 w-14 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] text-slate-400'
                 }
               >
                 <svg
@@ -384,7 +403,9 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                           ? 'text-[#EA580C]'
                           : isEarth
                             ? 'font-bold text-[#FFFBEB]'
-                            : 'text-white')
+                            : isCosmicOrange
+                              ? 'font-bold text-[#FFFDF9]'
+                              : 'text-white')
                   }
                 >
                   Chưa có bản thu nào
@@ -400,7 +421,9 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                           ? 'text-[#7C2D12]'
                           : isEarth
                             ? 'font-semibold text-[#FDBA74]'
-                            : 'text-slate-300/80')
+                            : isCosmicOrange
+                              ? 'font-semibold text-[#FDE68A]'
+                              : 'text-slate-300/80')
                   }
                 >
                   Mỗi khi bạn tạo giọng nói thành công, file âm thanh WAV và văn bản sẽ tự động được lưu tại đây để nghe lại hoặc tải về bất cứ lúc nào.
@@ -422,7 +445,9 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                           ? 'rounded-[24px] border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] p-4 shadow-[7px_7px_14px_#8d939a,-7px_-7px_14px_#dce4ee] space-y-3'
                           : isEarth
                             ? 'rounded-[24px] border border-[rgba(249,115,22,0.75)] bg-[#635E57] p-4 shadow-[10px_10px_20px_#383531,-6px_-6px_14px_#7e7870,0_0_10px_rgba(249,115,22,0.18)] space-y-3'
-                            : 'rounded-[20px] border border-t-white/25 border-white/12 bg-white/[0.05] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] transition-colors hover:bg-white/[0.08] space-y-3'
+                            : isCosmicOrange
+                              ? 'rounded-[24px] border border-[rgba(254,215,170,0.45)] bg-[#A6471E] p-4 shadow-[9px_9px_18px_#66250b,-6px_-6px_14px_#cf6233] space-y-3'
+                              : 'rounded-[20px] border border-t-white/25 border-white/12 bg-white/[0.05] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] transition-colors hover:bg-white/[0.08] space-y-3'
                   }
                 >
                   {/* Unboxed Metadata Row */}
@@ -437,7 +462,9 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                             ? 'text-[#7C2D12]'
                             : isEarth
                               ? 'font-semibold text-[#FDBA74]'
-                              : 'text-slate-300/85')
+                              : isCosmicOrange
+                                ? 'font-semibold text-[#FDE68A]'
+                                : 'text-slate-300/85')
                     }
                   >
                     <span
@@ -451,7 +478,9 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                               ? 'text-[#EA580C] font-semibold'
                               : isEarth
                                 ? 'text-[#FDBA74] font-bold'
-                                : 'text-sky-200/90')
+                                : isCosmicOrange
+                                  ? 'text-[#FDE68A] font-bold'
+                                  : 'text-sky-200/90')
                       }
                     >
                       {formatCreatedAt(record.createdAt)}
@@ -465,7 +494,9 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                             ? 'text-[#EA580C]/70'
                             : isEarth
                               ? 'text-[#FDBA74]/70'
-                              : 'text-white/30'
+                              : isCosmicOrange
+                                ? 'text-[#FDE68A]/70'
+                                : 'text-white/30'
                       }
                     >
                       ·
@@ -481,7 +512,9 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                               ? 'text-[#EA580C]'
                               : isEarth
                                 ? 'font-bold text-[#FFFBEB]'
-                                : 'text-white/95')
+                                : isCosmicOrange
+                                  ? 'font-bold text-[#FFFDF9]'
+                                  : 'text-white/95')
                       }
                     >
                       {record.modeLabel}
@@ -495,7 +528,9 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                             ? 'text-[#EA580C]/70'
                             : isEarth
                               ? 'text-[#FDBA74]/70'
-                              : 'text-white/30'
+                              : isCosmicOrange
+                                ? 'text-[#FDE68A]/70'
+                                : 'text-white/30'
                       }
                     >
                       ·
@@ -511,7 +546,9 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                               ? 'text-[#7C2D12] font-medium'
                               : isEarth
                                 ? 'text-[#FDBA74] font-semibold'
-                                : 'text-slate-200/90')
+                                : isCosmicOrange
+                                  ? 'text-[#FDE68A] font-semibold'
+                                  : 'text-slate-200/90')
                       }
                     >
                       {record.voiceName}
@@ -530,7 +567,9 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                             ? 'text-[#7C2D12]'
                             : isEarth
                               ? 'font-semibold text-[#FFFBEB]'
-                              : 'text-slate-100/95')
+                              : isCosmicOrange
+                                ? 'font-semibold text-[#FFFDF9]'
+                                : 'text-slate-100/95')
                     }
                   >
                     {record.text}
@@ -559,9 +598,13 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                                 ? isPlaying
                                   ? 'bg-[linear-gradient(135deg,#F97316,#EA580C)] text-white font-bold border border-[#FDBA74]/80 shadow-[7px_7px_14px_#383531,-4px_-4px_10px_#7e7870,0_0_12px_rgba(249,115,22,0.3)]'
                                   : 'border border-[rgba(249,115,22,0.75)] bg-[#635E57] text-[#FFFBEB] font-bold shadow-[5px_5px_10px_#383531,-4px_-4px_8px_#7e7870,0_0_8px_rgba(249,115,22,0.18)] hover:text-[#FDBA74]'
-                                : isPlaying
-                                  ? 'bg-gradient-to-b from-sky-400/85 to-indigo-600/85 text-white border border-t-white/55 border-white/25 shadow-[0_8px_20px_rgba(56,189,248,0.35)]'
-                                  : 'border border-t-white/35 border-white/20 bg-white/[0.1] hover:bg-white/[0.18] text-white')
+                                : isCosmicOrange
+                                  ? isPlaying
+                                    ? 'bg-[#18181B] hover:bg-[#27272A] text-[#FDBA74] font-bold border border-[rgba(254,215,170,0.5)] shadow-[6px_6px_14px_#66250b,-4px_-4px_10px_#cf6233]'
+                                    : 'border border-[rgba(254,215,170,0.45)] bg-[#A6471E] text-[#FFFDF9] font-bold shadow-[6px_6px_12px_#66250b,-4px_-4px_10px_#cf6233] hover:text-[#FDE68A]'
+                                  : isPlaying
+                                    ? 'bg-gradient-to-b from-sky-400/85 to-indigo-600/85 text-white border border-t-white/55 border-white/25 shadow-[0_8px_20px_rgba(56,189,248,0.35)]'
+                                    : 'border border-t-white/35 border-white/20 bg-white/[0.1] hover:bg-white/[0.18] text-white')
                       }
                     >
                       {isPlaying ? (
@@ -593,7 +636,9 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                               ? 'inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] px-3.5 py-2 text-xs font-semibold text-[#EA580C] shadow-[4px_4px_8px_#8d939a,-4px_-4px_8px_#dce4ee] hover:bg-[#EA580C]/10 active:shadow-[inset_2px_2px_4px_#8d939a,inset_-2px_-2px_4px_#dce4ee] transition-all whitespace-nowrap shrink-0'
                               : isEarth
                                 ? 'inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-[rgba(249,115,22,0.75)] bg-[#635E57] px-3.5 py-2 text-xs font-bold text-[#FFFBEB] shadow-[5px_5px_10px_#383531,-4px_-4px_8px_#7e7870,0_0_8px_rgba(249,115,22,0.18)] hover:text-[#FDBA74] transition-all active:scale-95 whitespace-nowrap shrink-0'
-                                : 'inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-t-white/35 border-white/20 bg-white/[0.08] hover:bg-white/[0.16] px-3.5 py-2 text-xs font-semibold text-slate-100 transition-colors active:scale-95 whitespace-nowrap shrink-0'
+                                : isCosmicOrange
+                                  ? 'inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-[rgba(254,215,170,0.45)] bg-[#A6471E] px-3.5 py-2 text-xs font-bold text-[#FFFDF9] shadow-[6px_6px_12px_#66250b,-4px_-4px_10px_#cf6233] hover:text-[#FDE68A] transition-all active:scale-95 whitespace-nowrap shrink-0'
+                                  : 'inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-t-white/35 border-white/20 bg-white/[0.08] hover:bg-white/[0.16] px-3.5 py-2 text-xs font-semibold text-slate-100 transition-colors active:scale-95 whitespace-nowrap shrink-0'
                       }
                     >
                       <svg className="h-3.5 w-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
@@ -616,7 +661,9 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                               ? 'inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] px-3.5 py-2 text-xs font-semibold text-[#EA580C] shadow-[4px_4px_8px_#8d939a,-4px_-4px_8px_#dce4ee] hover:bg-[#EA580C]/10 active:shadow-[inset_2px_2px_4px_#8d939a,inset_-2px_-2px_4px_#dce4ee] transition-all disabled:opacity-50 whitespace-nowrap shrink-0'
                               : isEarth
                                 ? 'inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-[rgba(249,115,22,0.75)] bg-[#635E57] px-3.5 py-2 text-xs font-bold text-[#FDBA74] shadow-[5px_5px_10px_#383531,-4px_-4px_8px_#7e7870,0_0_8px_rgba(249,115,22,0.18)] hover:text-[#FFFBEB] transition-all active:scale-95 disabled:opacity-50 whitespace-nowrap shrink-0'
-                                : 'inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-sky-300/35 bg-sky-500/15 hover:bg-sky-500/25 px-3.5 py-2 text-xs font-semibold text-sky-100 transition-colors active:scale-95 disabled:opacity-50 whitespace-nowrap shrink-0'
+                                : isCosmicOrange
+                                  ? 'inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-[rgba(254,215,170,0.45)] bg-[#A6471E] px-3.5 py-2 text-xs font-bold text-[#FDE68A] shadow-[6px_6px_12px_#66250b,-4px_-4px_10px_#cf6233] hover:text-[#FFFDF9] transition-all active:scale-95 disabled:opacity-50 whitespace-nowrap shrink-0'
+                                  : 'inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-sky-300/35 bg-sky-500/15 hover:bg-sky-500/25 px-3.5 py-2 text-xs font-semibold text-sky-100 transition-colors active:scale-95 disabled:opacity-50 whitespace-nowrap shrink-0'
                       }
                     >
                       <svg className="h-3.5 w-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
@@ -640,7 +687,9 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                               ? 'inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] px-3.5 py-2 text-xs font-semibold text-[#EA580C] shadow-[4px_4px_8px_#8d939a,-4px_-4px_8px_#dce4ee] hover:bg-[#EA580C]/10 active:shadow-[inset_2px_2px_4px_#8d939a,inset_-2px_-2px_4px_#dce4ee] transition-all whitespace-nowrap shrink-0'
                               : isEarth
                                 ? 'inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-[rgba(249,115,22,0.75)] bg-[#635E57] px-3.5 py-2 text-xs font-bold text-[#FDBA74] shadow-[5px_5px_10px_#383531,-4px_-4px_8px_#7e7870,0_0_8px_rgba(249,115,22,0.18)] hover:text-[#FFFBEB] transition-all active:scale-95 whitespace-nowrap shrink-0'
-                                : 'inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-sky-300/35 bg-sky-500/15 hover:bg-sky-500/25 px-3.5 py-2 text-xs font-semibold text-sky-100 transition-colors active:scale-95 whitespace-nowrap shrink-0'
+                                : isCosmicOrange
+                                  ? 'inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-[rgba(254,215,170,0.45)] bg-[#A6471E] px-3.5 py-2 text-xs font-bold text-[#FDE68A] shadow-[6px_6px_12px_#66250b,-4px_-4px_10px_#cf6233] hover:text-[#FFFDF9] transition-all active:scale-95 whitespace-nowrap shrink-0'
+                                  : 'inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-sky-300/35 bg-sky-500/15 hover:bg-sky-500/25 px-3.5 py-2 text-xs font-semibold text-sky-100 transition-colors active:scale-95 whitespace-nowrap shrink-0'
                       }
                     >
                       <svg className="h-3.5 w-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
@@ -661,7 +710,9 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                               ? 'ml-auto inline-flex min-h-[40px] items-center justify-center rounded-full border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] px-3.5 py-2 text-xs font-semibold text-[#EA580C] shadow-[4px_4px_8px_#8d939a,-4px_-4px_8px_#dce4ee] hover:bg-[linear-gradient(135deg,#F97316,#EA580C)] hover:text-white hover:border-[#FDBA74]/75 transition-all active:scale-95 whitespace-nowrap shrink-0'
                               : isEarth
                                 ? 'ml-auto inline-flex min-h-[40px] items-center justify-center rounded-full border border-[rgba(249,115,22,0.75)] bg-[#635E57] px-3.5 py-2 text-xs font-bold text-[#FDBA74] shadow-[5px_5px_10px_#383531,-4px_-4px_8px_#7e7870,0_0_8px_rgba(249,115,22,0.18)] hover:bg-[linear-gradient(135deg,#F97316,#EA580C)] hover:text-white transition-all active:scale-95 whitespace-nowrap shrink-0'
-                                : 'ml-auto inline-flex min-h-[40px] items-center justify-center rounded-full border border-rose-300/30 bg-rose-500/15 hover:bg-rose-500/25 px-3.5 py-2 text-xs font-semibold text-rose-200 transition-colors active:scale-95 whitespace-nowrap shrink-0'
+                                : isCosmicOrange
+                                  ? 'ml-auto inline-flex min-h-[40px] items-center justify-center rounded-full border border-[rgba(254,215,170,0.45)] bg-[#A6471E] px-3.5 py-2 text-xs font-bold text-[#FDE68A] shadow-[6px_6px_12px_#66250b,-4px_-4px_10px_#cf6233] hover:bg-[#18181B] hover:text-[#FDBA74] transition-all active:scale-95 whitespace-nowrap shrink-0'
+                                  : 'ml-auto inline-flex min-h-[40px] items-center justify-center rounded-full border border-rose-300/30 bg-rose-500/15 hover:bg-rose-500/25 px-3.5 py-2 text-xs font-semibold text-rose-200 transition-colors active:scale-95 whitespace-nowrap shrink-0'
                       }
                     >
                       Xóa
@@ -686,7 +737,9 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                     ? 'border-[rgba(234,88,12,0.35)] bg-[#B0B7C0]'
                     : isEarth
                       ? 'border-[rgba(249,115,22,0.4)] bg-[#4E4A44]'
-                      : 'border-white/12 bg-black/20')
+                      : isCosmicOrange
+                        ? 'border-[rgba(254,215,170,0.28)] bg-[#873512]'
+                        : 'border-white/12 bg-black/20')
             }
           >
             {confirmClearAll ? (
@@ -700,8 +753,8 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                         ? 'text-rose-300'
                         : isCement
                           ? 'text-[#EA580C] font-semibold'
-                          : isEarth
-                            ? 'text-[#FDBA74] font-bold'
+                          : isEarth || isCosmicOrange
+                            ? 'text-[#FDE68A] font-bold'
                             : 'text-rose-200')
                   }
                 >
@@ -720,7 +773,9 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                             ? 'min-h-[40px] rounded-full border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] px-4 py-2 text-xs font-semibold text-[#EA580C] shadow-[4px_4px_8px_#8d939a,-4px_-4px_8px_#dce4ee] hover:bg-[#EA580C]/10 transition-all whitespace-nowrap'
                             : isEarth
                               ? 'min-h-[40px] rounded-full border border-[rgba(249,115,22,0.75)] bg-[#635E57] px-4 py-2 text-xs font-bold text-[#FFFBEB] shadow-[5px_5px_10px_#383531,-4px_-4px_8px_#7e7870,0_0_8px_rgba(249,115,22,0.18)] hover:text-[#FDBA74] transition-all whitespace-nowrap'
-                              : 'min-h-[40px] rounded-full border border-white/20 bg-white/10 hover:bg-white/20 px-4 py-2 text-xs font-semibold text-slate-200 transition-colors whitespace-nowrap'
+                              : isCosmicOrange
+                                ? 'min-h-[40px] rounded-full border border-[rgba(254,215,170,0.45)] bg-[#A6471E] px-4 py-2 text-xs font-bold text-[#FFFDF9] shadow-[6px_6px_12px_#66250b,-4px_-4px_10px_#cf6233] hover:text-[#FDE68A] transition-all whitespace-nowrap'
+                                : 'min-h-[40px] rounded-full border border-white/20 bg-white/10 hover:bg-white/20 px-4 py-2 text-xs font-semibold text-slate-200 transition-colors whitespace-nowrap'
                     }
                   >
                     Hủy
@@ -733,7 +788,9 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                         ? 'min-h-[40px] rounded-full border border-[#FDBA74]/75 bg-[linear-gradient(135deg,#F97316,#EA580C)] hover:brightness-110 px-4 py-2 text-xs font-semibold text-white shadow-[4px_4px_10px_#8d939a,-3px_-3px_8px_#dce4ee] transition-all whitespace-nowrap'
                         : isEarth
                           ? 'min-h-[40px] rounded-full border border-[#FDBA74]/80 bg-[linear-gradient(135deg,#F97316,#EA580C)] hover:brightness-110 px-4 py-2 text-xs font-bold text-white shadow-[7px_7px_14px_#383531,-4px_-4px_10px_#7e7870,0_0_12px_rgba(249,115,22,0.3)] transition-all whitespace-nowrap'
-                          : 'min-h-[40px] rounded-full border border-rose-300/45 bg-rose-500/80 hover:bg-rose-500 px-4 py-2 text-xs font-semibold text-white transition-colors whitespace-nowrap'
+                          : isCosmicOrange
+                            ? 'min-h-[40px] rounded-full border border-[rgba(254,215,170,0.5)] bg-[#18181B] hover:bg-[#27272A] px-4 py-2 text-xs font-bold text-[#FDBA74] shadow-[6px_6px_14px_#66250b,-4px_-4px_10px_#cf6233] transition-all whitespace-nowrap'
+                            : 'min-h-[40px] rounded-full border border-rose-300/45 bg-rose-500/80 hover:bg-rose-500 px-4 py-2 text-xs font-semibold text-white transition-colors whitespace-nowrap'
                     }
                   >
                     Xác nhận xóa
@@ -753,7 +810,9 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                           ? 'text-[#7C2D12]'
                           : isEarth
                             ? 'font-semibold text-[#FDBA74]'
-                            : 'text-slate-300/75')
+                            : isCosmicOrange
+                              ? 'font-semibold text-[#FDE68A]'
+                              : 'text-slate-300/75')
                   }
                 >
                   Tự động giữ tối đa {MAX_HISTORY_RECORDS} bản thu mới nhất
@@ -770,7 +829,9 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                           ? 'min-h-[40px] rounded-full border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] px-4 py-2 text-xs font-semibold text-[#EA580C] shadow-[4px_4px_8px_#8d939a,-4px_-4px_8px_#dce4ee] hover:bg-[linear-gradient(135deg,#F97316,#EA580C)] hover:text-white hover:border-[#FDBA74]/75 transition-all whitespace-nowrap shrink-0'
                           : isEarth
                             ? 'min-h-[40px] rounded-full border border-[rgba(249,115,22,0.75)] bg-[#635E57] px-4 py-2 text-xs font-bold text-[#FDBA74] shadow-[5px_5px_10px_#383531,-4px_-4px_8px_#7e7870,0_0_8px_rgba(249,115,22,0.18)] hover:bg-[linear-gradient(135deg,#F97316,#EA580C)] hover:text-white transition-all whitespace-nowrap shrink-0'
-                            : 'min-h-[40px] rounded-full border border-rose-300/35 bg-rose-500/15 hover:bg-rose-500/25 px-4 py-2 text-xs font-semibold text-rose-200 transition-colors whitespace-nowrap shrink-0'
+                            : isCosmicOrange
+                              ? 'min-h-[40px] rounded-full border border-[rgba(254,215,170,0.45)] bg-[#A6471E] px-4 py-2 text-xs font-bold text-[#FDE68A] shadow-[6px_6px_12px_#66250b,-4px_-4px_10px_#cf6233] hover:bg-[#18181B] hover:text-[#FDBA74] transition-all whitespace-nowrap shrink-0'
+                              : 'min-h-[40px] rounded-full border border-rose-300/35 bg-rose-500/15 hover:bg-rose-500/25 px-4 py-2 text-xs font-semibold text-rose-200 transition-colors whitespace-nowrap shrink-0'
                   }
                 >
                   Xóa tất cả lịch sử

@@ -40,6 +40,7 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
   const isNavyOrange = theme === 'navy-neumorphism-orange';
   const isCement = theme === 'cement-neumorphism';
   const isEarth = theme === 'earth-grey-high-relief';
+  const isCosmicOrange = theme === 'cosmic-orange-neumorphism';
   const isGlass = theme === 'dark';
 
   const isNativeAndroidUpdater = isAndroidNativeUpdaterAvailable();
@@ -176,7 +177,9 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
                 ? 'fixed inset-0 bg-[#1E293B]/40 backdrop-blur-sm transition-opacity'
                 : isEarth
                   ? 'fixed inset-0 bg-[#24211E]/75 backdrop-blur-sm transition-opacity'
-                  : 'fixed inset-0 bg-black/75 backdrop-blur-md transition-opacity'
+                  : isCosmicOrange
+                    ? 'fixed inset-0 bg-[#2E1105]/75 backdrop-blur-sm transition-opacity'
+                    : 'fixed inset-0 bg-black/75 backdrop-blur-md transition-opacity'
         }
         onClick={isDownloading ? undefined : onClose}
         aria-hidden="true"
@@ -196,7 +199,9 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
                 ? 'relative z-10 flex max-h-[88vh] w-full max-w-lg flex-col overflow-hidden rounded-[24px] border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] text-[#7C2D12] shadow-[10px_10px_22px_#8d939a,-8px_-8px_20px_#dce4ee]'
                 : isEarth
                   ? 'relative z-10 flex max-h-[88vh] w-full max-w-lg flex-col overflow-hidden rounded-[24px] border border-[rgba(249,115,22,0.75)] bg-[#635E57] text-[#FFFBEB] font-semibold shadow-[10px_10px_20px_#383531,-6px_-6px_14px_#7e7870,0_0_12px_rgba(249,115,22,0.2)]'
-                  : 'relative z-10 flex max-h-[88vh] w-full max-w-lg flex-col overflow-hidden rounded-[28px] border border-t-white/40 border-l-white/25 border-r-white/15 border-b-white/10 bg-[#091229]/95 backdrop-blur-3xl backdrop-saturate-150 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.34),0_28px_70px_-15px_rgba(0,0,0,0.85)]'
+                  : isCosmicOrange
+                    ? 'relative z-10 flex max-h-[88vh] w-full max-w-lg flex-col overflow-hidden rounded-[26px] border border-[rgba(254,215,170,0.45)] bg-[#A6471E] text-[#FFFDF9] font-semibold shadow-[9px_9px_18px_#66250b,-6px_-6px_14px_#cf6233]'
+                    : 'relative z-10 flex max-h-[88vh] w-full max-w-lg flex-col overflow-hidden rounded-[28px] border border-t-white/40 border-l-white/25 border-r-white/15 border-b-white/10 bg-[#091229]/95 backdrop-blur-3xl backdrop-saturate-150 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.34),0_28px_70px_-15px_rgba(0,0,0,0.85)]'
         }
       >
         {isGlass && (
@@ -218,7 +223,9 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
                   ? 'border-[rgba(234,88,12,0.35)]'
                   : isEarth
                     ? 'border-[rgba(249,115,22,0.4)]'
-                    : 'border-white/12')
+                    : isCosmicOrange
+                      ? 'border-[rgba(254,215,170,0.28)]'
+                      : 'border-white/12')
           }
         >
           <div className="flex items-center gap-3 min-w-0">
@@ -232,7 +239,9 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
                       ? 'flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] text-[#EA580C] shadow-[4px_4px_8px_#8d939a,-4px_-4px_8px_#dce4ee]'
                       : isEarth
                         ? 'flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] border border-[rgba(249,115,22,0.75)] bg-[#635E57] text-[#FDBA74] shadow-[5px_5px_10px_#383531,-4px_-4px_8px_#7e7870,0_0_8px_rgba(249,115,22,0.18)]'
-                        : 'flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] border border-t-white/40 border-white/20 bg-gradient-to-b from-sky-400/25 to-indigo-500/20 text-sky-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.3)]'
+                        : isCosmicOrange
+                          ? 'flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] border border-[rgba(254,215,170,0.45)] bg-[#A6471E] text-[#FDE68A] shadow-[4px_4px_9px_#66250b,-3px_-3px_7px_#cf6233]'
+                          : 'flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] border border-t-white/40 border-white/20 bg-gradient-to-b from-sky-400/25 to-indigo-500/20 text-sky-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.3)]'
               }
             >
               <svg className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
@@ -255,7 +264,9 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
                         ? 'text-[#EA580C]'
                         : isEarth
                           ? 'font-extrabold text-[#FFFBEB]'
-                          : 'text-white')
+                          : isCosmicOrange
+                            ? 'font-extrabold text-[#FFFDF9]'
+                            : 'text-white')
                 }
               >
                 Đã có phiên bản mới!
@@ -271,7 +282,9 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
                         ? 'text-[#7C2D12]'
                         : isEarth
                           ? 'font-semibold text-[#FDBA74]'
-                          : 'text-sky-200/80')
+                          : isCosmicOrange
+                            ? 'font-semibold text-[#FDE68A]'
+                            : 'text-sky-200/80')
                 }
               >
                 {update.releaseName}
@@ -293,7 +306,9 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
                     ? 'rounded-full border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] p-2 text-[#EA580C] shadow-[4px_4px_8px_#8d939a,-4px_-4px_8px_#dce4ee] hover:bg-[#EA580C]/10 active:shadow-[inset_2px_2px_4px_#8d939a,inset_-2px_-2px_4px_#dce4ee] transition-all shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C]/55'
                     : isEarth
                       ? 'rounded-full border border-[rgba(249,115,22,0.75)] bg-[#635E57] p-2 text-[#FFFBEB] shadow-[5px_5px_10px_#383531,-4px_-4px_8px_#7e7870,0_0_8px_rgba(249,115,22,0.18)] hover:text-[#FDBA74] transition-all shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]/60'
-                      : 'rounded-full border border-white/25 bg-white/10 hover:bg-white/20 p-2 text-slate-200 hover:text-white transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/70') +
+                      : isCosmicOrange
+                        ? 'rounded-full border border-[rgba(254,215,170,0.45)] bg-[#A6471E] p-2 text-[#FFFDF9] shadow-[4px_4px_9px_#66250b,-3px_-3px_7px_#cf6233] hover:text-[#FDE68A] transition-all shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FDBA74]/60'
+                        : 'rounded-full border border-white/25 bg-white/10 hover:bg-white/20 p-2 text-slate-200 hover:text-white transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/70') +
               ' disabled:opacity-40 disabled:pointer-events-none'
             }
           >
@@ -316,7 +331,9 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
                     ? 'rounded-[18px] border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] p-3.5 shadow-[inset_4px_4px_8px_#8d939a,inset_-4px_-4px_8px_#dce4ee] flex flex-wrap items-center justify-between gap-2'
                     : isEarth
                       ? 'rounded-[18px] border border-[rgba(249,115,22,0.75)] bg-[#4E4A44] p-3.5 shadow-[inset_5px_5px_10px_#383531,inset_-4px_-4px_9px_#7e7870,0_0_10px_rgba(249,115,22,0.18)] flex flex-wrap items-center justify-between gap-2'
-                      : 'rounded-[18px] border border-white/15 bg-white/[0.06] p-3.5 flex flex-wrap items-center justify-between gap-2'
+                      : isCosmicOrange
+                        ? 'rounded-[18px] border border-[rgba(254,215,170,0.45)] bg-[#873512] p-3.5 shadow-[inset_5px_5px_10px_#66250b,inset_-4px_-4px_9px_#cf6233] flex flex-wrap items-center justify-between gap-2'
+                        : 'rounded-[18px] border border-white/15 bg-white/[0.06] p-3.5 flex flex-wrap items-center justify-between gap-2'
             }
           >
             <div className="flex items-center gap-2 text-xs font-mono">
@@ -331,7 +348,9 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
                         ? 'bg-[#B0B7C0] border border-[rgba(234,88,12,0.55)] text-[#7C2D12]'
                         : isEarth
                           ? 'bg-[#635E57] border border-[rgba(249,115,22,0.6)] text-[#FDBA74] font-bold'
-                          : 'bg-white/10 text-slate-300')
+                          : isCosmicOrange
+                            ? 'bg-[#A6471E] border border-[rgba(254,215,170,0.45)] text-[#FDE68A] font-bold'
+                            : 'bg-white/10 text-slate-300')
                 }
               >
                 v{currentVersion}
@@ -347,7 +366,9 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
                         ? 'text-[#EA580C] font-bold'
                         : isEarth
                           ? 'text-[#FDBA74] font-bold'
-                          : 'text-slate-400'
+                          : isCosmicOrange
+                            ? 'text-[#FDE68A] font-bold'
+                            : 'text-slate-400'
                 }
               >
                 →
@@ -363,7 +384,9 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
                         ? 'bg-[linear-gradient(135deg,#F97316,#EA580C)] text-white border border-[#FDBA74]/75'
                         : isEarth
                           ? 'bg-[linear-gradient(135deg,#F97316,#EA580C)] text-white border border-[#FDBA74]/80'
-                          : 'bg-emerald-500/25 border border-emerald-400/40 text-emerald-200')
+                          : isCosmicOrange
+                            ? 'bg-[#18181B] text-[#FDBA74] border border-[rgba(254,215,170,0.5)]'
+                            : 'bg-emerald-500/25 border border-emerald-400/40 text-emerald-200')
                 }
               >
                 v{update.latestVersion}
@@ -381,7 +404,9 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
                       ? 'text-[#7C2D12]'
                       : isEarth
                         ? 'font-semibold text-[#FDBA74]'
-                        : 'text-slate-300/80')
+                        : isCosmicOrange
+                          ? 'font-semibold text-[#FDE68A]'
+                          : 'text-slate-300/80')
               }
             >
               {sizeLabel && <span className="font-mono">{sizeLabel}</span>}
@@ -403,7 +428,9 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
                       ? 'text-[#EA580C]'
                       : isEarth
                         ? 'text-[#FDBA74] font-extrabold'
-                        : 'text-sky-200/85')
+                        : isCosmicOrange
+                          ? 'text-[#FDE68A] font-extrabold'
+                          : 'text-sky-200/85')
               }
             >
               Nội dung cập nhật
@@ -418,7 +445,9 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
                       ? 'max-h-56 overflow-y-auto rounded-[16px] border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] p-3.5 text-xs sm:text-sm leading-relaxed text-[#7C2D12] whitespace-pre-wrap break-words shadow-[inset_4px_4px_8px_#8d939a,inset_-4px_-4px_8px_#dce4ee]'
                       : isEarth
                         ? 'max-h-56 overflow-y-auto rounded-[16px] border border-[rgba(249,115,22,0.75)] bg-[#4E4A44] p-3.5 text-xs sm:text-sm leading-relaxed font-semibold text-[#FFFBEB] whitespace-pre-wrap break-words shadow-[inset_5px_5px_10px_#383531,inset_-4px_-4px_9px_#7e7870,0_0_10px_rgba(249,115,22,0.18)]'
-                        : 'max-h-56 overflow-y-auto rounded-[16px] border border-white/12 bg-slate-950/55 p-3.5 text-xs sm:text-sm leading-relaxed text-slate-100/95 whitespace-pre-wrap break-words'
+                        : isCosmicOrange
+                          ? 'max-h-56 overflow-y-auto rounded-[16px] border border-[rgba(254,215,170,0.45)] bg-[#873512] p-3.5 text-xs sm:text-sm leading-relaxed font-semibold text-[#FFFDF9] whitespace-pre-wrap break-words shadow-[inset_5px_5px_10px_#66250b,inset_-4px_-4px_9px_#cf6233]'
+                          : 'max-h-56 overflow-y-auto rounded-[16px] border border-white/12 bg-slate-950/55 p-3.5 text-xs sm:text-sm leading-relaxed text-slate-100/95 whitespace-pre-wrap break-words'
               }
             >
               {update.body}
@@ -439,7 +468,9 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
                       ? 'rounded-[18px] border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] p-3.5 shadow-[inset_4px_4px_8px_#8d939a,inset_-4px_-4px_8px_#dce4ee] space-y-2.5'
                       : isEarth
                         ? 'rounded-[18px] border border-[rgba(249,115,22,0.75)] bg-[#4E4A44] p-3.5 shadow-[inset_5px_5px_10px_#383531,inset_-4px_-4px_9px_#7e7870,0_0_10px_rgba(249,115,22,0.18)] space-y-2.5'
-                        : 'rounded-[18px] border border-white/15 bg-white/[0.06] p-3.5 space-y-2.5'
+                        : isCosmicOrange
+                          ? 'rounded-[18px] border border-[rgba(254,215,170,0.45)] bg-[#873512] p-3.5 shadow-[inset_5px_5px_10px_#66250b,inset_-4px_-4px_9px_#cf6233] space-y-2.5'
+                          : 'rounded-[18px] border border-white/15 bg-white/[0.06] p-3.5 space-y-2.5'
               }
             >
               {(installStage === 'downloading' || installStage === 'installing') && (
@@ -455,7 +486,9 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
                               ? 'text-[#EA580C]'
                               : isEarth
                                 ? 'text-[#FFFBEB] font-bold'
-                                : 'text-white'
+                                : isCosmicOrange
+                                  ? 'text-[#FFFDF9] font-bold'
+                                  : 'text-white'
                       }
                     >
                       {installStage === 'installing'
@@ -475,7 +508,9 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
                               ? 'text-[#EA580C] font-bold'
                               : isEarth
                                 ? 'text-[#FDBA74] font-bold'
-                                : 'text-sky-300')
+                                : isCosmicOrange
+                                  ? 'text-[#FDE68A] font-bold'
+                                  : 'text-sky-300')
                       }
                     >
                       {downloadedLabel && totalLabel
@@ -501,7 +536,9 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
                             ? 'bg-[#B0B7C0] border border-[rgba(234,88,12,0.55)] shadow-[inset_2px_2px_4px_#8d939a,inset_-2px_-2px_4px_#dce4ee]'
                             : isEarth
                               ? 'bg-[#383531] border border-[rgba(249,115,22,0.55)]'
-                              : 'bg-slate-900/75 border border-white/10')
+                              : isCosmicOrange
+                                ? 'bg-[#66250b] border border-[rgba(254,215,170,0.45)]'
+                                : 'bg-slate-900/75 border border-white/10')
                     }
                   >
                     <div
@@ -514,7 +551,9 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
                             ? 'bg-[linear-gradient(90deg,#F97316,#FB923C)]'
                             : isCement || isEarth
                               ? 'bg-[linear-gradient(90deg,#F97316,#EA580C)]'
-                              : 'bg-gradient-to-r from-sky-400 to-cyan-300')
+                              : isCosmicOrange
+                                ? 'bg-[linear-gradient(90deg,#FDBA74,#FFFDF9)]'
+                                : 'bg-gradient-to-r from-sky-400 to-cyan-300')
                       }
                       style={indeterminate ? undefined : { width: `${downloadPercent}%` }}
                     />
@@ -534,7 +573,9 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
                             ? 'text-[#7C2D12] font-semibold'
                             : isEarth
                               ? 'text-[#FDBA74] font-semibold'
-                              : 'text-red-300'
+                              : isCosmicOrange
+                                ? 'text-[#FDE68A] font-semibold'
+                                : 'text-red-300'
                         : installStage === 'permission-required'
                           ? isNeu
                             ? 'text-[#B45309]'
@@ -544,7 +585,9 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
                                 ? 'text-[#EA580C] font-semibold'
                                 : isEarth
                                   ? 'text-[#FDBA74] font-semibold'
-                                  : 'text-amber-200'
+                                  : isCosmicOrange
+                                    ? 'text-[#FDE68A] font-semibold'
+                                    : 'text-amber-200'
                           : isNeu
                             ? 'text-[#2456D3]'
                             : isNavyOrange
@@ -553,7 +596,9 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
                                 ? 'text-[#EA580C] font-semibold'
                                 : isEarth
                                   ? 'text-[#FFFBEB] font-semibold'
-                                  : 'text-emerald-200')
+                                  : isCosmicOrange
+                                    ? 'text-[#FFFDF9] font-semibold'
+                                    : 'text-emerald-200')
                     }
                   >
                     {statusMessage}
@@ -574,7 +619,9 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
                               ? 'inline-flex items-center gap-1 rounded-full bg-[linear-gradient(135deg,#F97316,#EA580C)] hover:brightness-110 border border-[#FDBA74]/75 px-3 py-1.5 text-xs font-semibold text-white transition-all shadow-[4px_4px_10px_#8d939a,-3px_-3px_8px_#dce4ee]'
                               : isEarth
                                 ? 'inline-flex items-center gap-1 text-xs font-bold underline underline-offset-2 text-[#FDBA74]'
-                                : 'inline-flex items-center gap-1 text-xs font-semibold underline underline-offset-2 text-sky-300'
+                                : isCosmicOrange
+                                  ? 'inline-flex items-center gap-1 text-xs font-bold underline underline-offset-2 text-[#FDE68A]'
+                                  : 'inline-flex items-center gap-1 text-xs font-semibold underline underline-offset-2 text-sky-300'
                       }
                     >
                       Tải thủ công qua trình duyệt
@@ -596,13 +643,15 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
                     ? 'text-[#7C2D12]'
                     : isEarth
                       ? 'font-semibold text-[#FDBA74]'
-                      : 'text-slate-300/80')
+                      : isCosmicOrange
+                        ? 'font-semibold text-[#FDE68A]'
+                        : 'text-slate-300/80')
             }
           >
             {isNativeAndroidUpdater ? (
               <>
                 Tệp{' '}
-                <span className={'font-mono font-semibold ' + (isCement ? 'text-[#EA580C]' : isNavyOrange ? 'text-[#FB923C]' : isEarth ? 'text-[#FFFBEB] font-bold' : '')}>
+                <span className={'font-mono font-semibold ' + (isCement ? 'text-[#EA580C]' : isNavyOrange ? 'text-[#FB923C]' : isEarth ? 'text-[#FFFBEB] font-bold' : isCosmicOrange ? 'text-[#FFFDF9] font-bold' : '')}>
                   {update.apkFileName}
                 </span>{' '}
                 sẽ được tải trực tiếp trong ứng dụng và tự động mở hộp thoại cài đặt cập nhật Android.
@@ -610,7 +659,7 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
             ) : (
               <>
                 Tệp{' '}
-                <span className={'font-mono font-semibold ' + (isCement ? 'text-[#EA580C]' : isNavyOrange ? 'text-[#FB923C]' : isEarth ? 'text-[#FFFBEB] font-bold' : '')}>
+                <span className={'font-mono font-semibold ' + (isCement ? 'text-[#EA580C]' : isNavyOrange ? 'text-[#FB923C]' : isEarth ? 'text-[#FFFBEB] font-bold' : isCosmicOrange ? 'text-[#FFFDF9] font-bold' : '')}>
                   {update.apkFileName}
                 </span>{' '}
                 sẽ được tải trực tiếp từ GitHub Releases để cài đặt đè lên phiên bản hiện tại trên điện thoại.
@@ -631,7 +680,9 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
                   ? 'border-[rgba(234,88,12,0.35)]'
                   : isEarth
                     ? 'border-[rgba(249,115,22,0.4)]'
-                    : 'border-white/12')
+                    : isCosmicOrange
+                      ? 'border-[rgba(254,215,170,0.28)]'
+                      : 'border-white/12')
           }
         >
           <button
@@ -647,7 +698,9 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
                     ? 'rounded-full border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#EA580C] shadow-[5px_5px_10px_#8d939a,-5px_-5px_10px_#dce4ee] hover:bg-[#EA580C]/10 active:shadow-[inset_3px_3px_6px_#8d939a,inset_-3px_-3px_6px_#dce4ee] transition-all'
                     : isEarth
                       ? 'rounded-full border border-[rgba(249,115,22,0.75)] bg-[#635E57] px-5 py-2.5 text-xs sm:text-sm font-bold text-[#FFFBEB] shadow-[7px_7px_14px_#383531,-5px_-5px_11px_#7e7870,0_0_10px_rgba(249,115,22,0.18)] hover:text-[#FDBA74] transition-all'
-                      : 'rounded-full border border-t-white/40 border-white/20 bg-white/[0.1] hover:bg-white/[0.18] px-5 py-2.5 text-xs sm:text-sm font-semibold text-white/95 transition-colors') +
+                      : isCosmicOrange
+                        ? 'rounded-full border border-[rgba(254,215,170,0.45)] bg-[#A6471E] px-5 py-2.5 text-xs sm:text-sm font-bold text-[#FFFDF9] shadow-[6px_6px_12px_#66250b,-4px_-4px_10px_#cf6233] hover:text-[#FDE68A] transition-all'
+                        : 'rounded-full border border-t-white/40 border-white/20 bg-white/[0.1] hover:bg-white/[0.18] px-5 py-2.5 text-xs sm:text-sm font-semibold text-white/95 transition-colors') +
               ' disabled:opacity-45 disabled:pointer-events-none'
             }
           >
@@ -668,7 +721,9 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
                       ? 'inline-flex items-center justify-center gap-2 rounded-full border border-[#FDBA74]/75 bg-[linear-gradient(135deg,#F97316,#EA580C)] hover:brightness-110 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-[5px_5px_12px_#8d939a,-4px_-4px_10px_#dce4ee] transition-all whitespace-nowrap'
                       : isEarth
                         ? 'inline-flex items-center justify-center gap-2 rounded-full border border-[#FDBA74]/80 bg-[linear-gradient(135deg,#F97316,#EA580C)] hover:brightness-110 px-5 py-2.5 text-xs sm:text-sm font-bold text-white shadow-[8px_8px_16px_#383531,-4px_-4px_10px_#7e7870,0_0_12px_rgba(249,115,22,0.3)] transition-all whitespace-nowrap'
-                        : 'inline-flex items-center justify-center gap-2 rounded-full border border-t-white/60 border-white/25 bg-gradient-to-b from-sky-400/85 via-cyan-500/80 to-indigo-600/90 hover:from-sky-300/95 hover:to-indigo-500/95 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.5),0_12px_30px_rgba(56,189,248,0.35)] transition-all whitespace-nowrap') +
+                        : isCosmicOrange
+                          ? 'inline-flex items-center justify-center gap-2 rounded-full border border-[rgba(254,215,170,0.5)] bg-[#18181B] hover:bg-[#27272A] px-5 py-2.5 text-xs sm:text-sm font-bold text-[#FDBA74] shadow-[6px_6px_14px_#66250b,-4px_-4px_10px_#cf6233] transition-all whitespace-nowrap'
+                          : 'inline-flex items-center justify-center gap-2 rounded-full border border-t-white/60 border-white/25 bg-gradient-to-b from-sky-400/85 via-cyan-500/80 to-indigo-600/90 hover:from-sky-300/95 hover:to-indigo-500/95 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.5),0_12px_30px_rgba(56,189,248,0.35)] transition-all whitespace-nowrap') +
                 ' disabled:opacity-65 disabled:pointer-events-none'
               }
             >
@@ -726,7 +781,9 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
                       ? 'inline-flex items-center justify-center gap-2 rounded-full border border-[#FDBA74]/75 bg-[linear-gradient(135deg,#F97316,#EA580C)] hover:brightness-110 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-[5px_5px_12px_#8d939a,-4px_-4px_10px_#dce4ee] transition-all whitespace-nowrap'
                       : isEarth
                         ? 'inline-flex items-center justify-center gap-2 rounded-full border border-[#FDBA74]/80 bg-[linear-gradient(135deg,#F97316,#EA580C)] hover:brightness-110 px-5 py-2.5 text-xs sm:text-sm font-bold text-white shadow-[8px_8px_16px_#383531,-4px_-4px_10px_#7e7870,0_0_12px_rgba(249,115,22,0.3)] transition-all whitespace-nowrap'
-                        : 'inline-flex items-center justify-center gap-2 rounded-full border border-t-white/60 border-white/25 bg-gradient-to-b from-sky-400/85 via-cyan-500/80 to-indigo-600/90 hover:from-sky-300/95 hover:to-indigo-500/95 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.5),0_12px_30px_rgba(56,189,248,0.35)] transition-all whitespace-nowrap'
+                        : isCosmicOrange
+                          ? 'inline-flex items-center justify-center gap-2 rounded-full border border-[rgba(254,215,170,0.5)] bg-[#18181B] hover:bg-[#27272A] px-5 py-2.5 text-xs sm:text-sm font-bold text-[#FDBA74] shadow-[6px_6px_14px_#66250b,-4px_-4px_10px_#cf6233] transition-all whitespace-nowrap'
+                          : 'inline-flex items-center justify-center gap-2 rounded-full border border-t-white/60 border-white/25 bg-gradient-to-b from-sky-400/85 via-cyan-500/80 to-indigo-600/90 hover:from-sky-300/95 hover:to-indigo-500/95 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.5),0_12px_30px_rgba(56,189,248,0.35)] transition-all whitespace-nowrap'
               }
             >
               <svg className="h-4 w-4 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">

@@ -50,6 +50,7 @@ const Label: React.FC<{ children: React.ReactNode; htmlFor?: string }> = ({ chil
   const isNavyOrange = theme === 'navy-neumorphism-orange';
   const isCement = theme === 'cement-neumorphism';
   const isEarth = theme === 'earth-grey-high-relief';
+  const isCosmicOrange = theme === 'cosmic-orange-neumorphism';
   return (
     <label
       htmlFor={htmlFor}
@@ -63,7 +64,9 @@ const Label: React.FC<{ children: React.ReactNode; htmlFor?: string }> = ({ chil
               ? 'text-[#EA580C]'
               : isEarth
                 ? 'font-bold text-[#FFFBEB]'
-                : 'text-slate-200/90')
+                : isCosmicOrange
+                  ? 'font-bold text-[#FFFDF9]'
+                  : 'text-slate-200/90')
       }
     >
       {children}
@@ -81,6 +84,7 @@ const Select: React.FC<React.SelectHTMLAttributes<HTMLSelectElement>> = (props) 
   const isNavyOrange = theme === 'navy-neumorphism-orange';
   const isCement = theme === 'cement-neumorphism';
   const isEarth = theme === 'earth-grey-high-relief';
+  const isCosmicOrange = theme === 'cosmic-orange-neumorphism';
   return (
     <select
       {...props}
@@ -105,12 +109,17 @@ const Select: React.FC<React.SelectHTMLAttributes<HTMLSelectElement>> = (props) 
                   "shadow-[inset_5px_5px_10px_#383531,inset_-4px_-4px_9px_#7e7870,0_0_10px_rgba(249,115,22,0.18)] " +
                   "transition-all duration-150 focus:outline-none focus:border-[#F97316] focus:ring-2 focus:ring-[#F97316]/45 " +
                   "[&>option]:bg-[#635E57] [&>option]:text-[#FFFBEB] [&>optgroup]:bg-[#4E4A44] [&>optgroup]:text-[#FDBA74] "
-                : "w-full rounded-[16px] border border-t-white/35 border-l-white/20 border-r-white/15 border-b-white/10 " +
-                  "bg-gradient-to-b from-white/[0.12] to-white/[0.05] backdrop-blur-xl backdrop-saturate-150 " +
-                  "px-4 py-2.5 text-sm text-white " +
-                  "shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_8px_24px_rgba(0,0,0,0.25)] " +
-                  "transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-sky-300/60 focus:border-sky-200/60 " +
-                  "[&>option]:bg-slate-900 [&>option]:text-slate-100 [&>optgroup]:bg-slate-950 [&>optgroup]:text-slate-400 ") +
+                : isCosmicOrange
+                  ? "w-full rounded-[16px] border border-[rgba(254,215,170,0.45)] bg-[#873512] px-4 py-2.5 text-sm font-semibold text-[#FFFDF9] " +
+                    "shadow-[inset_5px_5px_10px_#66250b,inset_-4px_-4px_9px_#cf6233] " +
+                    "transition-all duration-150 focus:outline-none focus:border-[#FED7AA]/80 focus:ring-2 focus:ring-[#FDBA74]/45 " +
+                    "[&>option]:bg-[#8F3814] [&>option]:text-[#FFFDF9] [&>optgroup]:bg-[#66250b] [&>optgroup]:text-[#FDE68A] "
+                  : "w-full rounded-[16px] border border-t-white/35 border-l-white/20 border-r-white/15 border-b-white/10 " +
+                    "bg-gradient-to-b from-white/[0.12] to-white/[0.05] backdrop-blur-xl backdrop-saturate-150 " +
+                    "px-4 py-2.5 text-sm text-white " +
+                    "shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_8px_24px_rgba(0,0,0,0.25)] " +
+                    "transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-sky-300/60 focus:border-sky-200/60 " +
+                    "[&>option]:bg-slate-900 [&>option]:text-slate-100 [&>optgroup]:bg-slate-950 [&>optgroup]:text-slate-400 ") +
         (props.className ?? "")
       }
     />
@@ -128,7 +137,8 @@ const Button: React.FC<ButtonProps> = ({ loading, variant = 'primary', className
   const isNavyOrange = theme === 'navy-neumorphism-orange';
   const isCement = theme === 'cement-neumorphism';
   const isEarth = theme === 'earth-grey-high-relief';
-  const isGlass = !isNeu && !isNavyOrange && !isCement && !isEarth;
+  const isCosmicOrange = theme === 'cosmic-orange-neumorphism';
+  const isGlass = !isNeu && !isNavyOrange && !isCement && !isEarth && !isCosmicOrange;
   const variantStyles = isNeu
     ? variant === 'primary'
       ? "bg-[#2456D3] hover:bg-[#1e49b8] text-white border border-[#3b6ae0] " +
@@ -153,14 +163,20 @@ const Button: React.FC<ButtonProps> = ({ loading, variant = 'primary', className
               "shadow-[8px_8px_16px_#383531,-4px_-4px_10px_#7e7870,0_0_12px_rgba(249,115,22,0.3)]"
             : "bg-[#635E57] hover:text-[#FDBA74] text-[#FFFBEB] font-bold border border-[rgba(249,115,22,0.75)] " +
               "shadow-[7px_7px_14px_#383531,-5px_-5px_11px_#7e7870,0_0_10px_rgba(249,115,22,0.18)] active:shadow-[inset_4px_4px_8px_#383531,inset_-3px_-3px_7px_#7e7870]"
-          : variant === 'primary'
-            ? "bg-gradient-to-b from-sky-400/80 via-cyan-500/75 to-indigo-600/85 " +
-              "hover:from-sky-300/90 hover:via-cyan-400/85 hover:to-indigo-500/90 " +
-              "text-white border border-t-white/60 border-l-white/30 border-r-white/25 border-b-white/15 " +
-              "shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.55),inset_0_-2px_6px_rgba(8,51,68,0.4),0_16px_36px_-6px_rgba(56,189,248,0.4)]"
-            : "bg-gradient-to-b from-white/[0.16] to-white/[0.06] hover:from-white/[0.24] hover:to-white/[0.1] " +
-              "text-white/95 border border-t-white/40 border-l-white/25 border-r-white/15 border-b-white/10 " +
-              "shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_10px_28px_rgba(0,0,0,0.3)]";
+          : isCosmicOrange
+            ? variant === 'primary'
+              ? "bg-[#18181B] hover:bg-[#27272A] text-[#FDBA74] font-bold border border-[rgba(254,215,170,0.5)] " +
+                "shadow-[6px_6px_14px_#66250b,-4px_-4px_10px_#cf6233]"
+              : "bg-[#A6471E] hover:text-[#FDE68A] text-[#FFFDF9] font-bold border border-[rgba(254,215,170,0.45)] " +
+                "shadow-[6px_6px_12px_#66250b,-4px_-4px_10px_#cf6233] active:shadow-[inset_4px_4px_8px_#66250b,inset_-3px_-3px_7px_#cf6233]"
+            : variant === 'primary'
+              ? "bg-gradient-to-b from-sky-400/80 via-cyan-500/75 to-indigo-600/85 " +
+                "hover:from-sky-300/90 hover:via-cyan-400/85 hover:to-indigo-500/90 " +
+                "text-white border border-t-white/60 border-l-white/30 border-r-white/25 border-b-white/15 " +
+                "shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.55),inset_0_-2px_6px_rgba(8,51,68,0.4),0_16px_36px_-6px_rgba(56,189,248,0.4)]"
+              : "bg-gradient-to-b from-white/[0.16] to-white/[0.06] hover:from-white/[0.24] hover:to-white/[0.1] " +
+                "text-white/95 border border-t-white/40 border-l-white/25 border-r-white/15 border-b-white/10 " +
+                "shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_10px_28px_rgba(0,0,0,0.3)]";
 
   return (
     <button
@@ -176,7 +192,9 @@ const Button: React.FC<ButtonProps> = ({ loading, variant = 'primary', className
             ? "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]/60 whitespace-nowrap shrink-0 "
             : isCement
               ? "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C]/55 whitespace-nowrap shrink-0 "
-              : "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/70 whitespace-nowrap shrink-0 ") +
+              : isCosmicOrange
+                ? "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FDBA74]/60 whitespace-nowrap shrink-0 "
+                : "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/70 whitespace-nowrap shrink-0 ") +
         variantStyles +
         " " +
         (className ?? "")
@@ -219,7 +237,8 @@ const LiquidCard: React.FC<{
   const isNavyOrange = theme === 'navy-neumorphism-orange';
   const isCement = theme === 'cement-neumorphism';
   const isEarth = theme === 'earth-grey-high-relief';
-  const isGlass = !isNeu && !isNavyOrange && !isCement && !isEarth;
+  const isCosmicOrange = theme === 'cosmic-orange-neumorphism';
+  const isGlass = !isNeu && !isNavyOrange && !isCement && !isEarth && !isCosmicOrange;
   return (
     <section
       className={
@@ -235,12 +254,15 @@ const LiquidCard: React.FC<{
               : isEarth
                 ? "relative overflow-hidden rounded-[24px] border border-[rgba(249,115,22,0.75)] bg-[#635E57] p-6 " +
                   "shadow-[10px_10px_20px_#383531,-6px_-6px_14px_#7e7870,0_0_10px_rgba(249,115,22,0.18)] flex flex-col "
-                : "relative overflow-hidden rounded-[28px] " +
-                  "border border-t-white/40 border-l-white/25 border-r-white/15 border-b-white/10 " +
-                  "bg-gradient-to-br from-white/[0.13] via-white/[0.06] to-white/[0.025] " +
-                  "backdrop-blur-3xl backdrop-saturate-150 p-6 " +
-                  "shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.36),inset_0_-1px_2px_rgba(255,255,255,0.08),0_28px_70px_-15px_rgba(0,0,0,0.65)] " +
-                  "flex flex-col ") +
+                : isCosmicOrange
+                  ? "relative overflow-hidden rounded-[26px] border border-[rgba(254,215,170,0.45)] bg-[#A6471E] p-6 " +
+                    "shadow-[9px_9px_18px_#66250b,-6px_-6px_14px_#cf6233] flex flex-col "
+                  : "relative overflow-hidden rounded-[28px] " +
+                    "border border-t-white/40 border-l-white/25 border-r-white/15 border-b-white/10 " +
+                    "bg-gradient-to-br from-white/[0.13] via-white/[0.06] to-white/[0.025] " +
+                    "backdrop-blur-3xl backdrop-saturate-150 p-6 " +
+                    "shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.36),inset_0_-1px_2px_rgba(255,255,255,0.08),0_28px_70px_-15px_rgba(0,0,0,0.65)] " +
+                    "flex flex-col ") +
         (className ?? "")
       }
     >
@@ -263,7 +285,9 @@ const LiquidCard: React.FC<{
                   ? "border-[rgba(234,88,12,0.35)]"
                   : isEarth
                     ? "border-[rgba(249,115,22,0.4)]"
-                    : "border-white/12")
+                    : isCosmicOrange
+                      ? "border-[rgba(254,215,170,0.28)]"
+                      : "border-white/12")
           }
         >
           <h2
@@ -277,7 +301,9 @@ const LiquidCard: React.FC<{
                     ? "text-[#EA580C]"
                     : isEarth
                       ? "font-extrabold text-[#FFFBEB]"
-                      : "text-white")
+                      : isCosmicOrange
+                        ? "font-extrabold text-[#FFFDF9]"
+                        : "text-white")
             }
           >
             {title}
@@ -295,7 +321,9 @@ const LiquidCard: React.FC<{
                         ? "text-[#7C2D12]"
                         : isEarth
                           ? "font-bold text-[#FDBA74]"
-                          : "text-sky-100/75")
+                          : isCosmicOrange
+                            ? "font-bold text-[#FDE68A]"
+                            : "text-sky-100/75")
                 }
               >
                 {desc}
@@ -589,7 +617,8 @@ export default function App() {
   const isNavyOrange = theme === 'navy-neumorphism-orange';
   const isCement = theme === 'cement-neumorphism';
   const isEarth = theme === 'earth-grey-high-relief';
-  const isGlass = !isNeu && !isNavyOrange && !isCement && !isEarth;
+  const isCosmicOrange = theme === 'cosmic-orange-neumorphism';
+  const isGlass = !isNeu && !isNavyOrange && !isCement && !isEarth && !isCosmicOrange;
 
   useEffect(() => {
     saveThemePreference(theme);
@@ -1614,7 +1643,9 @@ export default function App() {
                   ? 'relative min-h-screen overflow-x-hidden bg-[#B0B7C0] text-[#7C2D12] font-sans [color-scheme:light]'
                   : isEarth
                     ? 'relative min-h-screen overflow-x-hidden bg-[#58544E] text-[#FFFBEB] font-sans font-semibold [color-scheme:dark]'
-                    : 'relative min-h-screen overflow-x-hidden bg-[#050814] text-slate-100 font-sans [color-scheme:dark]'
+                    : isCosmicOrange
+                      ? 'relative min-h-screen overflow-x-hidden bg-[#8F3814] [background-image:linear-gradient(145deg,#B85226_0%,#963D17_50%,#742C0E_100%)] text-[#FFFDF9] font-sans font-semibold [color-scheme:dark]'
+                      : 'relative min-h-screen overflow-x-hidden bg-[#050814] text-slate-100 font-sans [color-scheme:dark]'
         }
       >
         {/* Fluid Refractive Caustic Backdrop for Liquid Glass (Dark Default Only) */}
@@ -1639,7 +1670,9 @@ export default function App() {
                     ? 'relative overflow-hidden rounded-[24px] border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] px-3.5 py-3 sm:px-6 sm:py-4 shadow-[7px_7px_14px_#8d939a,-7px_-7px_14px_#dce4ee] flex items-center justify-between gap-2.5 sm:gap-4'
                     : isEarth
                       ? 'relative overflow-hidden rounded-[24px] border border-[rgba(249,115,22,0.75)] bg-[#635E57] px-3.5 py-3 sm:px-6 sm:py-4 shadow-[10px_10px_20px_#383531,-6px_-6px_14px_#7e7870,0_0_10px_rgba(249,115,22,0.18)] flex items-center justify-between gap-2.5 sm:gap-4'
-                      : 'relative overflow-hidden rounded-[28px] border border-t-white/45 border-l-white/25 border-r-white/15 border-b-white/10 bg-gradient-to-br from-white/[0.14] via-white/[0.06] to-white/[0.02] backdrop-blur-3xl backdrop-saturate-150 px-3.5 py-3 sm:px-6 sm:py-4 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.42),0_20px_50px_-15px_rgba(0,0,0,0.6)] flex items-center justify-between gap-2.5 sm:gap-4'
+                      : isCosmicOrange
+                        ? 'relative overflow-hidden rounded-[26px] border border-[rgba(254,215,170,0.45)] bg-[#A6471E] px-3.5 py-3 sm:px-6 sm:py-4 shadow-[9px_9px_18px_#66250b,-6px_-6px_14px_#cf6233] flex items-center justify-between gap-2.5 sm:gap-4'
+                        : 'relative overflow-hidden rounded-[28px] border border-t-white/45 border-l-white/25 border-r-white/15 border-b-white/10 bg-gradient-to-br from-white/[0.14] via-white/[0.06] to-white/[0.02] backdrop-blur-3xl backdrop-saturate-150 px-3.5 py-3 sm:px-6 sm:py-4 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.42),0_20px_50px_-15px_rgba(0,0,0,0.6)] flex items-center justify-between gap-2.5 sm:gap-4'
             }
           >
             {isGlass && (
@@ -1659,7 +1692,9 @@ export default function App() {
                         ? 'rounded-[20px] sm:rounded-[24px] border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] p-1 sm:p-1.5 shadow-[5px_5px_10px_#8d939a,-5px_-5px_10px_#dce4ee] shrink-0'
                         : isEarth
                           ? 'rounded-[20px] sm:rounded-[24px] border border-[rgba(249,115,22,0.75)] bg-[#4E4A44] p-1 sm:p-1.5 shadow-[inset_4px_4px_8px_#383531,inset_-3px_-3px_7px_#7e7870,0_0_10px_rgba(249,115,22,0.18)] shrink-0'
-                          : 'rounded-[20px] sm:rounded-[24px] border border-t-white/55 border-white/25 bg-white/10 p-1 sm:p-1.5 shadow-[0_14px_34px_rgba(14,165,233,0.42)] shrink-0'
+                          : isCosmicOrange
+                            ? 'rounded-[20px] sm:rounded-[24px] border border-[rgba(254,215,170,0.45)] bg-[#873512] p-1 sm:p-1.5 shadow-[inset_4px_4px_8px_#66250b,inset_-3px_-3px_7px_#cf6233] shrink-0'
+                            : 'rounded-[20px] sm:rounded-[24px] border border-t-white/55 border-white/25 bg-white/10 p-1 sm:p-1.5 shadow-[0_14px_34px_rgba(14,165,233,0.42)] shrink-0'
                 }
               >
                 <img
@@ -1678,7 +1713,9 @@ export default function App() {
                         ? 'text-[17px] sm:text-4xl font-extrabold tracking-tight text-[#EA580C] leading-tight truncate'
                         : isEarth
                           ? 'text-[17px] sm:text-4xl font-extrabold tracking-tight text-[#FFFBEB] leading-tight truncate'
-                          : 'text-[17px] sm:text-4xl font-extrabold tracking-tight text-white drop-shadow-[0_2px_14px_rgba(0,0,0,0.35)] leading-tight truncate'
+                          : isCosmicOrange
+                            ? 'text-[17px] sm:text-4xl font-extrabold tracking-tight text-[#FFFDF9] leading-tight truncate'
+                            : 'text-[17px] sm:text-4xl font-extrabold tracking-tight text-white drop-shadow-[0_2px_14px_rgba(0,0,0,0.35)] leading-tight truncate'
                 }
               >
                 GIỌNG NÓI VIỆT
@@ -1700,13 +1737,15 @@ export default function App() {
                         ? 'relative inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[18px] border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] px-2.5 py-2 sm:px-3.5 sm:py-2.5 text-xs sm:text-sm font-semibold text-[#EA580C] shadow-[5px_5px_10px_#8d939a,-5px_-5px_10px_#dce4ee] hover:bg-[#EA580C]/10 active:shadow-[inset_3px_3px_6px_#8d939a,inset_-3px_-3px_6px_#dce4ee] transition-all whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C]/55'
                         : isEarth
                           ? 'relative inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[18px] border border-[rgba(249,115,22,0.75)] bg-[#635E57] px-2.5 py-2 sm:px-3.5 sm:py-2.5 text-xs sm:text-sm font-bold text-[#FFFBEB] shadow-[7px_7px_14px_#383531,-5px_-5px_11px_#7e7870,0_0_10px_rgba(249,115,22,0.18)] hover:text-[#FDBA74] active:shadow-[inset_4px_4px_8px_#383531,inset_-3px_-3px_7px_#7e7870] transition-all whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]/60'
-                          : 'relative inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[18px] border border-t-white/45 border-white/20 bg-gradient-to-b from-white/[0.16] to-white/[0.06] hover:from-white/[0.25] hover:to-white/[0.12] px-2.5 py-2 sm:px-3.5 sm:py-2.5 text-xs sm:text-sm font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_10px_24px_rgba(0,0,0,0.35)] transition-all active:scale-95 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/70'
+                          : isCosmicOrange
+                            ? 'relative inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[18px] border border-[rgba(254,215,170,0.45)] bg-[#A6471E] px-2.5 py-2 sm:px-3.5 sm:py-2.5 text-xs sm:text-sm font-bold text-[#FFFDF9] shadow-[6px_6px_12px_#66250b,-4px_-4px_10px_#cf6233] hover:text-[#FDE68A] active:shadow-[inset_4px_4px_8px_#66250b,inset_-3px_-3px_7px_#cf6233] transition-all whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FDBA74]/60'
+                            : 'relative inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[18px] border border-t-white/45 border-white/20 bg-gradient-to-b from-white/[0.16] to-white/[0.06] hover:from-white/[0.25] hover:to-white/[0.12] px-2.5 py-2 sm:px-3.5 sm:py-2.5 text-xs sm:text-sm font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_10px_24px_rgba(0,0,0,0.35)] transition-all active:scale-95 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/70'
                 }
               >
                 <svg
                   className={
                     'h-4 w-4 sm:h-[18px] sm:w-[18px] shrink-0 ' +
-                    (isNeu ? 'text-[#2456D3]' : isNavyOrange ? 'text-[#FB923C]' : isCement ? 'text-[#EA580C]' : isEarth ? 'text-[#FDBA74]' : 'text-sky-200')
+                    (isNeu ? 'text-[#2456D3]' : isNavyOrange ? 'text-[#FB923C]' : isCement ? 'text-[#EA580C]' : isEarth ? 'text-[#FDBA74]' : isCosmicOrange ? 'text-[#FDE68A]' : 'text-sky-200')
                   }
                   fill="none"
                   viewBox="0 0 24 24"
@@ -1724,7 +1763,7 @@ export default function App() {
                 <span
                   className={
                     'font-mono tabular-nums ' +
-                    (isNeu ? 'text-[#2456D3]' : isNavyOrange ? 'text-[#FB923C]' : isCement ? 'text-[#EA580C]' : isEarth ? 'font-bold text-[#FDBA74]' : 'text-sky-200/95')
+                    (isNeu ? 'text-[#2456D3]' : isNavyOrange ? 'text-[#FB923C]' : isCement ? 'text-[#EA580C]' : isEarth ? 'font-bold text-[#FDBA74]' : isCosmicOrange ? 'font-bold text-[#FDE68A]' : 'text-sky-200/95')
                   }
                 >
                   ({historyItems.length})
@@ -1748,7 +1787,9 @@ export default function App() {
                         ? 'relative inline-flex min-h-[44px] items-center justify-center rounded-[18px] border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] p-2.5 sm:p-3 text-[#EA580C] shadow-[5px_5px_10px_#8d939a,-5px_-5px_10px_#dce4ee] hover:bg-[#EA580C]/10 active:shadow-[inset_3px_3px_6px_#8d939a,inset_-3px_-3px_6px_#dce4ee] transition-all shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C]/55'
                         : isEarth
                           ? 'relative inline-flex min-h-[44px] items-center justify-center rounded-[18px] border border-[rgba(249,115,22,0.75)] bg-[#635E57] p-2.5 sm:p-3 text-[#FFFBEB] shadow-[7px_7px_14px_#383531,-5px_-5px_11px_#7e7870,0_0_10px_rgba(249,115,22,0.18)] hover:text-[#FDBA74] active:shadow-[inset_4px_4px_8px_#383531,inset_-3px_-3px_7px_#7e7870] transition-all shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]/60'
-                          : 'relative inline-flex min-h-[44px] items-center justify-center rounded-[18px] border border-t-white/45 border-white/20 bg-gradient-to-b from-white/[0.16] to-white/[0.06] hover:from-white/[0.25] hover:to-white/[0.12] p-2.5 sm:p-3 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_10px_24px_rgba(0,0,0,0.35)] transition-all active:scale-95 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/70'
+                          : isCosmicOrange
+                            ? 'relative inline-flex min-h-[44px] items-center justify-center rounded-[18px] border border-[rgba(254,215,170,0.45)] bg-[#A6471E] p-2.5 sm:p-3 text-[#FFFDF9] shadow-[6px_6px_12px_#66250b,-4px_-4px_10px_#cf6233] hover:text-[#FDE68A] active:shadow-[inset_4px_4px_8px_#66250b,inset_-3px_-3px_7px_#cf6233] transition-all shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FDBA74]/60'
+                            : 'relative inline-flex min-h-[44px] items-center justify-center rounded-[18px] border border-t-white/45 border-white/20 bg-gradient-to-b from-white/[0.16] to-white/[0.06] hover:from-white/[0.25] hover:to-white/[0.12] p-2.5 sm:p-3 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_10px_24px_rgba(0,0,0,0.35)] transition-all active:scale-95 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/70'
                 }
               >
                 <svg
@@ -1766,7 +1807,7 @@ export default function App() {
                     aria-hidden="true"
                     className={
                       'absolute -top-1 -right-1 h-3 w-3 rounded-full bg-emerald-400 ring-2 ' +
-                      (isNeu ? 'ring-[#E6ECF5]' : isNavyOrange ? 'ring-[#162447]' : isCement ? 'ring-[#B0B7C0]' : isEarth ? 'ring-[#635E57]' : 'ring-[#091229]')
+                      (isNeu ? 'ring-[#E6ECF5]' : isNavyOrange ? 'ring-[#162447]' : isCement ? 'ring-[#B0B7C0]' : isEarth ? 'ring-[#635E57]' : isCosmicOrange ? 'ring-[#A6471E]' : 'ring-[#091229]')
                     }
                   />
                 )}
@@ -1804,7 +1845,9 @@ export default function App() {
                           ? 'grid grid-cols-4 gap-1 rounded-[16px] border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] p-1 shadow-[inset_4px_4px_8px_#8d939a,inset_-4px_-4px_8px_#dce4ee]'
                           : isEarth
                             ? 'grid grid-cols-4 gap-1 rounded-[16px] border border-[rgba(249,115,22,0.75)] bg-[#4E4A44] p-1 shadow-[inset_5px_5px_10px_#383531,inset_-4px_-4px_9px_#7e7870,0_0_10px_rgba(249,115,22,0.18)]'
-                            : 'grid grid-cols-4 gap-1 rounded-[16px] border border-white/15 bg-black/25 p-1 shadow-[inset_0_2px_6px_rgba(0,0,0,0.4)]'
+                            : isCosmicOrange
+                              ? 'grid grid-cols-4 gap-1 rounded-[16px] border border-[rgba(254,215,170,0.45)] bg-[#873512] p-1 shadow-[inset_5px_5px_10px_#66250b,inset_-4px_-4px_9px_#cf6233]'
+                              : 'grid grid-cols-4 gap-1 rounded-[16px] border border-white/15 bg-black/25 p-1 shadow-[inset_0_2px_6px_rgba(0,0,0,0.4)]'
                   }
                 >
                   {VOICE_FILTERS.map((f) => {
@@ -1838,10 +1881,15 @@ export default function App() {
                                     (active
                                       ? "bg-[linear-gradient(135deg,#F97316,#EA580C)] text-white font-bold border border-[#FDBA74]/80 shadow-[5px_5px_10px_#383531,-3px_-3px_7px_#7e7870,0_0_10px_rgba(249,115,22,0.28)]"
                                       : "text-[#FDBA74] font-bold hover:text-[#FFFBEB]")
-                                  : "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/60 " +
-                                    (active
-                                      ? "bg-gradient-to-b from-white/30 to-white/12 text-white border border-t-white/45 border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_4px_14px_rgba(0,0,0,0.3)]"
-                                      : "text-slate-300/80 hover:text-white hover:bg-white/[0.06]"))
+                                  : isCosmicOrange
+                                    ? "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FDBA74]/60 " +
+                                      (active
+                                        ? "bg-[#18181B] text-[#FDBA74] font-bold border border-[rgba(254,215,170,0.5)] shadow-[4px_4px_9px_#66250b,-3px_-3px_7px_#cf6233]"
+                                        : "text-[#FDE68A] font-bold hover:text-[#FFFDF9]")
+                                    : "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/60 " +
+                                      (active
+                                        ? "bg-gradient-to-b from-white/30 to-white/12 text-white border border-t-white/45 border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_4px_14px_rgba(0,0,0,0.3)]"
+                                        : "text-slate-300/80 hover:text-white hover:bg-white/[0.06]"))
                         }
                       >
                         {f.label}
@@ -1865,7 +1913,9 @@ export default function App() {
                             ? 'text-[#EA580C]'
                             : isEarth
                               ? 'font-bold text-[#FFFBEB]'
-                              : 'text-slate-200/90')
+                              : isCosmicOrange
+                                ? 'font-bold text-[#FFFDF9]'
+                                : 'text-slate-200/90')
                     }
                   >
                     Giọng đọc ({filteredVoices.length + clonedVoices.length})
@@ -1883,7 +1933,9 @@ export default function App() {
                             ? 'text-[#EA580C] hover:text-[#9A3412]'
                             : isEarth
                               ? 'font-bold text-[#FDBA74] hover:text-[#FFFBEB]'
-                              : 'text-sky-300 hover:text-sky-200')
+                              : isCosmicOrange
+                                ? 'font-bold text-[#FDE68A] hover:text-[#FFFDF9]'
+                                : 'text-sky-300 hover:text-sky-200')
                     }
                   >
                     + Thu giọng của tôi
@@ -1954,13 +2006,15 @@ export default function App() {
                             ? 'mt-3 rounded-[16px] border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] px-4 py-3 shadow-[inset_4px_4px_8px_#8d939a,inset_-4px_-4px_8px_#dce4ee]'
                             : isEarth
                               ? 'mt-3 rounded-[16px] border border-[rgba(249,115,22,0.75)] bg-[#4E4A44] px-4 py-3 shadow-[inset_5px_5px_10px_#383531,inset_-4px_-4px_9px_#7e7870,0_0_10px_rgba(249,115,22,0.18)]'
-                              : 'mt-3 rounded-[16px] border border-t-white/25 border-white/10 bg-white/[0.06] backdrop-blur-xl px-4 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]'
+                              : isCosmicOrange
+                                ? 'mt-3 rounded-[16px] border border-[rgba(254,215,170,0.45)] bg-[#873512] px-4 py-3 shadow-[inset_5px_5px_10px_#66250b,inset_-4px_-4px_9px_#cf6233]'
+                                : 'mt-3 rounded-[16px] border border-t-white/25 border-white/10 bg-white/[0.06] backdrop-blur-xl px-4 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]'
                     }
                   >
                     <div
                       className={
                         'text-[11px] font-semibold tracking-wide mb-1 ' +
-                        (isNeu ? 'text-[#2456D3]' : isNavyOrange ? 'text-[#FB923C]' : isCement ? 'text-[#EA580C]' : isEarth ? 'font-bold text-[#FDBA74]' : 'text-sky-300')
+                        (isNeu ? 'text-[#2456D3]' : isNavyOrange ? 'text-[#FB923C]' : isCement ? 'text-[#EA580C]' : isEarth ? 'font-bold text-[#FDBA74]' : isCosmicOrange ? 'font-bold text-[#FDE68A]' : 'text-sky-300')
                       }
                     >
                       Phong cách phù hợp
@@ -1968,7 +2022,7 @@ export default function App() {
                     <p
                       className={
                         'text-sm leading-snug ' +
-                        (isNeu ? 'text-[#1E293B]' : isNavyOrange ? 'text-[#F8FAFC]' : isCement ? 'text-[#7C2D12]' : isEarth ? 'font-semibold text-[#FFFBEB]' : 'text-slate-100/95')
+                        (isNeu ? 'text-[#1E293B]' : isNavyOrange ? 'text-[#F8FAFC]' : isCement ? 'text-[#7C2D12]' : isEarth ? 'font-semibold text-[#FFFBEB]' : isCosmicOrange ? 'font-semibold text-[#FFFDF9]' : 'text-slate-100/95')
                       }
                     >
                       {selectedVoice.description}
@@ -1988,7 +2042,9 @@ export default function App() {
                         ? 'border-[rgba(234,88,12,0.35)]'
                         : isEarth
                           ? 'border-[rgba(249,115,22,0.4)]'
-                          : 'border-white/12')
+                          : isCosmicOrange
+                            ? 'border-[rgba(254,215,170,0.28)]'
+                            : 'border-white/12')
                 }
               >
                 <Field>
@@ -1997,7 +2053,7 @@ export default function App() {
                     <span
                       className={
                         'font-mono tabular-nums ' +
-                        (isNeu ? 'text-[#2456D3]' : isNavyOrange ? 'text-[#FB923C]' : isCement ? 'text-[#EA580C]' : isEarth ? 'font-bold text-[#FDBA74]' : 'text-sky-300')
+                        (isNeu ? 'text-[#2456D3]' : isNavyOrange ? 'text-[#FB923C]' : isCement ? 'text-[#EA580C]' : isEarth ? 'font-bold text-[#FDBA74]' : isCosmicOrange ? 'font-bold text-[#FDE68A]' : 'text-sky-300')
                       }
                     >
                       {speed.toFixed(1)}x
@@ -2021,7 +2077,9 @@ export default function App() {
                             ? 'bg-[#8d939a]/45 accent-[#EA580C]'
                             : isEarth
                               ? 'bg-[#4E4A44] accent-[#F97316]'
-                              : 'bg-white/15 accent-sky-400')
+                              : isCosmicOrange
+                                ? 'bg-[#66250b] accent-[#18181B]'
+                                : 'bg-white/15 accent-sky-400')
                     }
                   />
                 </Field>
@@ -2031,7 +2089,7 @@ export default function App() {
                     <span
                       className={
                         'font-mono tabular-nums ' +
-                        (isNeu ? 'text-[#2456D3]' : isNavyOrange ? 'text-[#FB923C]' : isCement ? 'text-[#EA580C]' : isEarth ? 'font-bold text-[#FDBA74]' : 'text-sky-300')
+                        (isNeu ? 'text-[#2456D3]' : isNavyOrange ? 'text-[#FB923C]' : isCement ? 'text-[#EA580C]' : isEarth ? 'font-bold text-[#FDBA74]' : isCosmicOrange ? 'font-bold text-[#FDE68A]' : 'text-sky-300')
                       }
                     >
                       {pitch > 0 ? `+${pitch}` : pitch}
@@ -2055,7 +2113,9 @@ export default function App() {
                             ? 'bg-[#8d939a]/45 accent-[#EA580C]'
                             : isEarth
                               ? 'bg-[#4E4A44] accent-[#F97316]'
-                              : 'bg-white/15 accent-sky-400')
+                              : isCosmicOrange
+                                ? 'bg-[#66250b] accent-[#18181B]'
+                                : 'bg-white/15 accent-sky-400')
                     }
                   />
                 </Field>
@@ -2078,13 +2138,15 @@ export default function App() {
                             ? 'w-full text-left p-3.5 rounded-[18px] border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] shadow-[5px_5px_10px_#8d939a,-5px_-5px_10px_#dce4ee] hover:bg-[#EA580C]/10 active:shadow-[inset_3px_3px_6px_#8d939a,inset_-3px_-3px_6px_#dce4ee] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C]/55'
                             : isEarth
                               ? 'w-full text-left p-3.5 rounded-[18px] border border-[rgba(249,115,22,0.75)] bg-[#635E57] shadow-[7px_7px_14px_#383531,-5px_-5px_11px_#7e7870,0_0_10px_rgba(249,115,22,0.18)] hover:border-[#F97316] active:shadow-[inset_4px_4px_8px_#383531,inset_-3px_-3px_7px_#7e7870] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]/60'
-                              : 'w-full text-left p-3.5 rounded-[18px] border border-t-white/25 border-white/12 bg-gradient-to-br from-white/[0.09] to-white/[0.03] hover:from-white/[0.16] hover:to-white/[0.06] hover:border-t-white/45 transition-all duration-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/60'
+                              : isCosmicOrange
+                                ? 'w-full text-left p-3.5 rounded-[18px] border border-[rgba(254,215,170,0.45)] bg-[#A6471E] shadow-[6px_6px_12px_#66250b,-4px_-4px_10px_#cf6233] hover:border-[#FED7AA] active:shadow-[inset_4px_4px_8px_#66250b,inset_-3px_-3px_7px_#cf6233] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FDBA74]/60'
+                                : 'w-full text-left p-3.5 rounded-[18px] border border-t-white/25 border-white/12 bg-gradient-to-br from-white/[0.09] to-white/[0.03] hover:from-white/[0.16] hover:to-white/[0.06] hover:border-t-white/45 transition-all duration-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/60'
                     }
                   >
                     <div
                       className={
                         'font-semibold text-xs mb-1 ' +
-                        (isNeu ? 'text-[#2456D3]' : isNavyOrange ? 'text-[#FB923C]' : isCement ? 'text-[#EA580C]' : isEarth ? 'font-bold text-[#FFFBEB]' : 'text-sky-300')
+                        (isNeu ? 'text-[#2456D3]' : isNavyOrange ? 'text-[#FB923C]' : isCement ? 'text-[#EA580C]' : isEarth ? 'font-bold text-[#FFFBEB]' : isCosmicOrange ? 'font-bold text-[#FFFDF9]' : 'text-sky-300')
                       }
                     >
                       {p.name}
@@ -2092,7 +2154,7 @@ export default function App() {
                     <div
                       className={
                         'text-xs line-clamp-2 leading-relaxed ' +
-                        (isNeu ? 'text-[#64748B]' : isNavyOrange ? 'text-[#CBD5E1]' : isCement ? 'text-[#7C2D12]' : isEarth ? 'font-semibold text-[#FDBA74]' : 'text-slate-200/80')
+                        (isNeu ? 'text-[#64748B]' : isNavyOrange ? 'text-[#CBD5E1]' : isCement ? 'text-[#7C2D12]' : isEarth ? 'font-semibold text-[#FDBA74]' : isCosmicOrange ? 'font-semibold text-[#FDE68A]' : 'text-slate-200/80')
                       }
                     >
                       "{p.text}"
@@ -2123,7 +2185,9 @@ export default function App() {
                             ? 'text-[#EA580C] hover:text-[#9A3412] focus-visible:ring-[#EA580C]/55'
                             : isEarth
                               ? 'font-bold text-[#FDBA74] hover:text-[#FFFBEB] focus-visible:ring-[#F97316]/60'
-                              : 'text-slate-300 hover:text-white focus-visible:ring-sky-300/60')
+                              : isCosmicOrange
+                                ? 'font-bold text-[#FDE68A] hover:text-[#FFFDF9] focus-visible:ring-[#FDBA74]/60'
+                                : 'text-slate-300 hover:text-white focus-visible:ring-sky-300/60')
                     }
                   >
                     Xóa
@@ -2143,7 +2207,9 @@ export default function App() {
                         ? 'w-full flex-grow min-h-[360px] lg:min-h-[410px] resize-none rounded-[20px] border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] p-6 text-base sm:text-lg leading-relaxed text-[#7C2D12] placeholder:text-[#9A3412]/75 shadow-[inset_6px_6px_12px_#8d939a,inset_-6px_-6px_12px_#dce4ee] outline-none transition-all duration-150 focus:ring-2 focus:ring-[#EA580C]/45'
                         : isEarth
                           ? 'w-full flex-grow min-h-[360px] lg:min-h-[410px] resize-none rounded-[20px] border border-[rgba(249,115,22,0.75)] bg-[#4E4A44] p-6 text-base sm:text-lg font-semibold leading-relaxed text-[#FFFBEB] placeholder:text-[#FDBA74]/75 shadow-[inset_5px_5px_10px_#383531,inset_-4px_-4px_9px_#7e7870,0_0_10px_rgba(249,115,22,0.18)] outline-none transition-all duration-150 focus:border-[#F97316] focus:ring-2 focus:ring-[#F97316]/45'
-                          : 'w-full flex-grow min-h-[360px] lg:min-h-[410px] resize-none rounded-[20px] border border-t-white/20 border-white/12 bg-slate-950/35 backdrop-blur-xl p-6 text-base sm:text-lg leading-relaxed text-white placeholder:text-slate-300/55 shadow-[inset_0_3px_18px_rgba(0,0,0,0.42),inset_0_-1px_0_rgba(255,255,255,0.12)] outline-none transition-all duration-150 focus:ring-2 focus:ring-sky-300/50 focus:border-sky-200/50'
+                          : isCosmicOrange
+                            ? 'w-full flex-grow min-h-[360px] lg:min-h-[410px] resize-none rounded-[20px] border border-[rgba(254,215,170,0.45)] bg-[#873512] p-6 text-base sm:text-lg font-semibold leading-relaxed text-[#FFFDF9] placeholder:text-[#FDE68A]/70 shadow-[inset_5px_5px_10px_#66250b,inset_-4px_-4px_9px_#cf6233] outline-none transition-all duration-150 focus:border-[#FED7AA]/80 focus:ring-2 focus:ring-[#FDBA74]/45'
+                            : 'w-full flex-grow min-h-[360px] lg:min-h-[410px] resize-none rounded-[20px] border border-t-white/20 border-white/12 bg-slate-950/35 backdrop-blur-xl p-6 text-base sm:text-lg leading-relaxed text-white placeholder:text-slate-300/55 shadow-[inset_0_3px_18px_rgba(0,0,0,0.42),inset_0_-1px_0_rgba(255,255,255,0.12)] outline-none transition-all duration-150 focus:ring-2 focus:ring-sky-300/50 focus:border-sky-200/50'
                 }
                 placeholder="Nhập nội dung kịch bản phim, tin tức hoặc lời kể chuyện tại đây..."
                 value={text}
@@ -2168,7 +2234,9 @@ export default function App() {
                           ? "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]/60 whitespace-nowrap shrink-0 "
                           : isCement
                             ? "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C]/55 whitespace-nowrap shrink-0 "
-                            : "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/70 whitespace-nowrap shrink-0 ") +
+                            : isCosmicOrange
+                              ? "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FED7AA]/70 whitespace-nowrap shrink-0 "
+                              : "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/70 whitespace-nowrap shrink-0 ") +
                       (isRecording
                         ? "bg-gradient-to-b from-rose-500/80 to-red-600/85 text-white border border-t-rose-200/60 border-rose-300/35 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.45),0_10px_28px_rgba(244,63,94,0.35)]"
                         : isNeu
@@ -2179,7 +2247,9 @@ export default function App() {
                               ? "bg-[#B0B7C0] text-[#EA580C] border border-[rgba(234,88,12,0.65)] shadow-[5px_5px_10px_#8d939a,-5px_-5px_10px_#dce4ee] hover:bg-[#EA580C]/10 active:shadow-[inset_3px_3px_6px_#8d939a,inset_-3px_-3px_6px_#dce4ee]"
                               : isEarth
                                 ? "bg-[#635E57] text-[#FFFBEB] font-bold border border-[rgba(249,115,22,0.75)] shadow-[7px_7px_14px_#383531,-5px_-5px_11px_#7e7870,0_0_10px_rgba(249,115,22,0.18)] hover:text-[#FDBA74] active:shadow-[inset_4px_4px_8px_#383531,inset_-3px_-3px_7px_#7e7870]"
-                                : "bg-gradient-to-b from-white/[0.15] to-white/[0.05] hover:from-white/[0.22] hover:to-white/[0.09] text-white/95 border border-t-white/40 border-l-white/25 border-r-white/15 border-b-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.32),0_8px_22px_rgba(0,0,0,0.28)]")
+                                : isCosmicOrange
+                                  ? "bg-[#A6471E] text-[#FFFDF9] font-bold border border-[rgba(254,215,170,0.45)] shadow-[6px_6px_12px_#66250b,-4px_-4px_10px_#cf6233] hover:text-[#FDE68A] active:shadow-[inset_4px_4px_8px_#66250b,inset_-3px_-3px_7px_#cf6233]"
+                                  : "bg-gradient-to-b from-white/[0.15] to-white/[0.05] hover:from-white/[0.22] hover:to-white/[0.09] text-white/95 border border-t-white/40 border-l-white/25 border-r-white/15 border-b-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.32),0_8px_22px_rgba(0,0,0,0.28)]")
                     }
                   >
                     {transcribing ? (
@@ -2187,7 +2257,7 @@ export default function App() {
                         <svg
                           className={
                             'animate-spin h-4 w-4 shrink-0 ' +
-                            (isNeu ? 'text-[#2456D3]' : isNavyOrange ? 'text-[#FB923C]' : isCement ? 'text-[#EA580C]' : isEarth ? 'text-[#FDBA74]' : 'text-sky-200')
+                            (isNeu ? 'text-[#2456D3]' : isNavyOrange ? 'text-[#FB923C]' : isCement ? 'text-[#EA580C]' : isEarth ? 'text-[#FDBA74]' : isCosmicOrange ? 'text-[#FDE68A]' : 'text-sky-200')
                           }
                           xmlns="http://www.w3.org/2000/svg"
                           fill="none"
@@ -2226,7 +2296,7 @@ export default function App() {
                         <svg
                           className={
                             'h-4 w-4 shrink-0 ' +
-                            (isNeu ? 'text-[#2456D3]' : isNavyOrange ? 'text-[#FB923C]' : isCement ? 'text-[#EA580C]' : isEarth ? 'text-[#FDBA74]' : 'text-sky-300')
+                            (isNeu ? 'text-[#2456D3]' : isNavyOrange ? 'text-[#FB923C]' : isCement ? 'text-[#EA580C]' : isEarth ? 'text-[#FDBA74]' : isCosmicOrange ? 'text-[#FDE68A]' : 'text-sky-300')
                           }
                           xmlns="http://www.w3.org/2000/svg"
                           viewBox="0 0 20 20"
@@ -2255,7 +2325,9 @@ export default function App() {
                         ? "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]/60 whitespace-nowrap shrink-0 "
                         : isCement
                           ? "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C]/55 whitespace-nowrap shrink-0 "
-                          : "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300/70 whitespace-nowrap shrink-0 ") +
+                          : isCosmicOrange
+                            ? "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FED7AA]/70 whitespace-nowrap shrink-0 "
+                            : "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300/70 whitespace-nowrap shrink-0 ") +
                       (liveStatus === 'active'
                         ? "bg-gradient-to-b from-emerald-400/80 to-teal-600/85 text-white border border-t-emerald-100/65 border-emerald-300/40 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.5),0_10px_28px_rgba(16,185,129,0.35)]"
                         : liveStatus === 'connecting'
@@ -2267,7 +2339,9 @@ export default function App() {
                               ? "bg-[linear-gradient(135deg,#F97316,#EA580C)] text-white border border-[#FDBA74]/75 shadow-[5px_5px_12px_#8d939a,-4px_-4px_10px_#dce4ee]"
                               : isEarth
                                 ? "bg-[linear-gradient(135deg,#F97316,#EA580C)] text-white font-bold border border-[#FDBA74]/80 shadow-[8px_8px_16px_#383531,-4px_-4px_10px_#7e7870,0_0_12px_rgba(249,115,22,0.3)]"
-                                : "bg-gradient-to-b from-sky-400/45 to-indigo-500/45 text-white border border-t-white/45 border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]"
+                                : isCosmicOrange
+                                  ? "bg-[#18181B] text-[#FDBA74] font-bold border border-[rgba(254,215,170,0.5)] shadow-[6px_6px_14px_#66250b,-4px_-4px_10px_#cf6233]"
+                                  : "bg-gradient-to-b from-sky-400/45 to-indigo-500/45 text-white border border-t-white/45 border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]"
                         : isNeu
                           ? "bg-[#E6ECF5] text-[#1E293B] border border-white/70 shadow-[5px_5px_10px_#c8d0e0,-5px_-5px_10px_#ffffff] hover:shadow-[3px_3px_6px_#c8d0e0,-3px_-3px_6px_#ffffff]"
                           : isNavyOrange
@@ -2276,7 +2350,9 @@ export default function App() {
                               ? "bg-[#B0B7C0] text-[#EA580C] border border-[rgba(234,88,12,0.65)] shadow-[5px_5px_10px_#8d939a,-5px_-5px_10px_#dce4ee] hover:bg-[#EA580C]/10 active:shadow-[inset_3px_3px_6px_#8d939a,inset_-3px_-3px_6px_#dce4ee]"
                               : isEarth
                                 ? "bg-[#635E57] text-[#FFFBEB] font-bold border border-[rgba(249,115,22,0.75)] shadow-[7px_7px_14px_#383531,-5px_-5px_11px_#7e7870,0_0_10px_rgba(249,115,22,0.18)] hover:text-[#FDBA74] active:shadow-[inset_4px_4px_8px_#383531,inset_-3px_-3px_7px_#7e7870]"
-                                : "bg-gradient-to-b from-cyan-400/25 via-sky-500/20 to-indigo-500/25 hover:from-cyan-400/35 hover:to-indigo-500/35 text-white border border-t-cyan-200/50 border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.38),0_8px_24px_rgba(56,189,248,0.2)]")
+                                : isCosmicOrange
+                                  ? "bg-[#A6471E] text-[#FFFDF9] font-bold border border-[rgba(254,215,170,0.45)] shadow-[6px_6px_12px_#66250b,-4px_-4px_10px_#cf6233] hover:text-[#FDE68A] active:shadow-[inset_4px_4px_8px_#66250b,inset_-3px_-3px_7px_#cf6233]"
+                                  : "bg-gradient-to-b from-cyan-400/25 via-sky-500/20 to-indigo-500/25 hover:from-cyan-400/35 hover:to-indigo-500/35 text-white border border-t-cyan-200/50 border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.38),0_8px_24px_rgba(56,189,248,0.2)]")
                     }
                   >
                     {liveStatus === 'connecting' ? (
@@ -2320,7 +2396,7 @@ export default function App() {
                         <svg
                           className={
                             'h-4 w-4 shrink-0 ' +
-                            (isNeu ? 'text-emerald-600' : isNavyOrange ? 'text-[#FB923C]' : isCement ? 'text-[#EA580C]' : isEarth ? 'text-[#FDBA74]' : 'text-emerald-300')
+                            (isNeu ? 'text-emerald-600' : isNavyOrange ? 'text-[#FB923C]' : isCement ? 'text-[#EA580C]' : isEarth ? 'text-[#FDBA74]' : isCosmicOrange ? 'text-[#FDE68A]' : 'text-emerald-300')
                           }
                           xmlns="http://www.w3.org/2000/svg"
                           viewBox="0 0 20 20"
@@ -2347,7 +2423,9 @@ export default function App() {
                           ? "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]/60 "
                           : isCement
                             ? "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C]/55 "
-                            : "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/70 ") +
+                            : isCosmicOrange
+                              ? "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FED7AA]/70 "
+                              : "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/70 ") +
                         (isNeu
                           ? liveMuted
                             ? "border border-amber-300 bg-amber-100 text-amber-800 shadow-[4px_4px_8px_#c8d0e0,-4px_-4px_8px_#ffffff]"
@@ -2364,9 +2442,13 @@ export default function App() {
                                 ? liveMuted
                                   ? "border border-[#FDBA74]/80 bg-[linear-gradient(135deg,#F97316,#EA580C)] text-white font-bold shadow-[5px_5px_10px_#383531,-4px_-4px_8px_#7e7870,0_0_8px_rgba(249,115,22,0.25)]"
                                   : "border border-[rgba(249,115,22,0.75)] bg-[#635E57] text-[#FFFBEB] font-bold shadow-[5px_5px_10px_#383531,-4px_-4px_8px_#7e7870,0_0_8px_rgba(249,115,22,0.18)]"
-                                : liveMuted
-                                  ? "backdrop-blur-2xl border border-amber-300/45 bg-amber-500/25 text-amber-100"
-                                  : "backdrop-blur-2xl border border-white/20 bg-white/[0.08] hover:bg-white/[0.15] text-slate-100")
+                                : isCosmicOrange
+                                  ? liveMuted
+                                    ? "border border-[rgba(254,215,170,0.5)] bg-[#18181B] text-[#FDBA74] font-bold shadow-[5px_5px_10px_#66250b,-4px_-4px_8px_#cf6233]"
+                                    : "border border-[rgba(254,215,170,0.45)] bg-[#A6471E] text-[#FFFDF9] font-bold shadow-[5px_5px_10px_#66250b,-4px_-4px_8px_#cf6233]"
+                                  : liveMuted
+                                    ? "backdrop-blur-2xl border border-amber-300/45 bg-amber-500/25 text-amber-100"
+                                    : "backdrop-blur-2xl border border-white/20 bg-white/[0.08] hover:bg-white/[0.15] text-slate-100")
                       }
                     >
                       <span>{liveMuted ? 'Bật mic' : 'Tắt mic'}</span>
@@ -2374,7 +2456,7 @@ export default function App() {
                   )}
                 </div>
 
-                <span className={'text-xs ' + (isNeu ? 'text-[#64748B]' : isNavyOrange ? 'text-[#CBD5E1]' : isCement ? 'text-[#7C2D12]' : isEarth ? 'font-semibold text-[#FDBA74]' : 'text-slate-300/75')}>
+                <span className={'text-xs ' + (isNeu ? 'text-[#64748B]' : isNavyOrange ? 'text-[#CBD5E1]' : isCement ? 'text-[#7C2D12]' : isEarth ? 'font-semibold text-[#FDBA74]' : isCosmicOrange ? 'font-semibold text-[#FDE68A]' : 'text-slate-300/75')}>
                   {liveStatus === 'active'
                     ? liveMuted
                       ? 'Micro đang tạm tắt — nhấn Bật mic để nói tiếp'
@@ -2402,12 +2484,14 @@ export default function App() {
                           ? 'mt-3 rounded-[18px] border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] p-3.5 shadow-[inset_4px_4px_8px_#8d939a,inset_-4px_-4px_8px_#dce4ee] space-y-2 text-xs'
                           : isEarth
                             ? 'mt-3 rounded-[18px] border border-[rgba(249,115,22,0.75)] bg-[#4E4A44] p-3.5 shadow-[inset_5px_5px_10px_#383531,inset_-4px_-4px_9px_#7e7870,0_0_10px_rgba(249,115,22,0.18)] space-y-2 text-xs'
-                            : 'mt-3 rounded-[18px] border border-t-white/25 border-white/12 bg-white/[0.05] backdrop-blur-xl p-3.5 space-y-2 text-xs'
+                            : isCosmicOrange
+                              ? 'mt-3 rounded-[18px] border border-[rgba(254,215,170,0.45)] bg-[#873512] p-3.5 shadow-[inset_5px_5px_10px_#66250b,inset_-4px_-4px_9px_#cf6233] space-y-2 text-xs'
+                              : 'mt-3 rounded-[18px] border border-t-white/25 border-white/12 bg-white/[0.05] backdrop-blur-xl p-3.5 space-y-2 text-xs'
                   }
                 >
                   {liveUserText && (
-                    <p className={'leading-relaxed ' + (isNeu ? 'text-[#1E293B]' : isNavyOrange ? 'text-[#F8FAFC]' : isCement ? 'text-[#7C2D12]' : isEarth ? 'font-semibold text-[#FFFBEB]' : 'text-slate-200/90')}>
-                      <span className={'font-semibold ' + (isNeu ? 'text-[#2456D3]' : isNavyOrange ? 'text-[#FB923C]' : isCement ? 'text-[#EA580C]' : isEarth ? 'font-bold text-[#FDBA74]' : 'text-sky-300')}>
+                    <p className={'leading-relaxed ' + (isNeu ? 'text-[#1E293B]' : isNavyOrange ? 'text-[#F8FAFC]' : isCement ? 'text-[#7C2D12]' : isEarth ? 'font-semibold text-[#FFFBEB]' : isCosmicOrange ? 'font-semibold text-[#FFFDF9]' : 'text-slate-200/90')}>
+                      <span className={'font-semibold ' + (isNeu ? 'text-[#2456D3]' : isNavyOrange ? 'text-[#FB923C]' : isCement ? 'text-[#EA580C]' : isEarth ? 'font-bold text-[#FDBA74]' : isCosmicOrange ? 'font-bold text-[#FDE68A]' : 'text-sky-300')}>
                         Bạn:{' '}
                       </span>
                       {liveUserText}
@@ -2415,8 +2499,8 @@ export default function App() {
                   )}
                   {liveModelText && (
                     <div className="flex items-start justify-between gap-3">
-                      <p className={'leading-relaxed ' + (isNeu ? 'text-[#1E293B]' : isNavyOrange ? 'text-[#F8FAFC]' : isCement ? 'text-[#7C2D12]' : isEarth ? 'font-semibold text-[#FFFBEB]' : 'text-slate-100')}>
-                        <span className={'font-semibold ' + (isNeu ? 'text-emerald-700' : isNavyOrange ? 'text-[#FB923C]' : isCement ? 'text-[#EA580C]' : isEarth ? 'font-bold text-[#FDBA74]' : 'text-emerald-300')}>
+                      <p className={'leading-relaxed ' + (isNeu ? 'text-[#1E293B]' : isNavyOrange ? 'text-[#F8FAFC]' : isCement ? 'text-[#7C2D12]' : isEarth ? 'font-semibold text-[#FFFBEB]' : isCosmicOrange ? 'font-semibold text-[#FFFDF9]' : 'text-slate-100')}>
+                        <span className={'font-semibold ' + (isNeu ? 'text-emerald-700' : isNavyOrange ? 'text-[#FB923C]' : isCement ? 'text-[#EA580C]' : isEarth ? 'font-bold text-[#FDBA74]' : isCosmicOrange ? 'font-bold text-[#FDE68A]' : 'text-emerald-300')}>
                           AI Live:{' '}
                         </span>
                         {liveModelText}
@@ -2439,7 +2523,9 @@ export default function App() {
                                 ? 'rounded-full border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] px-2.5 py-1 text-[11px] font-semibold text-[#EA580C] hover:bg-[linear-gradient(135deg,#F97316,#EA580C)] hover:text-white hover:border-[#FDBA74]/75 shadow-[3px_3px_6px_#8d939a,-3px_-3px_6px_#dce4ee] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C]/55'
                                 : isEarth
                                   ? 'rounded-full border border-[rgba(249,115,22,0.75)] bg-[#635E57] px-2.5 py-1 text-[11px] font-bold text-[#FFFBEB] hover:text-[#FDBA74] shadow-[5px_5px_10px_#383531,-4px_-4px_8px_#7e7870,0_0_8px_rgba(249,115,22,0.18)] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]/60'
-                                  : 'rounded-full border border-white/15 bg-white/[0.08] hover:bg-white/[0.16] px-2.5 py-1 text-[11px] font-medium text-sky-200 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/60'
+                                  : isCosmicOrange
+                                    ? 'rounded-full border border-[rgba(254,215,170,0.45)] bg-[#A6471E] px-2.5 py-1 text-[11px] font-bold text-[#FFFDF9] hover:text-[#FDE68A] shadow-[5px_5px_10px_#66250b,-4px_-4px_8px_#cf6233] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FED7AA]/70'
+                                    : 'rounded-full border border-white/15 bg-white/[0.08] hover:bg-white/[0.16] px-2.5 py-1 text-[11px] font-medium text-sky-200 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/60'
                         }
                       >
                         Chèn vào khung
@@ -2461,7 +2547,9 @@ export default function App() {
                         ? 'border-[rgba(234,88,12,0.35)]'
                         : isEarth
                           ? 'border-[rgba(249,115,22,0.4)]'
-                          : 'border-white/12')
+                          : isCosmicOrange
+                            ? 'border-[rgba(254,215,170,0.28)]'
+                            : 'border-white/12')
                 }
               >
                 <div
@@ -2474,7 +2562,9 @@ export default function App() {
                           ? 'rounded-[18px] border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] px-4 py-2.5 shadow-[inset_4px_4px_8px_#8d939a,inset_-4px_-4px_8px_#dce4ee]'
                           : isEarth
                             ? 'rounded-[18px] border border-[rgba(249,115,22,0.75)] bg-[#4E4A44] px-4 py-2.5 shadow-[inset_5px_5px_10px_#383531,inset_-4px_-4px_9px_#7e7870,0_0_10px_rgba(249,115,22,0.18)]'
-                            : 'rounded-[18px] border border-t-white/25 border-white/12 bg-slate-950/35 backdrop-blur-xl px-4 py-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.14)]'
+                            : isCosmicOrange
+                              ? 'rounded-[18px] border border-[rgba(254,215,170,0.45)] bg-[#873512] px-4 py-2.5 shadow-[inset_5px_5px_10px_#66250b,inset_-4px_-4px_9px_#cf6233]'
+                              : 'rounded-[18px] border border-t-white/25 border-white/12 bg-slate-950/35 backdrop-blur-xl px-4 py-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.14)]'
                   }
                 >
                   <div className="flex items-center justify-between gap-3">
@@ -2496,9 +2586,11 @@ export default function App() {
                                   : 'text-[#9A3412]'
                                 : isEarth
                                   ? 'text-[#FDBA74]'
-                                  : bgmEnabled
-                                    ? 'text-sky-300'
-                                    : 'text-slate-300/75')
+                                  : isCosmicOrange
+                                    ? 'text-[#FDE68A]'
+                                    : bgmEnabled
+                                      ? 'text-sky-300'
+                                      : 'text-slate-300/75')
                         }
                         fill="none"
                         viewBox="0 0 24 24"
@@ -2515,7 +2607,7 @@ export default function App() {
                       <span
                         className={
                           'text-xs sm:text-sm font-semibold ' +
-                          (isNeu ? 'text-[#1E293B]' : isNavyOrange ? 'text-[#F8FAFC]' : isCement ? 'text-[#EA580C]' : isEarth ? 'font-bold text-[#FFFBEB]' : 'text-white')
+                          (isNeu ? 'text-[#1E293B]' : isNavyOrange ? 'text-[#F8FAFC]' : isCement ? 'text-[#EA580C]' : isEarth ? 'font-bold text-[#FFFBEB]' : isCosmicOrange ? 'font-bold text-[#FFFDF9]' : 'text-white')
                         }
                       >
                         Nhạc nền
@@ -2523,7 +2615,7 @@ export default function App() {
                       <span
                         className={
                           'hidden sm:inline text-xs truncate ' +
-                          (isNeu ? 'text-[#64748B]' : isNavyOrange ? 'text-[#CBD5E1]' : isCement ? 'text-[#7C2D12]' : isEarth ? 'font-semibold text-[#FDBA74]' : 'text-slate-300/70')
+                          (isNeu ? 'text-[#64748B]' : isNavyOrange ? 'text-[#CBD5E1]' : isCement ? 'text-[#7C2D12]' : isEarth ? 'font-semibold text-[#FDBA74]' : isCosmicOrange ? 'font-semibold text-[#FDE68A]' : 'text-slate-300/70')
                         }
                       >
                         {bgmEnabled
@@ -2560,10 +2652,15 @@ export default function App() {
                                   (bgmEnabled
                                     ? 'bg-[linear-gradient(135deg,#F97316,#EA580C)] border-[#FDBA74]/80 shadow-[0_0_10px_rgba(249,115,22,0.35)]'
                                     : 'bg-[#383531] border-[rgba(249,115,22,0.65)]')
-                                : 'focus-visible:ring-sky-300/70 ' +
-                                  (bgmEnabled
-                                    ? 'bg-sky-500 border-sky-300/60'
-                                    : 'bg-slate-700/80 border-white/20'))
+                                : isCosmicOrange
+                                  ? 'focus-visible:ring-[#FED7AA]/70 ' +
+                                    (bgmEnabled
+                                      ? 'bg-[#18181B] border-[rgba(254,215,170,0.5)]'
+                                      : 'bg-[#66250b] border-[rgba(254,215,170,0.45)]')
+                                  : 'focus-visible:ring-sky-300/70 ' +
+                                    (bgmEnabled
+                                      ? 'bg-sky-500 border-sky-300/60'
+                                      : 'bg-slate-700/80 border-white/20'))
                       }
                     >
                       <span
@@ -2588,7 +2685,9 @@ export default function App() {
                                 ? 'border-[rgba(234,88,12,0.35)]'
                                 : isEarth
                                   ? 'border-[rgba(249,115,22,0.4)]'
-                                  : 'border-white/10')
+                                  : isCosmicOrange
+                                    ? 'border-[rgba(254,215,170,0.28)]'
+                                    : 'border-white/10')
                         : 'grid-rows-[0fr] opacity-0 pointer-events-none')
                     }
                     aria-hidden={!bgmEnabled}
@@ -2630,7 +2729,9 @@ export default function App() {
                                     ? 'w-full rounded-[14px] border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] px-3.5 py-2 text-xs sm:text-sm text-[#7C2D12] placeholder:text-[#9A3412]/75 shadow-[inset_3px_3px_6px_#8d939a,inset_-3px_-3px_6px_#dce4ee] focus:outline-none focus:ring-2 focus:ring-[#EA580C]/45'
                                     : isEarth
                                       ? 'w-full rounded-[14px] border border-[rgba(249,115,22,0.75)] bg-[#4E4A44] px-3.5 py-2 text-xs sm:text-sm font-semibold text-[#FFFBEB] placeholder:text-[#FDBA74]/75 shadow-[inset_5px_5px_10px_#383531,inset_-4px_-4px_9px_#7e7870,0_0_10px_rgba(249,115,22,0.18)] focus:outline-none focus:border-[#F97316] focus:ring-2 focus:ring-[#F97316]/45'
-                                      : 'w-full rounded-[14px] border border-t-white/25 border-white/15 bg-white/[0.06] px-3.5 py-2 text-xs sm:text-sm text-white placeholder:text-slate-300/55 focus:outline-none focus:ring-2 focus:ring-sky-300/60 focus:border-sky-200/50'
+                                      : isCosmicOrange
+                                        ? 'w-full rounded-[14px] border border-[rgba(254,215,170,0.45)] bg-[#873512] px-3.5 py-2 text-xs sm:text-sm font-semibold text-[#FFFDF9] placeholder:text-[#FDE68A]/70 shadow-[inset_5px_5px_10px_#66250b,inset_-4px_-4px_9px_#cf6233] focus:outline-none focus:border-[#FED7AA]/80 focus:ring-2 focus:ring-[#FDBA74]/45'
+                                        : 'w-full rounded-[14px] border border-t-white/25 border-white/15 bg-white/[0.06] px-3.5 py-2 text-xs sm:text-sm text-white placeholder:text-slate-300/55 focus:outline-none focus:ring-2 focus:ring-sky-300/60 focus:border-sky-200/50'
                             }
                           />
 
@@ -2648,14 +2749,16 @@ export default function App() {
                                       ? 'absolute left-0 right-0 bottom-full mb-2 z-40 max-h-64 sm:max-h-72 overflow-y-auto rounded-[18px] border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] p-2 shadow-[8px_8px_18px_#8d939a,-6px_-6px_14px_#dce4ee] space-y-2'
                                       : isEarth
                                         ? 'absolute left-0 right-0 bottom-full mb-2 z-40 max-h-64 sm:max-h-72 overflow-y-auto rounded-[18px] border border-[rgba(249,115,22,0.75)] bg-[#635E57] p-2 shadow-[10px_10px_20px_#383531,-6px_-6px_14px_#7e7870,0_0_10px_rgba(249,115,22,0.18)] space-y-2'
-                                        : 'absolute left-0 right-0 bottom-full mb-2 z-40 max-h-64 sm:max-h-72 overflow-y-auto rounded-[18px] border border-t-white/35 border-l-white/20 border-r-white/15 border-b-white/10 bg-[#091229]/95 backdrop-blur-3xl backdrop-saturate-150 p-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_20px_50px_-10px_rgba(0,0,0,0.85)] space-y-2'
+                                        : isCosmicOrange
+                                          ? 'absolute left-0 right-0 bottom-full mb-2 z-40 max-h-64 sm:max-h-72 overflow-y-auto rounded-[18px] border border-[rgba(254,215,170,0.45)] bg-[#A6471E] p-2 shadow-[9px_9px_18px_#66250b,-6px_-6px_14px_#cf6233] space-y-2'
+                                          : 'absolute left-0 right-0 bottom-full mb-2 z-40 max-h-64 sm:max-h-72 overflow-y-auto rounded-[18px] border border-t-white/35 border-l-white/20 border-r-white/15 border-b-white/10 bg-[#091229]/95 backdrop-blur-3xl backdrop-saturate-150 p-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_20px_50px_-10px_rgba(0,0,0,0.85)] space-y-2'
                               }
                             >
                               {filteredBgmGroups.length === 0 ? (
                                 <div
                                   className={
                                     'px-3 py-2.5 text-xs leading-relaxed ' +
-                                    (isNeu ? 'text-[#64748B]' : isNavyOrange ? 'text-[#CBD5E1]' : isCement ? 'text-[#7C2D12]' : isEarth ? 'font-semibold text-[#FDBA74]' : 'text-slate-300/80')
+                                    (isNeu ? 'text-[#64748B]' : isNavyOrange ? 'text-[#CBD5E1]' : isCement ? 'text-[#7C2D12]' : isEarth ? 'font-semibold text-[#FDBA74]' : isCosmicOrange ? 'font-semibold text-[#FDE68A]' : 'text-slate-300/80')
                                   }
                                 >
                                   Không có gợi ý trùng khớp — ứng dụng sẽ tự phối nhạc theo mô tả bạn vừa nhập.
@@ -2666,7 +2769,7 @@ export default function App() {
                                     <div
                                       className={
                                         'px-2.5 pt-1 text-[11px] font-bold uppercase tracking-wider ' +
-                                        (isNeu ? 'text-[#2456D3]' : isNavyOrange ? 'text-[#FB923C]' : isCement ? 'text-[#EA580C]' : isEarth ? 'text-[#FDBA74]' : 'text-sky-300/90')
+                                        (isNeu ? 'text-[#2456D3]' : isNavyOrange ? 'text-[#FB923C]' : isCement ? 'text-[#EA580C]' : isEarth ? 'text-[#FDBA74]' : isCosmicOrange ? 'text-[#FDE68A]' : 'text-sky-300/90')
                                       }
                                     >
                                       {group.category}
@@ -2703,9 +2806,13 @@ export default function App() {
                                                       ? isSelected
                                                         ? 'bg-[linear-gradient(135deg,#F97316,#EA580C)] text-white font-bold border border-[#FDBA74]/80'
                                                         : 'text-[#FFFBEB] font-semibold hover:bg-[#4E4A44] hover:text-[#FDBA74] border border-transparent'
-                                                      : isSelected
-                                                        ? 'bg-sky-500/25 text-white font-medium border border-sky-300/35'
-                                                        : 'text-slate-200/90 hover:bg-white/[0.1] hover:text-white border border-transparent')
+                                                      : isCosmicOrange
+                                                        ? isSelected
+                                                          ? 'bg-[#18181B] text-[#FDBA74] font-bold border border-[rgba(254,215,170,0.5)]'
+                                                          : 'text-[#FFFDF9] font-semibold hover:bg-[#873512] hover:text-[#FDE68A] border border-transparent'
+                                                        : isSelected
+                                                          ? 'bg-sky-500/25 text-white font-medium border border-sky-300/35'
+                                                          : 'text-slate-200/90 hover:bg-white/[0.1] hover:text-white border border-transparent')
                                             }
                                           >
                                             {item}
@@ -2725,7 +2832,7 @@ export default function App() {
                             htmlFor="bgm-volume-range"
                             className={
                               'text-xs font-medium whitespace-nowrap ' +
-                              (isNeu ? 'text-[#1E293B]' : isNavyOrange ? 'text-[#F8FAFC]' : isCement ? 'text-[#EA580C]' : isEarth ? 'font-bold text-[#FFFBEB]' : 'text-slate-200/90')
+                              (isNeu ? 'text-[#1E293B]' : isNavyOrange ? 'text-[#F8FAFC]' : isCement ? 'text-[#EA580C]' : isEarth ? 'font-bold text-[#FFFBEB]' : isCosmicOrange ? 'font-bold text-[#FFFDF9]' : 'text-slate-200/90')
                             }
                           >
                             Âm lượng
@@ -2749,13 +2856,15 @@ export default function App() {
                                     ? 'bg-[#8d939a]/45 accent-[#EA580C]'
                                     : isEarth
                                       ? 'bg-[#4E4A44] accent-[#F97316]'
-                                      : 'bg-white/15 accent-sky-400')
+                                      : isCosmicOrange
+                                        ? 'bg-[#66250b] accent-[#18181B]'
+                                        : 'bg-white/15 accent-sky-400')
                             }
                           />
                           <span
                             className={
                               'font-mono tabular-nums text-xs font-semibold w-9 text-right shrink-0 ' +
-                              (isNeu ? 'text-[#2456D3]' : isNavyOrange ? 'text-[#FB923C]' : isCement ? 'text-[#EA580C]' : isEarth ? 'font-bold text-[#FDBA74]' : 'text-sky-300')
+                              (isNeu ? 'text-[#2456D3]' : isNavyOrange ? 'text-[#FB923C]' : isCement ? 'text-[#EA580C]' : isEarth ? 'font-bold text-[#FDBA74]' : isCosmicOrange ? 'font-bold text-[#FDE68A]' : 'text-sky-300')
                             }
                           >
                             {bgmVolume}%
@@ -2806,7 +2915,9 @@ export default function App() {
                               ? 'text-[#EA580C]'
                               : isEarth
                                 ? 'text-[#FDBA74]'
-                                : 'text-sky-200')
+                                : isCosmicOrange
+                                  ? 'text-[#FDE68A]'
+                                  : 'text-sky-200')
                       }
                       fill="none"
                       viewBox="0 0 24 24"
@@ -2835,7 +2946,9 @@ export default function App() {
                             ? 'flex-grow min-w-[250px] max-w-md rounded-full border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] px-4 py-1.5 shadow-[inset_4px_4px_8px_#8d939a,inset_-4px_-4px_8px_#dce4ee]'
                             : isEarth
                               ? 'flex-grow min-w-[250px] max-w-md rounded-full border border-[rgba(249,115,22,0.75)] bg-[#4E4A44] px-4 py-1.5 shadow-[inset_5px_5px_10px_#383531,inset_-4px_-4px_9px_#7e7870,0_0_10px_rgba(249,115,22,0.18)]'
-                              : 'flex-grow min-w-[250px] max-w-md rounded-full border border-t-white/35 border-white/15 bg-gradient-to-b from-white/[0.12] to-white/[0.04] backdrop-blur-2xl px-4 py-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_12px_32px_rgba(0,0,0,0.35)]'
+                              : isCosmicOrange
+                                ? 'flex-grow min-w-[250px] max-w-md rounded-full border border-[rgba(254,215,170,0.45)] bg-[#873512] px-4 py-1.5 shadow-[inset_5px_5px_10px_#66250b,inset_-4px_-4px_9px_#cf6233]'
+                                : 'flex-grow min-w-[250px] max-w-md rounded-full border border-t-white/35 border-white/15 bg-gradient-to-b from-white/[0.12] to-white/[0.04] backdrop-blur-2xl px-4 py-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_12px_32px_rgba(0,0,0,0.35)]'
                     }
                   >
                     <audio
@@ -2860,14 +2973,16 @@ export default function App() {
                           ? 'mt-4 rounded-[18px] border border-[rgba(234,88,12,0.85)] bg-[#B0B7C0] p-4 text-sm font-semibold text-[#7C2D12] shadow-[inset_4px_4px_8px_#8d939a,inset_-4px_-4px_8px_#dce4ee] space-y-2.5'
                           : isEarth
                             ? 'mt-4 rounded-[18px] border border-[rgba(249,115,22,0.85)] bg-[#4E4A44] p-4 text-sm font-bold text-[#FFFBEB] shadow-[inset_5px_5px_10px_#383531,inset_-4px_-4px_9px_#7e7870,0_0_10px_rgba(249,115,22,0.22)] space-y-2.5'
-                            : 'mt-4 rounded-[18px] border border-t-red-300/45 border-red-400/30 bg-red-500/20 backdrop-blur-2xl p-4 text-sm font-medium text-red-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] space-y-2.5'
+                            : isCosmicOrange
+                              ? 'mt-4 rounded-[18px] border border-[rgba(254,215,170,0.65)] bg-[#873512] p-4 text-sm font-bold text-[#FFFDF9] shadow-[inset_5px_5px_10px_#66250b,inset_-4px_-4px_9px_#cf6233] space-y-2.5'
+                              : 'mt-4 rounded-[18px] border border-t-red-300/45 border-red-400/30 bg-red-500/20 backdrop-blur-2xl p-4 text-sm font-medium text-red-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] space-y-2.5'
                   }
                 >
                   <div className="flex items-start gap-3 min-w-0">
                     <svg
                       className={
                         'h-5 w-5 shrink-0 mt-0.5 ' +
-                        (isNeu ? 'text-red-500' : isCement ? 'text-[#EA580C]' : isEarth ? 'text-[#FDBA74]' : 'text-red-200')
+                        (isNeu ? 'text-red-500' : isCement ? 'text-[#EA580C]' : isEarth ? 'text-[#FDBA74]' : isCosmicOrange ? 'text-[#FDE68A]' : 'text-red-200')
                       }
                       xmlns="http://www.w3.org/2000/svg"
                       viewBox="0 0 20 20"
@@ -2900,7 +3015,9 @@ export default function App() {
                                   ? 'inline-flex items-center gap-1.5 rounded-full border border-[#FDBA74]/75 bg-[linear-gradient(135deg,#F97316,#EA580C)] hover:brightness-110 px-3.5 py-1.5 text-xs font-semibold text-white transition-all shadow-[4px_4px_8px_#8d939a,-3px_-3px_6px_#dce4ee]'
                                   : isEarth
                                     ? 'inline-flex items-center gap-1.5 rounded-full border border-[#FDBA74]/80 bg-[linear-gradient(135deg,#F97316,#EA580C)] hover:brightness-110 px-3.5 py-1.5 text-xs font-bold text-white transition-all shadow-[6px_6px_12px_#383531,-3px_-3px_8px_#7e7870,0_0_10px_rgba(249,115,22,0.3)]'
-                                    : 'inline-flex items-center gap-1.5 rounded-full border border-sky-300/45 bg-sky-500/25 hover:bg-sky-500/40 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors'
+                                    : isCosmicOrange
+                                      ? 'inline-flex items-center gap-1.5 rounded-full border border-[rgba(254,215,170,0.5)] bg-[#18181B] hover:bg-[#27272A] px-3.5 py-1.5 text-xs font-bold text-[#FDBA74] transition-all shadow-[6px_6px_14px_#66250b,-4px_-4px_10px_#cf6233]'
+                                      : 'inline-flex items-center gap-1.5 rounded-full border border-sky-300/45 bg-sky-500/25 hover:bg-sky-500/40 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors'
                           }
                         >
                           Mở Quản lý API Key
@@ -2925,14 +3042,16 @@ export default function App() {
                   ? 'relative overflow-hidden rounded-[24px] border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] p-6 text-center space-y-5 shadow-[7px_7px_14px_#8d939a,-7px_-7px_14px_#dce4ee]'
                   : isEarth
                     ? 'relative overflow-hidden rounded-[24px] border border-[rgba(249,115,22,0.75)] bg-[#635E57] p-6 text-center space-y-5 shadow-[10px_10px_20px_#383531,-6px_-6px_14px_#7e7870,0_0_10px_rgba(249,115,22,0.18)]'
-                    : 'relative overflow-hidden rounded-[28px] border border-t-white/35 border-white/15 bg-gradient-to-br from-white/[0.1] via-white/[0.05] to-white/[0.02] backdrop-blur-2xl backdrop-saturate-150 p-6 text-center space-y-5 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.3),0_20px_50px_rgba(0,0,0,0.45)]'
+                    : isCosmicOrange
+                      ? 'relative overflow-hidden rounded-[26px] border border-[rgba(254,215,170,0.45)] bg-[#A6471E] p-6 text-center space-y-5 shadow-[9px_9px_18px_#66250b,-6px_-6px_14px_#cf6233]'
+                      : 'relative overflow-hidden rounded-[28px] border border-t-white/35 border-white/15 bg-gradient-to-br from-white/[0.1] via-white/[0.05] to-white/[0.02] backdrop-blur-2xl backdrop-saturate-150 p-6 text-center space-y-5 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.3),0_20px_50px_rgba(0,0,0,0.45)]'
           }
         >
           <div className="space-y-2">
             <h2
               className={
                 'text-lg sm:text-xl font-bold ' +
-                (isNeu ? 'text-[#1E293B]' : isNavyOrange ? 'text-[#F8FAFC]' : isCement ? 'text-[#EA580C]' : isEarth ? 'font-extrabold text-[#FFFBEB]' : 'text-white')
+                (isNeu ? 'text-[#1E293B]' : isNavyOrange ? 'text-[#F8FAFC]' : isCement ? 'text-[#EA580C]' : isEarth ? 'font-extrabold text-[#FFFBEB]' : isCosmicOrange ? 'font-extrabold text-[#FFFDF9]' : 'text-white')
               }
             >
               GIỌNG NÓI VIỆT — Ứng dụng tạo giọng nói cho người Việt
@@ -2940,7 +3059,7 @@ export default function App() {
             <p
               className={
                 'text-sm max-w-2xl mx-auto leading-relaxed ' +
-                (isNeu ? 'text-[#64748B]' : isNavyOrange ? 'text-[#CBD5E1]' : isCement ? 'text-[#7C2D12]' : isEarth ? 'font-semibold text-[#FDBA74]' : 'text-slate-200/85')
+                (isNeu ? 'text-[#64748B]' : isNavyOrange ? 'text-[#CBD5E1]' : isCement ? 'text-[#7C2D12]' : isEarth ? 'font-semibold text-[#FDBA74]' : isCosmicOrange ? 'font-semibold text-[#FDE68A]' : 'text-slate-200/85')
               }
             >
               Tổng hợp giọng nói tự nhiên đa sắc thái cho review phim, kể chuyện, bản tin và hội thoại. Hỗ trợ thu mẫu để sao chép giọng nói cá nhân và trò chuyện rảnh tay cùng AI Live.
@@ -2948,19 +3067,19 @@ export default function App() {
             <div
               className={
                 'flex flex-wrap items-center justify-center gap-2 pt-1 text-xs font-medium ' +
-                (isNeu ? 'text-[#2456D3]' : isNavyOrange ? 'text-[#FB923C]' : isCement ? 'text-[#EA580C] font-semibold' : isEarth ? 'font-bold text-[#FDBA74]' : 'text-sky-100/80')
+                (isNeu ? 'text-[#2456D3]' : isNavyOrange ? 'text-[#FB923C]' : isCement ? 'text-[#EA580C] font-semibold' : isEarth ? 'font-bold text-[#FDBA74]' : isCosmicOrange ? 'font-bold text-[#FDE68A]' : 'text-sky-100/80')
               }
             >
               <span className="tabular-nums">40 Giọng Việt</span>
-              <span aria-hidden="true" className={isNeu ? 'text-[#94a3b8]' : isNavyOrange ? 'text-[#CBD5E1]/60' : isCement ? 'text-[#EA580C]/65' : isEarth ? 'text-[#FDBA74]/70' : 'text-white/35'}>
+              <span aria-hidden="true" className={isNeu ? 'text-[#94a3b8]' : isNavyOrange ? 'text-[#CBD5E1]/60' : isCement ? 'text-[#EA580C]/65' : isEarth ? 'text-[#FDBA74]/70' : isCosmicOrange ? 'text-[#FDE68A]/70' : 'text-white/35'}>
                 ·
               </span>
               <span className="tabular-nums">30 Ngôn Ngữ</span>
-              <span aria-hidden="true" className={isNeu ? 'text-[#94a3b8]' : isNavyOrange ? 'text-[#CBD5E1]/60' : isCement ? 'text-[#EA580C]/65' : isEarth ? 'text-[#FDBA74]/70' : 'text-white/35'}>
+              <span aria-hidden="true" className={isNeu ? 'text-[#94a3b8]' : isNavyOrange ? 'text-[#CBD5E1]/60' : isCement ? 'text-[#EA580C]/65' : isEarth ? 'text-[#FDBA74]/70' : isCosmicOrange ? 'text-[#FDE68A]/70' : 'text-white/35'}>
                 ·
               </span>
               <span className="font-mono tabular-nums">24 kHz WAV</span>
-              <span aria-hidden="true" className={isNeu ? 'text-[#94a3b8]' : isNavyOrange ? 'text-[#CBD5E1]/60' : isCement ? 'text-[#EA580C]/65' : isEarth ? 'text-[#FDBA74]/70' : 'text-white/35'}>
+              <span aria-hidden="true" className={isNeu ? 'text-[#94a3b8]' : isNavyOrange ? 'text-[#CBD5E1]/60' : isCement ? 'text-[#EA580C]/65' : isEarth ? 'text-[#FDBA74]/70' : isCosmicOrange ? 'text-[#FDE68A]/70' : 'text-white/35'}>
                 ·
               </span>
               <span>Sao chép giọng cá nhân</span>
@@ -2978,13 +3097,15 @@ export default function App() {
                       ? 'relative overflow-hidden rounded-[20px] border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] p-4 text-center shadow-[5px_5px_10px_#8d939a,-5px_-5px_10px_#dce4ee]'
                       : isEarth
                         ? 'relative overflow-hidden rounded-[20px] border border-[rgba(249,115,22,0.75)] bg-[#4E4A44] p-4 text-center shadow-[inset_5px_5px_10px_#383531,inset_-4px_-4px_9px_#7e7870,0_0_10px_rgba(249,115,22,0.18)]'
-                        : 'relative overflow-hidden rounded-[20px] border border-t-white/30 border-white/12 bg-white/[0.05] p-4 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.22)]'
+                        : isCosmicOrange
+                          ? 'relative overflow-hidden rounded-[20px] border border-[rgba(254,215,170,0.45)] bg-[#873512] p-4 text-center shadow-[inset_5px_5px_10px_#66250b,inset_-4px_-4px_9px_#cf6233]'
+                          : 'relative overflow-hidden rounded-[20px] border border-t-white/30 border-white/12 bg-white/[0.05] p-4 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.22)]'
               }
             >
               <div
                 className={
                   'text-2xl sm:text-3xl font-bold font-mono tabular-nums ' +
-                  (isNeu ? 'text-[#2456D3]' : isNavyOrange ? 'text-[#FB923C]' : isCement ? 'text-[#EA580C]' : isEarth ? 'font-extrabold text-[#FFFBEB]' : 'text-cyan-200')
+                  (isNeu ? 'text-[#2456D3]' : isNavyOrange ? 'text-[#FB923C]' : isCement ? 'text-[#EA580C]' : isEarth ? 'font-extrabold text-[#FFFBEB]' : isCosmicOrange ? 'font-extrabold text-[#FFFDF9]' : 'text-cyan-200')
                 }
               >
                 40
@@ -2992,7 +3113,7 @@ export default function App() {
               <div
                 className={
                   'text-xs font-medium mt-1 ' +
-                  (isNeu ? 'text-[#64748B]' : isNavyOrange ? 'text-[#CBD5E1]' : isCement ? 'text-[#7C2D12]' : isEarth ? 'font-bold text-[#FDBA74]' : 'text-slate-200/80')
+                  (isNeu ? 'text-[#64748B]' : isNavyOrange ? 'text-[#CBD5E1]' : isCement ? 'text-[#7C2D12]' : isEarth ? 'font-bold text-[#FDBA74]' : isCosmicOrange ? 'font-bold text-[#FDE68A]' : 'text-slate-200/80')
                 }
               >
                 Giọng Việt
@@ -3008,13 +3129,15 @@ export default function App() {
                       ? 'relative overflow-hidden rounded-[20px] border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] p-4 text-center shadow-[5px_5px_10px_#8d939a,-5px_-5px_10px_#dce4ee]'
                       : isEarth
                         ? 'relative overflow-hidden rounded-[20px] border border-[rgba(249,115,22,0.75)] bg-[#4E4A44] p-4 text-center shadow-[inset_5px_5px_10px_#383531,inset_-4px_-4px_9px_#7e7870,0_0_10px_rgba(249,115,22,0.18)]'
-                        : 'relative overflow-hidden rounded-[20px] border border-t-white/30 border-white/12 bg-white/[0.05] p-4 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.22)]'
+                        : isCosmicOrange
+                          ? 'relative overflow-hidden rounded-[20px] border border-[rgba(254,215,170,0.45)] bg-[#873512] p-4 text-center shadow-[inset_5px_5px_10px_#66250b,inset_-4px_-4px_9px_#cf6233]'
+                          : 'relative overflow-hidden rounded-[20px] border border-t-white/30 border-white/12 bg-white/[0.05] p-4 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.22)]'
               }
             >
               <div
                 className={
                   'text-2xl sm:text-3xl font-bold font-mono tabular-nums ' +
-                  (isNeu ? 'text-[#2456D3]' : isNavyOrange ? 'text-[#FB923C]' : isCement ? 'text-[#EA580C]' : isEarth ? 'font-extrabold text-[#FFFBEB]' : 'text-sky-200')
+                  (isNeu ? 'text-[#2456D3]' : isNavyOrange ? 'text-[#FB923C]' : isCement ? 'text-[#EA580C]' : isEarth ? 'font-extrabold text-[#FFFBEB]' : isCosmicOrange ? 'font-extrabold text-[#FFFDF9]' : 'text-sky-200')
                 }
               >
                 30
@@ -3022,7 +3145,7 @@ export default function App() {
               <div
                 className={
                   'text-xs font-medium mt-1 ' +
-                  (isNeu ? 'text-[#64748B]' : isNavyOrange ? 'text-[#CBD5E1]' : isCement ? 'text-[#7C2D12]' : isEarth ? 'font-bold text-[#FDBA74]' : 'text-slate-200/80')
+                  (isNeu ? 'text-[#64748B]' : isNavyOrange ? 'text-[#CBD5E1]' : isCement ? 'text-[#7C2D12]' : isEarth ? 'font-bold text-[#FDBA74]' : isCosmicOrange ? 'font-bold text-[#FDE68A]' : 'text-slate-200/80')
                 }
               >
                 Ngôn ngữ
@@ -3038,13 +3161,15 @@ export default function App() {
                       ? 'relative overflow-hidden rounded-[20px] border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] p-4 text-center shadow-[5px_5px_10px_#8d939a,-5px_-5px_10px_#dce4ee]'
                       : isEarth
                         ? 'relative overflow-hidden rounded-[20px] border border-[rgba(249,115,22,0.75)] bg-[#4E4A44] p-4 text-center shadow-[inset_5px_5px_10px_#383531,inset_-4px_-4px_9px_#7e7870,0_0_10px_rgba(249,115,22,0.18)]'
-                        : 'relative overflow-hidden rounded-[20px] border border-t-white/30 border-white/12 bg-white/[0.05] p-4 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.22)]'
+                        : isCosmicOrange
+                          ? 'relative overflow-hidden rounded-[20px] border border-[rgba(254,215,170,0.45)] bg-[#873512] p-4 text-center shadow-[inset_5px_5px_10px_#66250b,inset_-4px_-4px_9px_#cf6233]'
+                          : 'relative overflow-hidden rounded-[20px] border border-t-white/30 border-white/12 bg-white/[0.05] p-4 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.22)]'
               }
             >
               <div
                 className={
                   'text-2xl sm:text-3xl font-bold font-mono tabular-nums ' +
-                  (isNeu ? 'text-[#2456D3]' : isNavyOrange ? 'text-[#FB923C]' : isCement ? 'text-[#EA580C]' : isEarth ? 'font-extrabold text-[#FFFBEB]' : 'text-emerald-200')
+                  (isNeu ? 'text-[#2456D3]' : isNavyOrange ? 'text-[#FB923C]' : isCement ? 'text-[#EA580C]' : isEarth ? 'font-extrabold text-[#FFFBEB]' : isCosmicOrange ? 'font-extrabold text-[#FFFDF9]' : 'text-emerald-200')
                 }
               >
                 24k
@@ -3052,7 +3177,7 @@ export default function App() {
               <div
                 className={
                   'text-xs font-medium mt-1 ' +
-                  (isNeu ? 'text-[#64748B]' : isNavyOrange ? 'text-[#CBD5E1]' : isCement ? 'text-[#7C2D12]' : isEarth ? 'font-bold text-[#FDBA74]' : 'text-slate-200/80')
+                  (isNeu ? 'text-[#64748B]' : isNavyOrange ? 'text-[#CBD5E1]' : isCement ? 'text-[#7C2D12]' : isEarth ? 'font-bold text-[#FDBA74]' : isCosmicOrange ? 'font-bold text-[#FDE68A]' : 'text-slate-200/80')
                 }
               >
                 Sampling Rate
@@ -3068,13 +3193,15 @@ export default function App() {
                       ? 'relative overflow-hidden rounded-[20px] border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] p-4 text-center shadow-[5px_5px_10px_#8d939a,-5px_-5px_10px_#dce4ee]'
                       : isEarth
                         ? 'relative overflow-hidden rounded-[20px] border border-[rgba(249,115,22,0.75)] bg-[#4E4A44] p-4 text-center shadow-[inset_5px_5px_10px_#383531,inset_-4px_-4px_9px_#7e7870,0_0_10px_rgba(249,115,22,0.18)]'
-                        : 'relative overflow-hidden rounded-[20px] border border-t-white/30 border-white/12 bg-white/[0.05] p-4 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.22)]'
+                        : isCosmicOrange
+                          ? 'relative overflow-hidden rounded-[20px] border border-[rgba(254,215,170,0.45)] bg-[#873512] p-4 text-center shadow-[inset_5px_5px_10px_#66250b,inset_-4px_-4px_9px_#cf6233]'
+                          : 'relative overflow-hidden rounded-[20px] border border-t-white/30 border-white/12 bg-white/[0.05] p-4 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.22)]'
               }
             >
               <div
                 className={
                   'text-2xl sm:text-3xl font-bold font-mono tabular-nums ' +
-                  (isNeu ? 'text-[#2456D3]' : isNavyOrange ? 'text-[#FB923C]' : isCement ? 'text-[#EA580C]' : isEarth ? 'font-extrabold text-[#FFFBEB]' : 'text-indigo-200')
+                  (isNeu ? 'text-[#2456D3]' : isNavyOrange ? 'text-[#FB923C]' : isCement ? 'text-[#EA580C]' : isEarth ? 'font-extrabold text-[#FFFBEB]' : isCosmicOrange ? 'font-extrabold text-[#FFFDF9]' : 'text-indigo-200')
                 }
               >
                 AI
@@ -3082,7 +3209,7 @@ export default function App() {
               <div
                 className={
                   'text-xs font-medium mt-1 ' +
-                  (isNeu ? 'text-[#64748B]' : isNavyOrange ? 'text-[#CBD5E1]' : isCement ? 'text-[#7C2D12]' : isEarth ? 'font-bold text-[#FDBA74]' : 'text-slate-200/80')
+                  (isNeu ? 'text-[#64748B]' : isNavyOrange ? 'text-[#CBD5E1]' : isCement ? 'text-[#7C2D12]' : isEarth ? 'font-bold text-[#FDBA74]' : isCosmicOrange ? 'font-bold text-[#FDE68A]' : 'text-slate-200/80')
                 }
               >
                 Sao chép & Pitch
@@ -3101,11 +3228,13 @@ export default function App() {
                     ? 'border-[rgba(234,88,12,0.35)] text-[#7C2D12]'
                     : isEarth
                       ? 'border-[rgba(249,115,22,0.4)] font-semibold text-[#FDBA74]'
-                      : 'border-white/12 text-slate-200/85')
+                      : isCosmicOrange
+                        ? 'border-[rgba(254,215,170,0.28)] font-semibold text-[#FDE68A]'
+                        : 'border-white/12 text-slate-200/85')
             }
           >
             Nhà phát triển:{' '}
-            <span className={'font-semibold ' + (isNeu ? 'text-[#2456D3]' : isNavyOrange ? 'text-[#FB923C]' : isCement ? 'text-[#EA580C]' : isEarth ? 'font-extrabold text-[#FFFBEB]' : 'text-sky-200')}>
+            <span className={'font-semibold ' + (isNeu ? 'text-[#2456D3]' : isNavyOrange ? 'text-[#FB923C]' : isCement ? 'text-[#EA580C]' : isEarth ? 'font-extrabold text-[#FFFBEB]' : isCosmicOrange ? 'font-extrabold text-[#FFFDF9]' : 'text-sky-200')}>
               Tân Nguyễn
             </span>
           </footer>

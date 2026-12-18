@@ -88,6 +88,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
   const isNavyOrange = theme === 'navy-neumorphism-orange';
   const isCement = theme === 'cement-neumorphism';
   const isEarth = theme === 'earth-grey-high-relief';
+  const isCosmicOrange = theme === 'cosmic-orange-neumorphism';
   const [activeTab, setActiveTab] = useState<'clone' | 'apikeys'>(initialTab);
   const [profileName, setProfileName] = useState('Giọng của tôi');
   const [isRecording, setIsRecording] = useState(false);
@@ -315,7 +316,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                   ? 'fixed inset-0 bg-[#1E293B]/40 backdrop-blur-sm transition-opacity'
                   : isEarth
                     ? 'fixed inset-0 bg-[#24211E]/75 backdrop-blur-sm transition-opacity'
-                    : 'fixed inset-0 bg-slate-950/70 backdrop-blur-md transition-opacity'
+                    : isCosmicOrange
+                      ? 'fixed inset-0 bg-[#2E1105]/75 backdrop-blur-sm transition-opacity'
+                      : 'fixed inset-0 bg-slate-950/70 backdrop-blur-md transition-opacity'
         }
       />
 
@@ -330,7 +333,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                 ? 'relative z-10 w-full max-w-md h-full overflow-y-auto border-l border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] text-[#7C2D12] p-5 sm:p-6 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-[-12px_0_28px_rgba(100,108,118,0.45)] flex flex-col gap-5'
                 : isEarth
                   ? 'relative z-10 w-full max-w-md h-full overflow-y-auto border-l border-[rgba(249,115,22,0.75)] bg-[#58544E] text-[#FFFBEB] font-semibold p-5 sm:p-6 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-[-12px_0_32px_rgba(36,33,30,0.75),0_0_14px_rgba(249,115,22,0.18)] flex flex-col gap-5'
-                  : 'relative z-10 w-full max-w-md h-full overflow-y-auto border-l border-white/25 bg-gradient-to-b from-[#0c1631]/95 via-[#091229]/95 to-[#050814]/98 backdrop-blur-3xl backdrop-saturate-150 p-5 sm:p-6 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-[-20px_0_60px_rgba(0,0,0,0.65)] flex flex-col gap-5'
+                  : isCosmicOrange
+                    ? 'relative z-10 w-full max-w-md h-full overflow-y-auto border-l border-[rgba(254,215,170,0.45)] bg-[#8F3814] [background-image:linear-gradient(145deg,#B85226,#8F3814)] text-[#FFFDF9] font-semibold p-5 sm:p-6 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-[-12px_0_32px_rgba(46,17,5,0.7)] flex flex-col gap-5'
+                    : 'relative z-10 w-full max-w-md h-full overflow-y-auto border-l border-white/25 bg-gradient-to-b from-[#0c1631]/95 via-[#091229]/95 to-[#050814]/98 backdrop-blur-3xl backdrop-saturate-150 p-5 sm:p-6 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-[-20px_0_60px_rgba(0,0,0,0.65)] flex flex-col gap-5'
         }
       >
         {/* Top Bar */}
@@ -345,7 +350,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                   ? 'border-[rgba(234,88,12,0.35)]'
                   : isEarth
                     ? 'border-[rgba(249,115,22,0.4)]'
-                    : 'border-white/15')
+                    : isCosmicOrange
+                      ? 'border-[rgba(254,215,170,0.28)]'
+                      : 'border-white/15')
           }
         >
           <div className="flex items-center gap-3 min-w-0">
@@ -362,7 +369,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                       ? 'border border-[rgba(234,88,12,0.65)] shadow-[4px_4px_8px_#8d939a,-4px_-4px_8px_#dce4ee]'
                       : isEarth
                         ? 'border border-[rgba(249,115,22,0.75)] shadow-[5px_5px_10px_#383531,-4px_-4px_8px_#7e7870,0_0_8px_rgba(249,115,22,0.18)]'
-                        : 'border border-white/30')
+                        : isCosmicOrange
+                          ? 'border border-[rgba(254,215,170,0.45)] shadow-[4px_4px_9px_#66250b,-3px_-3px_7px_#cf6233]'
+                          : 'border border-white/30')
               }
             />
             <div className="min-w-0">
@@ -377,7 +386,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                         ? 'text-[#EA580C]'
                         : isEarth
                           ? 'font-extrabold text-[#FFFBEB]'
-                          : 'text-white')
+                          : isCosmicOrange
+                            ? 'font-extrabold text-[#FFFDF9]'
+                            : 'text-white')
                 }
               >
                 Menu GIỌNG NÓI VIỆT
@@ -393,7 +404,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                         ? 'text-[#7C2D12]'
                         : isEarth
                           ? 'font-semibold text-[#FDBA74]'
-                          : 'text-sky-200/80')
+                          : isCosmicOrange
+                            ? 'font-semibold text-[#FDE68A]'
+                            : 'text-sky-200/80')
                 }
               >
                 Sao chép giọng nói & API Key
@@ -413,7 +426,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                     ? 'rounded-full border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] p-2 text-[#EA580C] shadow-[4px_4px_8px_#8d939a,-4px_-4px_8px_#dce4ee] hover:bg-[#EA580C]/10 active:shadow-[inset_2px_2px_4px_#8d939a,inset_-2px_-2px_4px_#dce4ee] transition-all shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C]/55'
                     : isEarth
                       ? 'rounded-full border border-[rgba(249,115,22,0.75)] bg-[#635E57] p-2 text-[#FFFBEB] shadow-[5px_5px_10px_#383531,-4px_-4px_8px_#7e7870,0_0_8px_rgba(249,115,22,0.18)] hover:text-[#FDBA74] transition-all shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]/60'
-                      : 'rounded-full border border-white/25 bg-white/10 hover:bg-white/20 p-2 text-slate-200 hover:text-white transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/70'
+                      : isCosmicOrange
+                        ? 'rounded-full border border-[rgba(254,215,170,0.45)] bg-[#A6471E] p-2 text-[#FFFDF9] shadow-[4px_4px_9px_#66250b,-3px_-3px_7px_#cf6233] hover:text-[#FDE68A] transition-all shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FDBA74]/60'
+                        : 'rounded-full border border-white/25 bg-white/10 hover:bg-white/20 p-2 text-slate-200 hover:text-white transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/70'
             }
           >
             <svg className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
@@ -433,7 +448,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                   ? 'grid grid-cols-2 gap-1.5 rounded-[16px] border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] p-1 shadow-[inset_4px_4px_8px_#8d939a,inset_-4px_-4px_8px_#dce4ee]'
                   : isEarth
                     ? 'grid grid-cols-2 gap-1.5 rounded-[16px] border border-[rgba(249,115,22,0.75)] bg-[#4E4A44] p-1 shadow-[inset_5px_5px_10px_#383531,inset_-4px_-4px_9px_#7e7870,0_0_10px_rgba(249,115,22,0.18)]'
-                    : 'grid grid-cols-2 gap-1.5 rounded-[16px] border border-white/15 bg-black/30 p-1'
+                    : isCosmicOrange
+                      ? 'grid grid-cols-2 gap-1.5 rounded-[16px] border border-[rgba(254,215,170,0.45)] bg-[#873512] p-1 shadow-[inset_5px_5px_10px_#66250b,inset_-4px_-4px_9px_#cf6233]'
+                      : 'grid grid-cols-2 gap-1.5 rounded-[16px] border border-white/15 bg-black/30 p-1'
           }
         >
           <button
@@ -450,7 +467,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                       ? 'bg-[linear-gradient(135deg,#F97316,#EA580C)] text-white border border-[#FDBA74]/75 shadow-[4px_4px_8px_#8d939a,-3px_-3px_7px_#dce4ee]'
                       : isEarth
                         ? 'bg-[linear-gradient(135deg,#F97316,#EA580C)] text-white font-bold border border-[#FDBA74]/80 shadow-[7px_7px_14px_#383531,-4px_-4px_10px_#7e7870,0_0_12px_rgba(249,115,22,0.3)]'
-                        : 'bg-gradient-to-b from-sky-400/70 to-indigo-500/70 text-white border border-t-white/45 border-white/20 shadow-md'
+                        : isCosmicOrange
+                          ? 'bg-[#18181B] text-[#FDBA74] font-bold border border-[rgba(254,215,170,0.5)] shadow-[4px_4px_10px_#66250b,-3px_-3px_7px_#cf6233]'
+                          : 'bg-gradient-to-b from-sky-400/70 to-indigo-500/70 text-white border border-t-white/45 border-white/20 shadow-md'
                 : isNeu
                   ? 'text-[#64748B] hover:text-[#1E293B]'
                   : isNavyOrange
@@ -459,7 +478,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                       ? 'text-[#EA580C] font-bold hover:text-[#9A3412]'
                       : isEarth
                         ? 'text-[#FDBA74] font-bold hover:text-[#FFFBEB]'
-                        : 'text-slate-300 hover:text-white hover:bg-white/[0.06]')
+                        : isCosmicOrange
+                          ? 'text-[#FDE68A] font-bold hover:text-[#FFFDF9]'
+                          : 'text-slate-300 hover:text-white hover:bg-white/[0.06]')
             }
           >
             Thu & Sao chép giọng
@@ -478,7 +499,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                       ? 'bg-[linear-gradient(135deg,#F97316,#EA580C)] text-white border border-[#FDBA74]/75 shadow-[4px_4px_8px_#8d939a,-3px_-3px_7px_#dce4ee]'
                       : isEarth
                         ? 'bg-[linear-gradient(135deg,#F97316,#EA580C)] text-white font-bold border border-[#FDBA74]/80 shadow-[7px_7px_14px_#383531,-4px_-4px_10px_#7e7870,0_0_12px_rgba(249,115,22,0.3)]'
-                        : 'bg-gradient-to-b from-sky-400/70 to-indigo-500/70 text-white border border-t-white/45 border-white/20 shadow-md'
+                        : isCosmicOrange
+                          ? 'bg-[#18181B] text-[#FDBA74] font-bold border border-[rgba(254,215,170,0.5)] shadow-[4px_4px_10px_#66250b,-3px_-3px_7px_#cf6233]'
+                          : 'bg-gradient-to-b from-sky-400/70 to-indigo-500/70 text-white border border-t-white/45 border-white/20 shadow-md'
                 : isNeu
                   ? 'text-[#64748B] hover:text-[#1E293B]'
                   : isNavyOrange
@@ -487,7 +510,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                       ? 'text-[#EA580C] font-bold hover:text-[#9A3412]'
                       : isEarth
                         ? 'text-[#FDBA74] font-bold hover:text-[#FFFBEB]'
-                        : 'text-slate-300 hover:text-white hover:bg-white/[0.06]')
+                        : isCosmicOrange
+                          ? 'text-[#FDE68A] font-bold hover:text-[#FFFDF9]'
+                          : 'text-slate-300 hover:text-white hover:bg-white/[0.06]')
             }
           >
             Quản lý API Key
@@ -506,7 +531,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                       ? 'rounded-[24px] border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] p-4 shadow-[7px_7px_14px_#8d939a,-7px_-7px_14px_#dce4ee] space-y-3.5'
                       : isEarth
                         ? 'rounded-[24px] border border-[rgba(249,115,22,0.75)] bg-[#635E57] p-4 shadow-[10px_10px_20px_#383531,-6px_-6px_14px_#7e7870,0_0_10px_rgba(249,115,22,0.18)] space-y-3.5'
-                        : 'rounded-[20px] border border-t-white/30 border-white/15 bg-white/[0.06] p-4 space-y-3.5'
+                        : isCosmicOrange
+                          ? 'rounded-[26px] border border-[rgba(254,215,170,0.45)] bg-[#A6471E] p-4 shadow-[9px_9px_18px_#66250b,-6px_-6px_14px_#cf6233] space-y-3.5'
+                          : 'rounded-[20px] border border-t-white/30 border-white/15 bg-white/[0.06] p-4 space-y-3.5'
               }
             >
               <div>
@@ -521,7 +548,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                           ? 'text-[#EA580C]'
                           : isEarth
                             ? 'font-extrabold text-[#FFFBEB]'
-                            : 'text-white')
+                            : isCosmicOrange
+                              ? 'font-extrabold text-[#FFFDF9]'
+                              : 'text-white')
                   }
                 >
                   Thu giọng để sao chép giọng của bạn
@@ -537,7 +566,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                           ? 'text-[#7C2D12]'
                           : isEarth
                             ? 'font-semibold text-[#FDBA74]'
-                            : 'text-slate-300/85')
+                            : isCosmicOrange
+                              ? 'font-semibold text-[#FDE68A]'
+                              : 'text-slate-300/85')
                   }
                 >
                   Thu âm từ 5–20 giây (hoặc tải tệp ghi âm sẵn) để AI phân tích chất giọng, cao độ và nhịp nói riêng của bạn.
@@ -557,7 +588,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                           ? 'text-[#EA580C]'
                           : isEarth
                             ? 'font-bold text-[#FFFBEB]'
-                            : 'text-slate-200')
+                            : isCosmicOrange
+                              ? 'font-bold text-[#FFFDF9]'
+                              : 'text-slate-200')
                   }
                 >
                   Tên bản sao giọng nói
@@ -578,7 +611,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                           ? 'w-full rounded-[14px] border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] px-3.5 py-2.5 text-sm text-[#7C2D12] placeholder:text-[#9A3412]/75 shadow-[inset_4px_4px_8px_#8d939a,inset_-4px_-4px_8px_#dce4ee] focus:outline-none focus:ring-2 focus:ring-[#EA580C]/45'
                           : isEarth
                             ? 'w-full rounded-[14px] border border-[rgba(249,115,22,0.75)] bg-[#4E4A44] px-3.5 py-2.5 text-sm font-semibold text-[#FFFBEB] placeholder:text-[#FDBA74]/75 shadow-[inset_5px_5px_10px_#383531,inset_-4px_-4px_9px_#7e7870,0_0_10px_rgba(249,115,22,0.18)] focus:outline-none focus:border-[#F97316] focus:ring-2 focus:ring-[#F97316]/45'
-                            : 'w-full rounded-[14px] border border-white/25 bg-slate-950/55 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-300/60'
+                            : isCosmicOrange
+                              ? 'w-full rounded-[14px] border border-[rgba(254,215,170,0.45)] bg-[#873512] px-3.5 py-2.5 text-sm font-semibold text-[#FFFDF9] placeholder:text-[#FDE68A]/70 shadow-[inset_5px_5px_10px_#66250b,inset_-4px_-4px_9px_#cf6233] focus:outline-none focus:border-[#FED7AA]/80 focus:ring-2 focus:ring-[#FDBA74]/45'
+                              : 'w-full rounded-[14px] border border-white/25 bg-slate-950/55 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-300/60'
                   }
                 />
               </div>
@@ -593,7 +628,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                         ? 'rounded-[14px] border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] p-3 shadow-[inset_4px_4px_8px_#8d939a,inset_-4px_-4px_8px_#dce4ee]'
                         : isEarth
                           ? 'rounded-[14px] border border-[rgba(249,115,22,0.75)] bg-[#4E4A44] p-3 shadow-[inset_5px_5px_10px_#383531,inset_-4px_-4px_9px_#7e7870,0_0_10px_rgba(249,115,22,0.18)]'
-                          : 'rounded-[14px] border border-white/12 bg-slate-950/45 p-3'
+                          : isCosmicOrange
+                            ? 'rounded-[14px] border border-[rgba(254,215,170,0.45)] bg-[#873512] p-3 shadow-[inset_5px_5px_10px_#66250b,inset_-4px_-4px_9px_#cf6233]'
+                            : 'rounded-[14px] border border-white/12 bg-slate-950/45 p-3'
                 }
               >
                 <div
@@ -607,7 +644,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                           ? 'text-[#EA580C]'
                           : isEarth
                             ? 'font-bold text-[#FDBA74]'
-                            : 'text-sky-300')
+                            : isCosmicOrange
+                              ? 'font-bold text-[#FDE68A]'
+                              : 'text-sky-300')
                   }
                 >
                   Đoạn đọc mẫu gợi ý
@@ -623,7 +662,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                           ? 'text-[#7C2D12]'
                           : isEarth
                             ? 'font-semibold text-[#FFFBEB]'
-                            : 'text-slate-200/90')
+                            : isCosmicOrange
+                              ? 'font-semibold text-[#FFFDF9]'
+                              : 'text-slate-200/90')
                   }
                 >
                   "{SAMPLE_READING_SCRIPT}"
@@ -647,7 +688,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                             ? 'bg-[linear-gradient(135deg,#F97316,#EA580C)] hover:brightness-110 text-white border border-[#FDBA74]/75 shadow-[5px_5px_12px_#8d939a,-4px_-4px_10px_#dce4ee]'
                             : isEarth
                               ? 'bg-[linear-gradient(135deg,#F97316,#EA580C)] hover:brightness-110 text-white font-bold border border-[#FDBA74]/80 shadow-[8px_8px_16px_#383531,-4px_-4px_10px_#7e7870,0_0_12px_rgba(249,115,22,0.3)]'
-                              : 'bg-gradient-to-b from-sky-400/80 to-indigo-500/80 hover:from-sky-300/90 hover:to-indigo-500/90 text-white border border-t-white/50 border-white/20')
+                              : isCosmicOrange
+                                ? 'bg-[#18181B] hover:bg-[#27272A] text-[#FDBA74] font-bold border border-[rgba(254,215,170,0.5)] shadow-[6px_6px_14px_#66250b,-4px_-4px_10px_#cf6233]'
+                                : 'bg-gradient-to-b from-sky-400/80 to-indigo-500/80 hover:from-sky-300/90 hover:to-indigo-500/90 text-white border border-t-white/50 border-white/20')
                   }
                 >
                   {isRecording ? (
@@ -679,7 +722,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                           ? 'rounded-full border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] px-3.5 py-2.5 text-xs font-semibold text-[#EA580C] shadow-[4px_4px_8px_#8d939a,-4px_-4px_8px_#dce4ee] hover:bg-[#EA580C]/10 active:shadow-[inset_2px_2px_4px_#8d939a,inset_-2px_-2px_4px_#dce4ee] transition-all disabled:opacity-50 whitespace-nowrap'
                           : isEarth
                             ? 'rounded-full border border-[rgba(249,115,22,0.75)] bg-[#635E57] px-3.5 py-2.5 text-xs font-bold text-[#FFFBEB] shadow-[7px_7px_14px_#383531,-5px_-5px_11px_#7e7870,0_0_10px_rgba(249,115,22,0.18)] hover:text-[#FDBA74] transition-all disabled:opacity-50 whitespace-nowrap'
-                            : 'rounded-full border border-white/25 bg-white/[0.1] hover:bg-white/[0.18] px-3.5 py-2.5 text-xs font-semibold text-white transition-colors disabled:opacity-50 whitespace-nowrap'
+                            : isCosmicOrange
+                              ? 'rounded-full border border-[rgba(254,215,170,0.45)] bg-[#A6471E] px-3.5 py-2.5 text-xs font-bold text-[#FFFDF9] shadow-[6px_6px_12px_#66250b,-4px_-4px_10px_#cf6233] hover:text-[#FDE68A] transition-all disabled:opacity-50 whitespace-nowrap'
+                              : 'rounded-full border border-white/25 bg-white/[0.1] hover:bg-white/[0.18] px-3.5 py-2.5 text-xs font-semibold text-white transition-colors disabled:opacity-50 whitespace-nowrap'
                   }
                 >
                   Tải file âm thanh
@@ -706,7 +751,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                             ? 'text-[#EA580C] font-semibold'
                             : isEarth
                               ? 'text-[#FDBA74] font-bold'
-                              : 'text-emerald-200')
+                              : isCosmicOrange
+                                ? 'text-[#FDE68A] font-bold'
+                                : 'text-emerald-200')
                     }
                   >
                     Bản thu mẫu sẵn sàng — nghe thử trước khi sao chép:
@@ -729,7 +776,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                             ? 'w-full rounded-full bg-[linear-gradient(135deg,#F97316,#EA580C)] hover:brightness-110 border border-[#FDBA74]/75 px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-[5px_5px_12px_#8d939a,-4px_-4px_10px_#dce4ee] transition-all disabled:opacity-50'
                             : isEarth
                               ? 'w-full rounded-full bg-[linear-gradient(135deg,#F97316,#EA580C)] hover:brightness-110 border border-[#FDBA74]/80 px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-[8px_8px_16px_#383531,-4px_-4px_10px_#7e7870,0_0_12px_rgba(249,115,22,0.3)] transition-all disabled:opacity-50'
-                              : 'w-full rounded-full bg-gradient-to-b from-emerald-400/85 to-teal-600/90 hover:from-emerald-300/90 hover:to-teal-500/95 border border-t-emerald-100/60 border-white/20 px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-[0_10px_28px_rgba(16,185,129,0.3)] transition-all disabled:opacity-50'
+                              : isCosmicOrange
+                                ? 'w-full rounded-full bg-[#18181B] hover:bg-[#27272A] border border-[rgba(254,215,170,0.5)] px-4 py-2.5 text-xs sm:text-sm font-bold text-[#FDBA74] shadow-[6px_6px_14px_#66250b,-4px_-4px_10px_#cf6233] transition-all disabled:opacity-50'
+                                : 'w-full rounded-full bg-gradient-to-b from-emerald-400/85 to-teal-600/90 hover:from-emerald-300/90 hover:to-teal-500/95 border border-t-emerald-100/60 border-white/20 px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-[0_10px_28px_rgba(16,185,129,0.3)] transition-all disabled:opacity-50'
                     }
                   >
                     {cloning ? 'Đang phân tích & sao chép giọng...' : 'Phân tích & Sao chép giọng nói'}
@@ -748,7 +797,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                           ? 'rounded-[12px] border border-[rgba(234,88,12,0.85)] bg-[#B0B7C0] px-3 py-2.5 text-xs font-semibold text-[#7C2D12] shadow-[inset_3px_3px_6px_#8d939a,inset_-3px_-3px_6px_#dce4ee] leading-relaxed break-words [overflow-wrap:anywhere]'
                           : isEarth
                             ? 'rounded-[12px] border border-[rgba(249,115,22,0.85)] bg-[#4E4A44] px-3 py-2.5 text-xs font-bold text-[#FDBA74] shadow-[inset_5px_5px_10px_#383531,inset_-4px_-4px_9px_#7e7870,0_0_10px_rgba(249,115,22,0.18)] leading-relaxed break-words [overflow-wrap:anywhere]'
-                            : 'rounded-[12px] border border-red-400/35 bg-red-500/20 px-3 py-2.5 text-xs text-red-100 leading-relaxed break-words [overflow-wrap:anywhere]'
+                            : isCosmicOrange
+                              ? 'rounded-[12px] border border-[rgba(254,215,170,0.65)] bg-[#873512] px-3 py-2.5 text-xs font-bold text-[#FDE68A] shadow-[inset_5px_5px_10px_#66250b,inset_-4px_-4px_9px_#cf6233] leading-relaxed break-words [overflow-wrap:anywhere]'
+                              : 'rounded-[12px] border border-red-400/35 bg-red-500/20 px-3 py-2.5 text-xs text-red-100 leading-relaxed break-words [overflow-wrap:anywhere]'
                   }
                 >
                   {cloneError}
@@ -766,7 +817,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                           ? 'rounded-[12px] border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] px-3 py-2.5 text-xs font-semibold text-[#EA580C] shadow-[inset_3px_3px_6px_#8d939a,inset_-3px_-3px_6px_#dce4ee] leading-relaxed'
                           : isEarth
                             ? 'rounded-[12px] border border-[rgba(249,115,22,0.75)] bg-[#4E4A44] px-3 py-2.5 text-xs font-bold text-[#FFFBEB] shadow-[inset_5px_5px_10px_#383531,inset_-4px_-4px_9px_#7e7870,0_0_10px_rgba(249,115,22,0.18)] leading-relaxed'
-                            : 'rounded-[12px] border border-emerald-400/35 bg-emerald-500/20 px-3 py-2.5 text-xs text-emerald-100 leading-relaxed'
+                            : isCosmicOrange
+                              ? 'rounded-[12px] border border-[rgba(254,215,170,0.45)] bg-[#873512] px-3 py-2.5 text-xs font-bold text-[#FFFDF9] shadow-[inset_5px_5px_10px_#66250b,inset_-4px_-4px_9px_#cf6233] leading-relaxed'
+                              : 'rounded-[12px] border border-emerald-400/35 bg-emerald-500/20 px-3 py-2.5 text-xs text-emerald-100 leading-relaxed'
                   }
                 >
                   {cloneSuccess}
@@ -788,7 +841,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                           ? 'text-[#EA580C]'
                           : isEarth
                             ? 'text-[#FDBA74] font-extrabold'
-                            : 'text-sky-200/85')
+                            : isCosmicOrange
+                              ? 'text-[#FDE68A] font-extrabold'
+                              : 'text-sky-200/85')
                   }
                 >
                   Giọng nói đã sao chép ({clonedVoices.length})
@@ -806,7 +861,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                           ? 'rounded-[16px] border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] px-4 py-5 text-center text-xs text-[#7C2D12] shadow-[inset_4px_4px_8px_#8d939a,inset_-4px_-4px_8px_#dce4ee]'
                           : isEarth
                             ? 'rounded-[16px] border border-[rgba(249,115,22,0.75)] bg-[#4E4A44] px-4 py-5 text-center text-xs font-semibold text-[#FDBA74] shadow-[inset_5px_5px_10px_#383531,inset_-4px_-4px_9px_#7e7870,0_0_10px_rgba(249,115,22,0.18)]'
-                            : 'rounded-[16px] border border-white/10 bg-white/[0.03] px-4 py-5 text-center text-xs text-slate-400'
+                            : isCosmicOrange
+                              ? 'rounded-[16px] border border-[rgba(254,215,170,0.45)] bg-[#873512] px-4 py-5 text-center text-xs font-semibold text-[#FDE68A] shadow-[inset_5px_5px_10px_#66250b,inset_-4px_-4px_9px_#cf6233]'
+                              : 'rounded-[16px] border border-white/10 bg-white/[0.03] px-4 py-5 text-center text-xs text-slate-400'
                   }
                 >
                   Chưa có bản sao giọng nói nào. Hãy thu âm ở trên để tạo giọng đọc của riêng bạn.
@@ -836,9 +893,13 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                                   ? isActive
                                     ? 'border-[#F97316] bg-[#635E57] shadow-[10px_10px_20px_#383531,-6px_-6px_14px_#7e7870,0_0_14px_rgba(249,115,22,0.26)]'
                                     : 'border-[rgba(249,115,22,0.75)] bg-[#635E57] shadow-[7px_7px_14px_#383531,-5px_-5px_11px_#7e7870,0_0_10px_rgba(249,115,22,0.18)]'
-                                  : isActive
-                                    ? 'border-sky-300/60 bg-sky-500/15 shadow-[0_8px_24px_rgba(56,189,248,0.2)]'
-                                    : 'border-white/15 bg-white/[0.05]')
+                                  : isCosmicOrange
+                                    ? isActive
+                                      ? 'border-[#FED7AA]/85 bg-[#A6471E] shadow-[9px_9px_18px_#66250b,-6px_-6px_14px_#cf6233]'
+                                      : 'border-[rgba(254,215,170,0.45)] bg-[#A6471E] shadow-[6px_6px_12px_#66250b,-4px_-4px_10px_#cf6233]'
+                                    : isActive
+                                      ? 'border-sky-300/60 bg-sky-500/15 shadow-[0_8px_24px_rgba(56,189,248,0.2)]'
+                                      : 'border-white/15 bg-white/[0.05]')
                         }
                       >
                         <div className="flex items-start justify-between gap-2">
@@ -854,7 +915,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                                       ? 'text-[#EA580C]'
                                       : isEarth
                                         ? 'font-bold text-[#FFFBEB]'
-                                        : 'text-white')
+                                        : isCosmicOrange
+                                          ? 'font-bold text-[#FFFDF9]'
+                                          : 'text-white')
                               }
                             >
                               {cv.name}
@@ -870,7 +933,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                                       ? 'text-[#7C2D12]'
                                       : isEarth
                                         ? 'font-semibold text-[#FDBA74]'
-                                        : 'text-slate-300/85')
+                                        : isCosmicOrange
+                                          ? 'font-semibold text-[#FDE68A]'
+                                          : 'text-slate-300/85')
                               }
                             >
                               {cv.summaryVi}
@@ -889,7 +954,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                                     ? 'rounded-lg border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] px-2 py-1 text-[11px] font-semibold text-[#EA580C] hover:bg-[linear-gradient(135deg,#F97316,#EA580C)] hover:text-white hover:border-[#FDBA74]/75 shadow-[3px_3px_6px_#8d939a,-3px_-3px_6px_#dce4ee] transition-all shrink-0'
                                     : isEarth
                                       ? 'rounded-lg border border-[rgba(249,115,22,0.75)] bg-[#635E57] px-2 py-1 text-[11px] font-bold text-[#FDBA74] hover:bg-[linear-gradient(135deg,#F97316,#EA580C)] hover:text-white shadow-[5px_5px_10px_#383531,-4px_-4px_8px_#7e7870,0_0_8px_rgba(249,115,22,0.18)] transition-all shrink-0'
-                                      : 'rounded-lg border border-white/15 bg-white/5 hover:bg-rose-500/25 px-2 py-1 text-[11px] text-slate-300 hover:text-rose-100 transition-colors shrink-0'
+                                      : isCosmicOrange
+                                        ? 'rounded-lg border border-[rgba(254,215,170,0.45)] bg-[#A6471E] px-2 py-1 text-[11px] font-bold text-[#FDE68A] hover:bg-[#18181B] hover:text-[#FDBA74] shadow-[4px_4px_9px_#66250b,-3px_-3px_7px_#cf6233] transition-all shrink-0'
+                                        : 'rounded-lg border border-white/15 bg-white/5 hover:bg-rose-500/25 px-2 py-1 text-[11px] text-slate-300 hover:text-rose-100 transition-colors shrink-0'
                             }
                           >
                             Xóa
@@ -919,9 +986,13 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                                     ? isActive
                                       ? 'bg-[linear-gradient(135deg,#F97316,#EA580C)] text-white font-bold border border-[#FDBA74]/80 shadow-[7px_7px_14px_#383531,-4px_-4px_10px_#7e7870,0_0_12px_rgba(249,115,22,0.3)]'
                                       : 'bg-[#635E57] text-[#FFFBEB] font-bold border border-[rgba(249,115,22,0.75)] shadow-[5px_5px_10px_#383531,-4px_-4px_8px_#7e7870,0_0_8px_rgba(249,115,22,0.18)] hover:text-[#FDBA74]'
-                                    : isActive
-                                      ? 'bg-sky-400/30 text-sky-100 border border-sky-300/40'
-                                      : 'bg-white/10 hover:bg-white/20 text-white border border-white/15')
+                                    : isCosmicOrange
+                                      ? isActive
+                                        ? 'bg-[#18181B] text-[#FDBA74] font-bold border border-[rgba(254,215,170,0.5)] shadow-[6px_6px_14px_#66250b,-4px_-4px_10px_#cf6233]'
+                                        : 'bg-[#A6471E] text-[#FFFDF9] font-bold border border-[rgba(254,215,170,0.45)] shadow-[6px_6px_12px_#66250b,-4px_-4px_10px_#cf6233] hover:text-[#FDE68A]'
+                                      : isActive
+                                        ? 'bg-sky-400/30 text-sky-100 border border-sky-300/40'
+                                        : 'bg-white/10 hover:bg-white/20 text-white border border-white/15')
                           }
                         >
                           {isActive ? 'Đang chọn giọng này' : 'Sử dụng giọng này ngay'}
@@ -944,7 +1015,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                       ? 'rounded-[24px] border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] p-4 shadow-[7px_7px_14px_#8d939a,-7px_-7px_14px_#dce4ee] space-y-3.5'
                       : isEarth
                         ? 'rounded-[24px] border border-[rgba(249,115,22,0.75)] bg-[#635E57] p-4 shadow-[10px_10px_20px_#383531,-6px_-6px_14px_#7e7870,0_0_10px_rgba(249,115,22,0.18)] space-y-3.5'
-                        : 'rounded-[20px] border border-t-white/30 border-white/15 bg-white/[0.06] p-4 space-y-3.5'
+                        : isCosmicOrange
+                          ? 'rounded-[26px] border border-[rgba(254,215,170,0.45)] bg-[#A6471E] p-4 shadow-[9px_9px_18px_#66250b,-6px_-6px_14px_#cf6233] space-y-3.5'
+                          : 'rounded-[20px] border border-t-white/30 border-white/15 bg-white/[0.06] p-4 space-y-3.5'
               }
             >
               <div className="flex items-center justify-between gap-2">
@@ -959,7 +1032,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                           ? 'text-[#EA580C]'
                           : isEarth
                             ? 'text-[#FDBA74] font-extrabold'
-                            : 'text-sky-200/85')
+                            : isCosmicOrange
+                              ? 'text-[#FDE68A] font-extrabold'
+                              : 'text-sky-200/85')
                   }
                 >
                   Cài đặt sao chép & xử lý giọng
@@ -976,7 +1051,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                             ? 'text-[#EA580C]'
                             : isEarth
                               ? 'text-[#FFFBEB] font-bold'
-                              : 'text-emerald-300/90')
+                              : isCosmicOrange
+                                ? 'text-[#FFFDF9] font-bold'
+                                : 'text-emerald-300/90')
                     }
                   >
                     Fast Mode
@@ -994,7 +1071,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                         ? 'flex items-center justify-between gap-3 rounded-[14px] border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] px-3.5 py-3 shadow-[inset_4px_4px_8px_#8d939a,inset_-4px_-4px_8px_#dce4ee]'
                         : isEarth
                           ? 'flex items-center justify-between gap-3 rounded-[14px] border border-[rgba(249,115,22,0.75)] bg-[#4E4A44] px-3.5 py-3 shadow-[inset_5px_5px_10px_#383531,inset_-4px_-4px_9px_#7e7870,0_0_10px_rgba(249,115,22,0.18)]'
-                          : 'flex items-center justify-between gap-3 rounded-[14px] border border-white/12 bg-slate-950/45 px-3.5 py-3'
+                          : isCosmicOrange
+                            ? 'flex items-center justify-between gap-3 rounded-[14px] border border-[rgba(254,215,170,0.45)] bg-[#873512] px-3.5 py-3 shadow-[inset_5px_5px_10px_#66250b,inset_-4px_-4px_9px_#cf6233]'
+                            : 'flex items-center justify-between gap-3 rounded-[14px] border border-white/12 bg-slate-950/45 px-3.5 py-3'
                 }
               >
                 <div className="min-w-0">
@@ -1009,7 +1088,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                             ? 'text-[#EA580C]'
                             : isEarth
                               ? 'font-bold text-[#FFFBEB]'
-                              : 'text-white')
+                              : isCosmicOrange
+                                ? 'font-bold text-[#FFFDF9]'
+                                : 'text-white')
                     }
                   >
                     Tự động nhận diện cảm xúc
@@ -1025,7 +1106,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                             ? 'text-[#7C2D12]'
                             : isEarth
                               ? 'font-semibold text-[#FDBA74]'
-                              : 'text-slate-300/80')
+                              : isCosmicOrange
+                                ? 'font-semibold text-[#FDE68A]'
+                                : 'text-slate-300/80')
                     }
                   >
                     Phân tích cảm xúc theo ngữ pháp & dấu câu trước khi tạo âm thanh.
@@ -1059,10 +1142,15 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                               (autoEmotion
                                 ? 'bg-[linear-gradient(135deg,#F97316,#EA580C)] border-[#FDBA74]/80'
                                 : 'bg-[#383531] border-[rgba(249,115,22,0.65)]')
-                            : 'focus-visible:ring-sky-300/70 ' +
-                              (autoEmotion
-                                ? 'bg-sky-500 border-sky-300/60'
-                                : 'bg-slate-700/80 border-white/20'))
+                            : isCosmicOrange
+                              ? 'focus-visible:ring-[#FDBA74]/60 ' +
+                                (autoEmotion
+                                  ? 'bg-[#18181B] border-[rgba(254,215,170,0.5)]'
+                                  : 'bg-[#66250b] border-[rgba(254,215,170,0.45)]')
+                              : 'focus-visible:ring-sky-300/70 ' +
+                                (autoEmotion
+                                  ? 'bg-sky-500 border-sky-300/60'
+                                  : 'bg-slate-700/80 border-white/20'))
                   }
                 >
                   <span
@@ -1084,7 +1172,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                         ? 'flex items-center justify-between gap-3 rounded-[14px] border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] px-3.5 py-3 shadow-[inset_4px_4px_8px_#8d939a,inset_-4px_-4px_8px_#dce4ee]'
                         : isEarth
                           ? 'flex items-center justify-between gap-3 rounded-[14px] border border-[rgba(249,115,22,0.75)] bg-[#4E4A44] px-3.5 py-3 shadow-[inset_5px_5px_10px_#383531,inset_-4px_-4px_9px_#7e7870,0_0_10px_rgba(249,115,22,0.18)]'
-                          : 'flex items-center justify-between gap-3 rounded-[14px] border border-white/12 bg-slate-950/45 px-3.5 py-3'
+                          : isCosmicOrange
+                            ? 'flex items-center justify-between gap-3 rounded-[14px] border border-[rgba(254,215,170,0.45)] bg-[#873512] px-3.5 py-3 shadow-[inset_5px_5px_10px_#66250b,inset_-4px_-4px_9px_#cf6233]'
+                            : 'flex items-center justify-between gap-3 rounded-[14px] border border-white/12 bg-slate-950/45 px-3.5 py-3'
                 }
               >
                 <div className="min-w-0">
@@ -1099,7 +1189,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                             ? 'text-[#EA580C]'
                             : isEarth
                               ? 'font-bold text-[#FFFBEB]'
-                              : 'text-white')
+                              : isCosmicOrange
+                                ? 'font-bold text-[#FFFDF9]'
+                                : 'text-white')
                     }
                   >
                     Tự động đối thoại Nam - Nữ
@@ -1115,7 +1207,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                             ? 'text-[#7C2D12]'
                             : isEarth
                               ? 'font-semibold text-[#FDBA74]'
-                              : 'text-slate-300/80')
+                              : isCosmicOrange
+                                ? 'font-semibold text-[#FDE68A]'
+                                : 'text-slate-300/80')
                     }
                   >
                     Tách vai Nam, Nữ, Người dẫn chuyện và tự động đổi giọng theo nhân vật.
@@ -1149,10 +1243,15 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                               (autoDialogue
                                 ? 'bg-[linear-gradient(135deg,#F97316,#EA580C)] border-[#FDBA74]/80'
                                 : 'bg-[#383531] border-[rgba(249,115,22,0.65)]')
-                            : 'focus-visible:ring-sky-300/70 ' +
-                              (autoDialogue
-                                ? 'bg-sky-500 border-sky-300/60'
-                                : 'bg-slate-700/80 border-white/20'))
+                            : isCosmicOrange
+                              ? 'focus-visible:ring-[#FDBA74]/60 ' +
+                                (autoDialogue
+                                  ? 'bg-[#18181B] border-[rgba(254,215,170,0.5)]'
+                                  : 'bg-[#66250b] border-[rgba(254,215,170,0.45)]')
+                              : 'focus-visible:ring-sky-300/70 ' +
+                                (autoDialogue
+                                  ? 'bg-sky-500 border-sky-300/60'
+                                  : 'bg-slate-700/80 border-white/20'))
                   }
                 >
                   <span
@@ -1176,7 +1275,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                       ? 'rounded-[24px] border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] p-4 shadow-[7px_7px_14px_#8d939a,-7px_-7px_14px_#dce4ee] space-y-3'
                       : isEarth
                         ? 'rounded-[24px] border border-[rgba(249,115,22,0.75)] bg-[#635E57] p-4 shadow-[10px_10px_20px_#383531,-6px_-6px_14px_#7e7870,0_0_10px_rgba(249,115,22,0.18)] space-y-3'
-                        : 'rounded-[20px] border border-t-white/30 border-white/15 bg-white/[0.06] p-4 space-y-3'
+                        : isCosmicOrange
+                          ? 'rounded-[26px] border border-[rgba(254,215,170,0.45)] bg-[#A6471E] p-4 shadow-[9px_9px_18px_#66250b,-6px_-6px_14px_#cf6233] space-y-3'
+                          : 'rounded-[20px] border border-t-white/30 border-white/15 bg-white/[0.06] p-4 space-y-3'
               }
             >
               <div className="flex items-center justify-between gap-2">
@@ -1191,7 +1292,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                           ? 'text-[#EA580C]'
                           : isEarth
                             ? 'text-[#FDBA74] font-extrabold'
-                            : 'text-sky-200/85')
+                            : isCosmicOrange
+                              ? 'text-[#FFFDF9] font-extrabold'
+                              : 'text-sky-200/85')
                   }
                 >
                   Chọn giao diện
@@ -1207,7 +1310,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                           ? 'text-[#7C2D12]'
                           : isEarth
                             ? 'font-semibold text-[#FFFBEB]'
-                            : 'text-slate-300/75')
+                            : isCosmicOrange
+                              ? 'font-semibold text-[#FDE68A]'
+                              : 'text-slate-300/75')
                   }
                 >
                   Tự động lưu
@@ -1230,9 +1335,11 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                           ? 'border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] shadow-[5px_5px_10px_#8d939a,-5px_-5px_10px_#dce4ee] hover:bg-[#EA580C]/10'
                           : isEarth
                             ? 'border-[rgba(249,115,22,0.75)] bg-[#635E57] shadow-[7px_7px_14px_#383531,-5px_-5px_11px_#7e7870,0_0_10px_rgba(249,115,22,0.18)] hover:border-[#F97316]'
-                            : theme === 'dark'
-                              ? 'border-emerald-400/50 bg-sky-500/15 shadow-[0_6px_20px_rgba(56,189,248,0.18)]'
-                              : 'border-white/15 bg-slate-950/45 hover:bg-white/[0.08]')
+                            : isCosmicOrange
+                              ? 'border-[rgba(254,215,170,0.45)] bg-[#A6471E] shadow-[6px_6px_12px_#66250b,-4px_-4px_10px_#cf6233] hover:border-[#FED7AA]'
+                              : theme === 'dark'
+                                ? 'border-emerald-400/50 bg-sky-500/15 shadow-[0_6px_20px_rgba(56,189,248,0.18)]'
+                                : 'border-white/15 bg-slate-950/45 hover:bg-white/[0.08]')
                   }
                 >
                   <div className="flex items-center gap-3 min-w-0">
@@ -1254,7 +1361,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                                 ? 'text-[#EA580C]'
                                 : isEarth
                                   ? 'font-bold text-[#FFFBEB]'
-                                  : 'text-white')
+                                  : isCosmicOrange
+                                    ? 'font-bold text-[#FFFDF9]'
+                                    : 'text-white')
                         }
                       >
                         Tối hiện đại (Mặc định)
@@ -1270,7 +1379,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                                 ? 'text-[#7C2D12]'
                                 : isEarth
                                   ? 'font-semibold text-[#FDBA74]'
-                                  : 'text-slate-300/80')
+                                  : isCosmicOrange
+                                    ? 'font-semibold text-[#FDE68A]'
+                                    : 'text-slate-300/80')
                         }
                       >
                         Giao diện gốc · Kính mờ tối
@@ -1304,9 +1415,11 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                           ? 'border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] shadow-[5px_5px_10px_#8d939a,-5px_-5px_10px_#dce4ee] hover:bg-[#EA580C]/10'
                           : isEarth
                             ? 'border-[rgba(249,115,22,0.75)] bg-[#635E57] shadow-[7px_7px_14px_#383531,-5px_-5px_11px_#7e7870,0_0_10px_rgba(249,115,22,0.18)] hover:border-[#F97316]'
-                            : theme === 'light-neu'
-                              ? 'border-emerald-400/50 bg-sky-500/15'
-                              : 'border-white/15 bg-slate-950/45 hover:bg-white/[0.08]')
+                            : isCosmicOrange
+                              ? 'border-[rgba(254,215,170,0.45)] bg-[#A6471E] shadow-[6px_6px_12px_#66250b,-4px_-4px_10px_#cf6233] hover:border-[#FED7AA]'
+                              : theme === 'light-neu'
+                                ? 'border-emerald-400/50 bg-sky-500/15'
+                                : 'border-white/15 bg-slate-950/45 hover:bg-white/[0.08]')
                   }
                 >
                   <div className="flex items-center gap-3 min-w-0">
@@ -1328,7 +1441,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                                 ? 'text-[#EA580C]'
                                 : isEarth
                                   ? 'font-bold text-[#FFFBEB]'
-                                  : 'text-white')
+                                  : isCosmicOrange
+                                    ? 'font-bold text-[#FFFDF9]'
+                                    : 'text-white')
                         }
                       >
                         Sáng nổi khối (Light Neumorphism)
@@ -1344,7 +1459,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                                 ? 'text-[#7C2D12]'
                                 : isEarth
                                   ? 'font-semibold text-[#FDBA74]'
-                                  : 'text-slate-300/80')
+                                  : isCosmicOrange
+                                    ? 'font-semibold text-[#FDE68A]'
+                                    : 'text-slate-300/80')
                         }
                       >
                         Soft UI · Nền dịu mắt
@@ -1376,7 +1493,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                           ? 'border-[#EA580C] bg-[#B0B7C0] shadow-[inset_4px_4px_8px_#8d939a,inset_-4px_-4px_8px_#dce4ee]'
                           : isEarth
                             ? 'border-[rgba(249,115,22,0.75)] bg-[#635E57] shadow-[7px_7px_14px_#383531,-5px_-5px_11px_#7e7870,0_0_10px_rgba(249,115,22,0.18)] hover:border-[#F97316]'
-                            : 'border-[rgba(234,88,12,0.45)] bg-slate-950/45 hover:bg-white/[0.08]')
+                            : isCosmicOrange
+                              ? 'border-[rgba(254,215,170,0.45)] bg-[#A6471E] shadow-[6px_6px_12px_#66250b,-4px_-4px_10px_#cf6233] hover:border-[#FED7AA]'
+                              : 'border-[rgba(234,88,12,0.45)] bg-slate-950/45 hover:bg-white/[0.08]')
                   }
                 >
                   <div className="flex items-center gap-3 min-w-0">
@@ -1398,7 +1517,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                                 ? 'text-[#EA580C]'
                                 : isEarth
                                   ? 'font-bold text-[#FFFBEB]'
-                                  : 'text-white')
+                                  : isCosmicOrange
+                                    ? 'font-bold text-[#FFFDF9]'
+                                    : 'text-white')
                         }
                       >
                         Xám xi măng viền cam
@@ -1414,7 +1535,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                                 ? 'text-[#7C2D12]'
                                 : isEarth
                                   ? 'font-semibold text-[#FDBA74]'
-                                  : 'text-slate-300/80')
+                                  : isCosmicOrange
+                                    ? 'font-semibold text-[#FDE68A]'
+                                    : 'text-slate-300/80')
                         }
                       >
                         Cement Grey · Viền & chữ cam
@@ -1446,7 +1569,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                           ? 'border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] shadow-[5px_5px_10px_#8d939a,-5px_-5px_10px_#dce4ee] hover:bg-[#EA580C]/10'
                           : isEarth
                             ? 'border-[rgba(249,115,22,0.75)] bg-[#635E57] shadow-[7px_7px_14px_#383531,-5px_-5px_11px_#7e7870,0_0_10px_rgba(249,115,22,0.18)] hover:border-[#F97316]'
-                            : 'border-[rgba(249,115,22,0.45)] bg-slate-950/45 hover:bg-white/[0.08]')
+                            : isCosmicOrange
+                              ? 'border-[rgba(254,215,170,0.45)] bg-[#A6471E] shadow-[6px_6px_12px_#66250b,-4px_-4px_10px_#cf6233] hover:border-[#FED7AA]'
+                              : 'border-[rgba(249,115,22,0.45)] bg-slate-950/45 hover:bg-white/[0.08]')
                   }
                 >
                   <div className="flex items-center gap-3 min-w-0">
@@ -1468,7 +1593,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                                 ? 'text-[#EA580C]'
                                 : isEarth
                                   ? 'font-bold text-[#FFFBEB]'
-                                  : 'text-white')
+                                  : isCosmicOrange
+                                    ? 'font-bold text-[#FFFDF9]'
+                                    : 'text-white')
                         }
                       >
                         Xanh Navy viền cam
@@ -1484,7 +1611,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                                 ? 'text-[#7C2D12]'
                                 : isEarth
                                   ? 'font-semibold text-[#FDBA74]'
-                                  : 'text-slate-300/80')
+                                  : isCosmicOrange
+                                    ? 'font-semibold text-[#FDE68A]'
+                                    : 'text-slate-300/80')
                         }
                       >
                         Navy Neumorphism · Viền chỉ cam
@@ -1516,7 +1645,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                           ? 'border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] shadow-[5px_5px_10px_#8d939a,-5px_-5px_10px_#dce4ee] hover:bg-[#EA580C]/10'
                           : isEarth
                             ? 'border-[#F97316] bg-[#4E4A44] shadow-[inset_5px_5px_10px_#383531,inset_-4px_-4px_9px_#7e7870,0_0_12px_rgba(249,115,22,0.28)]'
-                            : 'border-[rgba(249,115,22,0.45)] bg-slate-950/45 hover:bg-white/[0.08]')
+                            : isCosmicOrange
+                              ? 'border-[rgba(254,215,170,0.45)] bg-[#A6471E] shadow-[6px_6px_12px_#66250b,-4px_-4px_10px_#cf6233] hover:border-[#FED7AA]'
+                              : 'border-[rgba(249,115,22,0.45)] bg-slate-950/45 hover:bg-white/[0.08]')
                   }
                 >
                   <div className="flex items-center gap-3 min-w-0">
@@ -1538,7 +1669,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                                 ? 'text-[#EA580C]'
                                 : isEarth
                                   ? 'font-bold text-[#FFFBEB]'
-                                  : 'text-white')
+                                  : isCosmicOrange
+                                    ? 'font-bold text-[#FFFDF9]'
+                                    : 'text-white')
                         }
                       >
                         Xám đất nổi khối viền cam
@@ -1554,7 +1687,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                                 ? 'text-[#7C2D12]'
                                 : isEarth
                                   ? 'font-semibold text-[#FDBA74]'
-                                  : 'text-slate-300/80')
+                                  : isCosmicOrange
+                                    ? 'font-semibold text-[#FDE68A]'
+                                    : 'text-slate-300/80')
                         }
                       >
                         Earth Grey · Nổi khối cao viền cam
@@ -1565,6 +1700,82 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                     <span
                       aria-hidden="true"
                       className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(135deg,#F97316,#EA580C)] text-xs font-bold text-white shadow-[0_0_10px_rgba(249,115,22,0.45)]"
+                    >
+                      ✓
+                    </span>
+                  )}
+                </button>
+
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={theme === 'cosmic-orange-neumorphism'}
+                  onClick={() => onChangeTheme('cosmic-orange-neumorphism')}
+                  className={
+                    'w-full flex items-center justify-between gap-3 rounded-[16px] border px-3.5 py-3 text-left transition-all ' +
+                    (isNeu
+                      ? 'border-white/60 bg-[#E6ECF5] shadow-[5px_5px_10px_#c8d0e0,-5px_-5px_10px_#ffffff] hover:shadow-[3px_3px_6px_#c8d0e0,-3px_-3px_6px_#ffffff]'
+                      : isNavyOrange
+                        ? 'border-[rgba(249,115,22,0.65)] bg-[#162447] shadow-[5px_5px_10px_#091022,-4px_-4px_9px_#1f3363,0_0_10px_rgba(249,115,22,0.12)] hover:border-[#F97316]'
+                        : isCement
+                          ? 'border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] shadow-[5px_5px_10px_#8d939a,-5px_-5px_10px_#dce4ee] hover:bg-[#EA580C]/10'
+                          : isEarth
+                            ? 'border-[rgba(249,115,22,0.75)] bg-[#635E57] shadow-[7px_7px_14px_#383531,-5px_-5px_11px_#7e7870,0_0_10px_rgba(249,115,22,0.18)] hover:border-[#F97316]'
+                            : isCosmicOrange
+                              ? 'border-[#FED7AA] bg-[#873512] shadow-[inset_5px_5px_10px_#66250b,inset_-4px_-4px_9px_#cf6233]'
+                              : 'border-[rgba(254,215,170,0.45)] bg-slate-950/45 hover:bg-white/[0.08]')
+                  }
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <span
+                      aria-hidden="true"
+                      className="h-9 w-9 shrink-0 rounded-[10px] border border-[rgba(254,215,170,0.65)] bg-[#8F3814] [background-image:linear-gradient(145deg,#B85226,#8F3814)] flex items-center justify-center shadow-[4px_4px_8px_#66250b,-3px_-3px_7px_#cf6233]"
+                    >
+                      <span className="h-3.5 w-3.5 rounded-full bg-[#18181B] ring-2 ring-[#FDBA74]/80" />
+                    </span>
+                    <div className="min-w-0">
+                      <div
+                        className={
+                          'text-xs sm:text-sm font-semibold truncate ' +
+                          (isNeu
+                            ? 'text-[#1E293B]'
+                            : isNavyOrange
+                              ? 'text-[#F8FAFC]'
+                              : isCement
+                                ? 'text-[#EA580C]'
+                                : isEarth
+                                  ? 'font-bold text-[#FFFBEB]'
+                                  : isCosmicOrange
+                                    ? 'font-bold text-[#FFFDF9]'
+                                    : 'text-white')
+                        }
+                      >
+                        Cam vũ trụ nổi khối
+                      </div>
+                      <div
+                        className={
+                          'text-[11px] truncate ' +
+                          (isNeu
+                            ? 'text-[#64748B]'
+                            : isNavyOrange
+                              ? 'text-[#CBD5E1]'
+                              : isCement
+                                ? 'text-[#7C2D12]'
+                                : isEarth
+                                  ? 'font-semibold text-[#FDBA74]'
+                                  : isCosmicOrange
+                                    ? 'font-semibold text-[#FDE68A]'
+                                    : 'text-slate-300/80')
+                        }
+                      >
+                        Cosmic Orange · Kính nhám & Titan đen
+                      </div>
+                    </div>
+                  </div>
+                  {theme === 'cosmic-orange-neumorphism' && (
+                    <span
+                      aria-hidden="true"
+                      className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#18181B] border border-[rgba(254,215,170,0.55)] text-xs font-bold text-[#FDBA74] shadow-[3px_3px_7px_#66250b,-2px_-2px_5px_#cf6233]"
                     >
                       ✓
                     </span>
@@ -1585,7 +1796,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                       ? 'rounded-[24px] border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] p-4 shadow-[7px_7px_14px_#8d939a,-7px_-7px_14px_#dce4ee] space-y-3'
                       : isEarth
                         ? 'rounded-[24px] border border-[rgba(249,115,22,0.75)] bg-[#635E57] p-4 shadow-[10px_10px_20px_#383531,-6px_-6px_14px_#7e7870,0_0_10px_rgba(249,115,22,0.18)] space-y-3'
-                        : 'rounded-[20px] border border-t-white/30 border-white/15 bg-white/[0.06] p-4 space-y-3'
+                        : isCosmicOrange
+                          ? 'rounded-[26px] border border-[rgba(254,215,170,0.45)] bg-[#A6471E] p-4 shadow-[9px_9px_18px_#66250b,-6px_-6px_14px_#cf6233] space-y-3'
+                          : 'rounded-[20px] border border-t-white/30 border-white/15 bg-white/[0.06] p-4 space-y-3'
               }
             >
               <div>
@@ -1600,7 +1813,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                           ? 'text-[#EA580C]'
                           : isEarth
                             ? 'font-extrabold text-[#FFFBEB]'
-                            : 'text-white')
+                            : isCosmicOrange
+                              ? 'font-extrabold text-[#FFFDF9]'
+                              : 'text-white')
                   }
                 >
                   Quản lý Gemini API Key
@@ -1616,7 +1831,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                           ? 'text-[#7C2D12]'
                           : isEarth
                             ? 'font-semibold text-[#FDBA74]'
-                            : 'text-slate-300/85')
+                            : isCosmicOrange
+                              ? 'font-semibold text-[#FDE68A]'
+                              : 'text-slate-300/85')
                   }
                 >
                   Ứng dụng gọi trực tiếp Gemini API trên thiết bị (không cần máy chủ trung gian). Dán 1 hoặc nhiều key (mỗi key 1 dòng — hỗ trợ thoải mái 10–20 key), hệ thống sẽ tự động xoay vòng khi có key hết lượt.
@@ -1639,7 +1856,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                         ? 'w-full rounded-[14px] border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] px-3 py-2.5 text-xs font-mono text-[#7C2D12] placeholder:text-[#9A3412]/75 shadow-[inset_4px_4px_8px_#8d939a,inset_-4px_-4px_8px_#dce4ee] focus:outline-none focus:ring-2 focus:ring-[#EA580C]/45 resize-y'
                         : isEarth
                           ? 'w-full rounded-[14px] border border-[rgba(249,115,22,0.75)] bg-[#4E4A44] px-3 py-2.5 text-xs font-mono font-semibold text-[#FFFBEB] placeholder:text-[#FDBA74]/75 shadow-[inset_5px_5px_10px_#383531,inset_-4px_-4px_9px_#7e7870,0_0_10px_rgba(249,115,22,0.18)] focus:outline-none focus:border-[#F97316] focus:ring-2 focus:ring-[#F97316]/45 resize-y'
-                          : 'w-full rounded-[14px] border border-white/25 bg-slate-950/60 px-3 py-2.5 text-xs font-mono text-white placeholder:text-slate-400/80 focus:outline-none focus:ring-2 focus:ring-sky-300/60 resize-y'
+                          : isCosmicOrange
+                            ? 'w-full rounded-[14px] border border-[rgba(254,215,170,0.45)] bg-[#873512] px-3 py-2.5 text-xs font-mono font-semibold text-[#FFFDF9] placeholder:text-[#FDE68A]/70 shadow-[inset_5px_5px_10px_#66250b,inset_-4px_-4px_9px_#cf6233] focus:outline-none focus:border-[#FED7AA]/80 focus:ring-2 focus:ring-[#FDBA74]/45 resize-y'
+                            : 'w-full rounded-[14px] border border-white/25 bg-slate-950/60 px-3 py-2.5 text-xs font-mono text-white placeholder:text-slate-400/80 focus:outline-none focus:ring-2 focus:ring-sky-300/60 resize-y'
                 }
               />
 
@@ -1682,7 +1901,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                           ? 'flex-1 rounded-full bg-[linear-gradient(135deg,#F97316,#EA580C)] hover:brightness-110 border border-[#FDBA74]/75 px-4 py-2.5 text-xs font-semibold text-white shadow-[5px_5px_12px_#8d939a,-4px_-4px_10px_#dce4ee] transition-all'
                           : isEarth
                             ? 'flex-1 rounded-full bg-[linear-gradient(135deg,#F97316,#EA580C)] hover:brightness-110 border border-[#FDBA74]/80 px-4 py-2.5 text-xs font-bold text-white shadow-[8px_8px_16px_#383531,-4px_-4px_10px_#7e7870,0_0_12px_rgba(249,115,22,0.3)] transition-all'
-                            : 'flex-1 rounded-full bg-gradient-to-b from-sky-400/90 to-indigo-600/90 hover:from-sky-300 hover:to-indigo-500 border border-t-white/50 border-white/20 px-4 py-2.5 text-xs font-semibold text-white shadow-md transition-all'
+                            : isCosmicOrange
+                              ? 'flex-1 rounded-full bg-[#18181B] hover:bg-[#27272A] border border-[rgba(254,215,170,0.5)] px-4 py-2.5 text-xs font-bold text-[#FDBA74] shadow-[6px_6px_14px_#66250b,-4px_-4px_10px_#cf6233] transition-all'
+                              : 'flex-1 rounded-full bg-gradient-to-b from-sky-400/90 to-indigo-600/90 hover:from-sky-300 hover:to-indigo-500 border border-t-white/50 border-white/20 px-4 py-2.5 text-xs font-semibold text-white shadow-md transition-all'
                   }
                 >
                   Lưu danh sách Key
@@ -1702,7 +1923,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                             ? 'border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] font-semibold text-[#EA580C] shadow-[inset_3px_3px_6px_#8d939a,inset_-3px_-3px_6px_#dce4ee]'
                             : isEarth
                               ? 'border-[rgba(249,115,22,0.75)] bg-[#4E4A44] font-bold text-[#FFFBEB] shadow-[inset_5px_5px_10px_#383531,inset_-4px_-4px_9px_#7e7870,0_0_10px_rgba(249,115,22,0.18)]'
-                              : 'border-emerald-400/35 bg-emerald-500/20 text-emerald-100'
+                              : isCosmicOrange
+                                ? 'border-[rgba(254,215,170,0.45)] bg-[#873512] font-bold text-[#FFFDF9] shadow-[inset_5px_5px_10px_#66250b,inset_-4px_-4px_9px_#cf6233]'
+                                : 'border-emerald-400/35 bg-emerald-500/20 text-emerald-100'
                       : isNeu
                         ? 'border-red-200 bg-red-50 text-red-700'
                         : isNavyOrange
@@ -1711,7 +1934,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                             ? 'border-[rgba(234,88,12,0.85)] bg-[#B0B7C0] font-semibold text-[#7C2D12] shadow-[inset_3px_3px_6px_#8d939a,inset_-3px_-3px_6px_#dce4ee]'
                             : isEarth
                               ? 'border-[rgba(249,115,22,0.85)] bg-[#4E4A44] font-bold text-[#FDBA74] shadow-[inset_5px_5px_10px_#383531,inset_-4px_-4px_9px_#7e7870,0_0_10px_rgba(249,115,22,0.18)]'
-                              : 'border-red-400/35 bg-red-500/20 text-red-100')
+                              : isCosmicOrange
+                                ? 'border-[rgba(254,215,170,0.6)] bg-[#873512] font-bold text-[#FDE68A] shadow-[inset_5px_5px_10px_#66250b,inset_-4px_-4px_9px_#cf6233]'
+                                : 'border-red-400/35 bg-red-500/20 text-red-100')
                   }
                 >
                   {keyNotice.text}
@@ -1729,7 +1954,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                       ? 'rounded-[24px] border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] p-4 shadow-[7px_7px_14px_#8d939a,-7px_-7px_14px_#dce4ee] space-y-3'
                       : isEarth
                         ? 'rounded-[24px] border border-[rgba(249,115,22,0.75)] bg-[#635E57] p-4 shadow-[10px_10px_20px_#383531,-6px_-6px_14px_#7e7870,0_0_10px_rgba(249,115,22,0.18)] space-y-3'
-                        : 'rounded-[20px] border border-t-white/30 border-white/15 bg-white/[0.06] p-4 space-y-3'
+                        : isCosmicOrange
+                          ? 'rounded-[26px] border border-[rgba(254,215,170,0.45)] bg-[#A6471E] p-4 shadow-[9px_9px_18px_#66250b,-6px_-6px_14px_#cf6233] space-y-3'
+                          : 'rounded-[20px] border border-t-white/30 border-white/15 bg-white/[0.06] p-4 space-y-3'
               }
             >
               <div className="flex items-center justify-between gap-2">
@@ -1744,7 +1971,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                           ? 'text-[#EA580C]'
                           : isEarth
                             ? 'text-[#FDBA74] font-extrabold'
-                            : 'text-sky-200')
+                            : isCosmicOrange
+                              ? 'text-[#FFFDF9] font-extrabold'
+                              : 'text-sky-200')
                   }
                 >
                   Danh sách API Key đã lưu ({apiKeysList.length})
@@ -1766,7 +1995,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                             ? 'rounded-[10px] border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] px-2.5 py-1 text-[11px] font-semibold text-[#EA580C] shadow-[3px_3px_6px_#8d939a,-3px_-3px_6px_#dce4ee] hover:bg-[linear-gradient(135deg,#F97316,#EA580C)] hover:text-white hover:border-[#FDBA74]/75 transition-all'
                             : isEarth
                               ? 'rounded-[10px] border border-[rgba(249,115,22,0.75)] bg-[#635E57] px-2.5 py-1 text-[11px] font-bold text-[#FDBA74] shadow-[5px_5px_10px_#383531,-4px_-4px_8px_#7e7870,0_0_8px_rgba(249,115,22,0.18)] hover:bg-[linear-gradient(135deg,#F97316,#EA580C)] hover:text-white transition-all'
-                              : 'rounded-[10px] border border-red-400/35 bg-red-500/15 hover:bg-red-500/25 px-2.5 py-1 text-[11px] font-semibold text-red-200 transition-colors'
+                              : isCosmicOrange
+                                ? 'rounded-[10px] border border-[rgba(254,215,170,0.45)] bg-[#A6471E] px-2.5 py-1 text-[11px] font-bold text-[#FFFDF9] shadow-[4px_4px_9px_#66250b,-3px_-3px_7px_#cf6233] hover:bg-[#18181B] hover:text-[#FDBA74] transition-all'
+                                : 'rounded-[10px] border border-red-400/35 bg-red-500/15 hover:bg-red-500/25 px-2.5 py-1 text-[11px] font-semibold text-red-200 transition-colors'
                     }
                   >
                     Xóa tất cả
@@ -1786,7 +2017,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                           ? 'text-[#7C2D12]'
                           : isEarth
                             ? 'font-semibold text-[#FDBA74]'
-                            : 'text-slate-300/75')
+                            : isCosmicOrange
+                              ? 'font-semibold text-[#FDE68A]'
+                              : 'text-slate-300/75')
                   }
                 >
                   Chưa có API Key nào được lưu trên thiết bị. Hãy dán key ở ô phía trên rồi nhấn{' '}
@@ -1801,7 +2034,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                             ? 'text-[#EA580C]'
                             : isEarth
                               ? 'font-bold text-[#FFFBEB]'
-                              : 'text-sky-200')
+                              : isCosmicOrange
+                                ? 'font-bold text-[#FFFDF9]'
+                                : 'text-sky-200')
                     }
                   >
                     Lưu danh sách Key
@@ -1830,7 +2065,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                             ? 'border-[#FDBA74]/75 bg-[linear-gradient(135deg,#F97316,#EA580C)] text-white'
                             : isEarth
                               ? 'border-[#FDBA74]/80 bg-[linear-gradient(135deg,#F97316,#EA580C)] text-white font-bold'
-                              : 'border-emerald-400/45 bg-emerald-500/20 text-emerald-200'
+                              : isCosmicOrange
+                                ? 'border-[rgba(254,215,170,0.5)] bg-[#18181B] text-[#FDBA74] font-bold'
+                                : 'border-emerald-400/45 bg-emerald-500/20 text-emerald-200'
                       : isExhausted
                         ? isNeu
                           ? 'border-amber-200 bg-amber-50 text-amber-700'
@@ -1840,7 +2077,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                               ? 'border-[rgba(234,88,12,0.75)] bg-[#B0B7C0] text-[#7C2D12]'
                               : isEarth
                                 ? 'border-[rgba(249,115,22,0.75)] bg-[#4E4A44] text-[#FDBA74] font-bold'
-                                : 'border-amber-400/45 bg-amber-500/20 text-amber-200'
+                                : isCosmicOrange
+                                  ? 'border-[rgba(254,215,170,0.5)] bg-[#873512] text-[#FDE68A] font-bold'
+                                  : 'border-amber-400/45 bg-amber-500/20 text-amber-200'
                         : isNeu
                           ? 'border-[#2456D3]/25 bg-[#2456D3]/10 text-[#2456D3]'
                           : isNavyOrange
@@ -1849,7 +2088,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                               ? 'border-[rgba(234,88,12,0.6)] bg-[#B0B7C0] text-[#EA580C]'
                               : isEarth
                                 ? 'border-[rgba(249,115,22,0.75)] bg-[#635E57] text-[#FFFBEB] font-bold'
-                                : 'border-sky-300/30 bg-sky-500/15 text-sky-200';
+                                : isCosmicOrange
+                                  ? 'border-[rgba(254,215,170,0.45)] bg-[#A6471E] text-[#FFFDF9] font-bold'
+                                  : 'border-sky-300/30 bg-sky-500/15 text-sky-200';
 
                     return (
                       <li
@@ -1872,9 +2113,13 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                                   ? isActive
                                     ? 'border-[#F97316] bg-[#635E57] shadow-[7px_7px_14px_#383531,-5px_-5px_11px_#7e7870,0_0_12px_rgba(249,115,22,0.24)]'
                                     : 'border-[rgba(249,115,22,0.75)] bg-[#4E4A44] shadow-[inset_5px_5px_10px_#383531,inset_-4px_-4px_9px_#7e7870,0_0_10px_rgba(249,115,22,0.18)]'
-                                  : isActive
-                                    ? 'border-emerald-300/40 bg-emerald-500/10'
-                                    : 'border-white/15 bg-slate-950/45')
+                                  : isCosmicOrange
+                                    ? isActive
+                                      ? 'border-[#FED7AA] bg-[#A6471E] shadow-[6px_6px_12px_#66250b,-4px_-4px_10px_#cf6233]'
+                                      : 'border-[rgba(254,215,170,0.45)] bg-[#873512] shadow-[inset_5px_5px_10px_#66250b,inset_-4px_-4px_9px_#cf6233]'
+                                    : isActive
+                                      ? 'border-emerald-300/40 bg-emerald-500/10'
+                                      : 'border-white/15 bg-slate-950/45')
                         }
                       >
                         <div className="min-w-0 space-y-1">
@@ -1890,7 +2135,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                                       ? 'text-[#7C2D12]'
                                       : isEarth
                                         ? 'font-bold text-[#FDBA74]'
-                                        : 'text-slate-400')
+                                        : isCosmicOrange
+                                          ? 'font-bold text-[#FDE68A]'
+                                          : 'text-slate-400')
                               }
                             >
                               #{idx + 1}
@@ -1906,7 +2153,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                                       ? 'text-[#EA580C]'
                                       : isEarth
                                         ? 'font-bold text-[#FFFBEB]'
-                                        : 'text-white')
+                                        : isCosmicOrange
+                                          ? 'font-bold text-[#FFFDF9]'
+                                          : 'text-white')
                               }
                             >
                               {item.maskedKey}
@@ -1939,7 +2188,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                                       ? 'rounded-[10px] border border-[#FDBA74]/75 bg-[linear-gradient(135deg,#F97316,#EA580C)] hover:brightness-110 px-2.5 py-1 text-[11px] font-semibold text-white transition-all whitespace-nowrap shadow-[3px_3px_6px_#8d939a,-2px_-2px_5px_#dce4ee]'
                                       : isEarth
                                         ? 'rounded-[10px] border border-[#FDBA74]/80 bg-[linear-gradient(135deg,#F97316,#EA580C)] hover:brightness-110 px-2.5 py-1 text-[11px] font-bold text-white transition-all whitespace-nowrap shadow-[5px_5px_10px_#383531,-3px_-3px_7px_#7e7870,0_0_8px_rgba(249,115,22,0.25)]'
-                                        : 'rounded-[10px] border border-sky-300/35 bg-sky-500/20 hover:bg-sky-500/35 px-2.5 py-1 text-[11px] font-semibold text-sky-100 transition-colors whitespace-nowrap'
+                                        : isCosmicOrange
+                                          ? 'rounded-[10px] border border-[rgba(254,215,170,0.5)] bg-[#18181B] hover:bg-[#27272A] px-2.5 py-1 text-[11px] font-bold text-[#FDBA74] transition-all whitespace-nowrap shadow-[4px_4px_9px_#66250b,-3px_-3px_7px_#cf6233]'
+                                          : 'rounded-[10px] border border-sky-300/35 bg-sky-500/20 hover:bg-sky-500/35 px-2.5 py-1 text-[11px] font-semibold text-sky-100 transition-colors whitespace-nowrap'
                               }
                             >
                               {isExhausted ? 'Thử lại' : 'Dùng key'}
@@ -1961,7 +2212,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                                     ? 'rounded-[10px] border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] hover:bg-[linear-gradient(135deg,#F97316,#EA580C)] hover:text-white hover:border-[#FDBA74]/75 px-2.5 py-1 text-[11px] font-semibold text-[#EA580C] shadow-[3px_3px_6px_#8d939a,-3px_-3px_6px_#dce4ee] transition-all'
                                     : isEarth
                                       ? 'rounded-[10px] border border-[rgba(249,115,22,0.75)] bg-[#635E57] hover:bg-[linear-gradient(135deg,#F97316,#EA580C)] hover:text-white px-2.5 py-1 text-[11px] font-bold text-[#FDBA74] shadow-[5px_5px_10px_#383531,-4px_-4px_8px_#7e7870,0_0_8px_rgba(249,115,22,0.18)] transition-all'
-                                      : 'rounded-[10px] border border-white/15 bg-white/[0.08] hover:bg-red-500/25 hover:border-red-400/40 px-2.5 py-1 text-[11px] font-medium text-slate-200 hover:text-red-100 transition-colors'
+                                      : isCosmicOrange
+                                        ? 'rounded-[10px] border border-[rgba(254,215,170,0.45)] bg-[#A6471E] hover:bg-[#18181B] hover:text-[#FDBA74] px-2.5 py-1 text-[11px] font-bold text-[#FFFDF9] shadow-[4px_4px_9px_#66250b,-3px_-3px_7px_#cf6233] transition-all'
+                                        : 'rounded-[10px] border border-white/15 bg-white/[0.08] hover:bg-red-500/25 hover:border-red-400/40 px-2.5 py-1 text-[11px] font-medium text-slate-200 hover:text-red-100 transition-colors'
                             }
                           >
                             Xóa
@@ -1987,7 +2240,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                   ? 'border-[rgba(234,88,12,0.35)] text-[#7C2D12]'
                   : isEarth
                     ? 'border-[rgba(249,115,22,0.4)] font-semibold text-[#FDBA74]'
-                    : 'border-white/12 text-slate-400')
+                    : isCosmicOrange
+                      ? 'border-[rgba(254,215,170,0.28)] font-semibold text-[#FDE68A]'
+                      : 'border-white/12 text-slate-400')
           }
         >
           <div className="flex items-center justify-between gap-2">
@@ -2003,7 +2258,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                         ? 'text-[#EA580C]'
                         : isEarth
                           ? 'font-extrabold text-[#FFFBEB]'
-                          : 'text-slate-200'
+                          : isCosmicOrange
+                            ? 'font-extrabold text-[#FFFDF9]'
+                            : 'text-slate-200'
                 }
               >
                 v{APP_VERSION}
@@ -2025,7 +2282,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                         ? 'border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] text-[#EA580C] shadow-[4px_4px_8px_#8d939a,-4px_-4px_8px_#dce4ee] hover:bg-[#EA580C]/10 active:shadow-[inset_2px_2px_4px_#8d939a,inset_-2px_-2px_4px_#dce4ee]'
                         : isEarth
                           ? 'border-[rgba(249,115,22,0.75)] bg-[#635E57] font-bold text-[#FFFBEB] shadow-[5px_5px_10px_#383531,-4px_-4px_8px_#7e7870,0_0_8px_rgba(249,115,22,0.18)] hover:text-[#FDBA74]'
-                          : 'border-sky-300/35 bg-sky-500/15 hover:bg-sky-500/25 text-sky-100')
+                          : isCosmicOrange
+                            ? 'border-[rgba(254,215,170,0.45)] bg-[#A6471E] font-bold text-[#FFFDF9] shadow-[5px_5px_10px_#66250b,-3px_-3px_8px_#cf6233] hover:text-[#FDE68A]'
+                            : 'border-sky-300/35 bg-sky-500/15 hover:bg-sky-500/25 text-sky-100')
                 }
               >
                 {checkingUpdate ? (
@@ -2072,7 +2331,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                         ? 'border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] font-semibold text-[#EA580C] shadow-[inset_2px_2px_4px_#8d939a,inset_-2px_-2px_4px_#dce4ee]'
                         : isEarth
                           ? 'border-[rgba(249,115,22,0.75)] bg-[#4E4A44] font-bold text-[#FFFBEB] shadow-[inset_4px_4px_8px_#383531,inset_-3px_-3px_7px_#7e7870,0_0_8px_rgba(249,115,22,0.18)]'
-                          : 'border-emerald-400/30 bg-emerald-500/15 text-emerald-100'
+                          : isCosmicOrange
+                            ? 'border-[rgba(254,215,170,0.45)] bg-[#873512] font-bold text-[#FFFDF9] shadow-[inset_4px_4px_8px_#66250b,inset_-3px_-3px_7px_#cf6233]'
+                            : 'border-emerald-400/30 bg-emerald-500/15 text-emerald-100'
                   : isNeu
                     ? 'border-amber-200 bg-amber-50 text-amber-700'
                     : isNavyOrange
@@ -2081,7 +2342,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                         ? 'border-[rgba(234,88,12,0.85)] bg-[#B0B7C0] font-semibold text-[#7C2D12] shadow-[inset_2px_2px_4px_#8d939a,inset_-2px_-2px_4px_#dce4ee]'
                         : isEarth
                           ? 'border-[rgba(249,115,22,0.85)] bg-[#4E4A44] font-bold text-[#FDBA74] shadow-[inset_4px_4px_8px_#383531,inset_-3px_-3px_7px_#7e7870,0_0_8px_rgba(249,115,22,0.18)]'
-                          : 'border-amber-400/30 bg-amber-500/15 text-amber-100')
+                          : isCosmicOrange
+                            ? 'border-[rgba(254,215,170,0.6)] bg-[#873512] font-bold text-[#FDE68A] shadow-[inset_4px_4px_8px_#66250b,inset_-3px_-3px_7px_#cf6233]'
+                            : 'border-amber-400/30 bg-amber-500/15 text-amber-100')
               }
             >
               {updateCheckNotice.text}
@@ -2101,7 +2364,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                       ? 'text-[#EA580C]'
                       : isEarth
                         ? 'font-bold text-[#FDBA74]'
-                        : 'text-sky-200')
+                        : isCosmicOrange
+                          ? 'font-bold text-[#FFFDF9]'
+                          : 'text-sky-200')
               }
             >
               Tân Nguyễn
