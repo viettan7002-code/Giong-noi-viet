@@ -1,8 +1,8 @@
 export type AppTheme =
   | 'dark'
   | 'light-neu'
-  | 'dark-neumorphism-orange'
-  | 'cement-neumorphism';
+  | 'cement-neumorphism'
+  | 'navy-neumorphism-orange';
 
 export const THEME_STORAGE_KEY = 'giongnoiviet_theme_v1';
 
@@ -11,8 +11,12 @@ export function loadSavedTheme(): AppTheme {
   try {
     const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
     if (saved === 'light-neu') return 'light-neu';
-    if (saved === 'dark-neumorphism-orange') return 'dark-neumorphism-orange';
     if (saved === 'cement-neumorphism') return 'cement-neumorphism';
+    if (saved === 'navy-neumorphism-orange') return 'navy-neumorphism-orange';
+    if (saved === 'dark-neumorphism-orange') {
+      window.localStorage.setItem(THEME_STORAGE_KEY, 'navy-neumorphism-orange');
+      return 'navy-neumorphism-orange';
+    }
     return 'dark';
   } catch {
     return 'dark';
@@ -38,16 +42,16 @@ export function applyDocumentTheme(theme: AppTheme): void {
     html.setAttribute('data-theme', 'light-neu');
     body.className =
       'bg-[#E6ECF5] text-[#1E293B] antialiased selection:bg-[#2456D3]/20 selection:text-[#1E293B]';
-  } else if (theme === 'dark-neumorphism-orange') {
-    html.classList.add('dark');
-    html.setAttribute('data-theme', 'dark-neumorphism-orange');
-    body.className =
-      'bg-[#121418] text-[#F8FAFC] antialiased selection:bg-[#F97316]/30 selection:text-white';
   } else if (theme === 'cement-neumorphism') {
     html.classList.remove('dark');
     html.setAttribute('data-theme', 'cement-neumorphism');
     body.className =
       'bg-[#B0B7C0] text-[#7C2D12] antialiased selection:bg-[#EA580C]/25 selection:text-[#7C2D12]';
+  } else if (theme === 'navy-neumorphism-orange') {
+    html.classList.add('dark');
+    html.setAttribute('data-theme', 'navy-neumorphism-orange');
+    body.className =
+      'bg-[#0F172A] text-[#F8FAFC] antialiased selection:bg-[#F97316]/30 selection:text-white';
   } else {
     html.classList.add('dark');
     html.removeAttribute('data-theme');

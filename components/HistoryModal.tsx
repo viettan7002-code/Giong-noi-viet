@@ -52,7 +52,7 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
   theme = 'dark',
 }) => {
   const isNeu = theme === 'light-neu';
-  const isDarkOrange = theme === 'dark-neumorphism-orange';
+  const isNavyOrange = theme === 'navy-neumorphism-orange';
   const isCement = theme === 'cement-neumorphism';
   const isGlass = theme === 'dark';
   const [playingId, setPlayingId] = useState<string | null>(null);
@@ -205,8 +205,8 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
         className={
           isNeu
             ? 'fixed inset-0 bg-[#1E293B]/30 backdrop-blur-sm transition-opacity'
-            : isDarkOrange
-              ? 'fixed inset-0 bg-black/75 backdrop-blur-sm transition-opacity'
+            : isNavyOrange
+              ? 'fixed inset-0 bg-[#050814]/80 backdrop-blur-sm transition-opacity'
               : isCement
                 ? 'fixed inset-0 bg-[#1E293B]/40 backdrop-blur-sm transition-opacity'
                 : 'fixed inset-0 bg-black/70 backdrop-blur-md transition-opacity'
@@ -231,8 +231,8 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
         className={
           isNeu
             ? 'relative z-10 flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-[24px] border border-white/70 bg-[#E6ECF5] text-[#1E293B] shadow-[12px_12px_28px_#b8c2d4,-12px_-12px_28px_#ffffff]'
-            : isDarkOrange
-              ? 'relative z-10 flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-[24px] border border-[rgba(249,115,22,0.55)] bg-[#181B20] text-[#F8FAFC] shadow-[6px_6px_14px_#0b0c0f,-4px_-4px_10px_#22262e,0_0_16px_rgba(249,115,22,0.18)]'
+            : isNavyOrange
+              ? 'relative z-10 flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-[24px] border border-[rgba(249,115,22,0.65)] bg-[#162447] text-[#F8FAFC] shadow-[7px_7px_14px_#091022,-5px_-5px_12px_#1f3363,0_0_14px_rgba(249,115,22,0.16)]'
               : isCement
                 ? 'relative z-10 flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-[24px] border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] text-[#7C2D12] shadow-[10px_10px_22px_#8d939a,-8px_-8px_20px_#dce4ee]'
                 : 'relative z-10 flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-[28px] border border-t-white/40 border-l-white/25 border-r-white/15 border-b-white/10 bg-[#091229]/95 backdrop-blur-3xl backdrop-saturate-150 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.34),0_28px_70px_-15px_rgba(0,0,0,0.85)]'
@@ -251,8 +251,8 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
             'flex items-center justify-between gap-4 border-b px-5 py-4 sm:px-6 ' +
             (isNeu
               ? 'border-[#cbd5e1]/80'
-              : isDarkOrange
-                ? 'border-[rgba(249,115,22,0.22)]'
+              : isNavyOrange
+                ? 'border-[rgba(249,115,22,0.3)]'
                 : isCement
                   ? 'border-[rgba(234,88,12,0.35)]'
                   : 'border-white/12')
@@ -263,8 +263,8 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
               className={
                 isNeu
                   ? 'flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] border border-white/70 bg-[#E6ECF5] text-[#2456D3] shadow-[4px_4px_8px_#c8d0e0,-4px_-4px_8px_#ffffff]'
-                  : isDarkOrange
-                    ? 'flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] border border-[rgba(249,115,22,0.55)] bg-[#181B20] text-[#FB923C] shadow-[4px_4px_8px_#0b0c0f,-3px_-3px_7px_#22262e,0_0_10px_rgba(249,115,22,0.15)]'
+                  : isNavyOrange
+                    ? 'flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] border border-[rgba(249,115,22,0.65)] bg-[#162447] text-[#FB923C] shadow-[5px_5px_10px_#091022,-4px_-4px_9px_#1f3363,0_0_12px_rgba(249,115,22,0.15)]'
                     : isCement
                       ? 'flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] text-[#EA580C] shadow-[4px_4px_8px_#8d939a,-4px_-4px_8px_#dce4ee]'
                       : 'flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] border border-t-white/40 border-white/20 bg-gradient-to-b from-sky-400/25 to-indigo-500/20 text-sky-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.3)]'
@@ -291,7 +291,7 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                   'text-base sm:text-lg font-bold truncate ' +
                   (isNeu
                     ? 'text-[#1E293B]'
-                    : isDarkOrange
+                    : isNavyOrange
                       ? 'text-[#F8FAFC]'
                       : isCement
                         ? 'text-[#EA580C]'
@@ -305,8 +305,8 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                   'text-xs tabular-nums truncate ' +
                   (isNeu
                     ? 'text-[#64748B]'
-                    : isDarkOrange
-                      ? 'text-[#94A3B8]'
+                    : isNavyOrange
+                      ? 'text-[#CBD5E1]'
                       : isCement
                         ? 'text-[#7C2D12]'
                         : 'text-slate-300/80')
@@ -324,8 +324,8 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
             className={
               isNeu
                 ? 'rounded-full border border-white/70 bg-[#E6ECF5] p-2.5 text-[#1E293B] shadow-[4px_4px_8px_#c8d0e0,-4px_-4px_8px_#ffffff] hover:shadow-[2px_2px_4px_#c8d0e0,-2px_-2px_4px_#ffffff] active:shadow-[inset_2px_2px_4px_#c8d0e0,inset_-2px_-2px_4px_#ffffff] transition-all shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2456D3]/50'
-                : isDarkOrange
-                  ? 'rounded-full border border-[rgba(249,115,22,0.55)] bg-[#181B20] p-2.5 text-[#F8FAFC] shadow-[4px_4px_8px_#0b0c0f,-3px_-3px_7px_#22262e,0_0_10px_rgba(249,115,22,0.14)] hover:text-[#FB923C] transition-all shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]/60'
+                : isNavyOrange
+                  ? 'rounded-full border border-[rgba(249,115,22,0.65)] bg-[#162447] p-2.5 text-[#F8FAFC] shadow-[4px_4px_8px_#091022,-3px_-3px_7px_#1f3363,0_0_10px_rgba(249,115,22,0.14)] hover:text-[#FB923C] transition-all shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]/60'
                   : isCement
                     ? 'rounded-full border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] p-2.5 text-[#EA580C] shadow-[4px_4px_8px_#8d939a,-4px_-4px_8px_#dce4ee] hover:bg-[#EA580C]/10 active:shadow-[inset_2px_2px_4px_#8d939a,inset_-2px_-2px_4px_#dce4ee] transition-all shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C]/55'
                     : 'rounded-full border border-white/25 bg-white/10 hover:bg-white/20 p-2.5 text-slate-200 hover:text-white transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/70'
@@ -345,8 +345,8 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                 className={
                   isNeu
                     ? 'flex h-14 w-14 items-center justify-center rounded-full border border-white/60 bg-[#E6ECF5] text-[#64748B] shadow-[inset_4px_4px_8px_#c8d0e0,inset_-4px_-4px_8px_#ffffff]'
-                    : isDarkOrange
-                      ? 'flex h-14 w-14 items-center justify-center rounded-full border border-[rgba(249,115,22,0.45)] bg-[#14161B] text-[#FB923C] shadow-[inset_4px_4px_8px_#0b0c0f,inset_-3px_-3px_7px_#22262e]'
+                    : isNavyOrange
+                      ? 'flex h-14 w-14 items-center justify-center rounded-full border border-[rgba(249,115,22,0.65)] bg-[#111C35] text-[#FB923C] shadow-[inset_4px_4px_8px_#091022,inset_-3px_-3px_7px_#1f3363]'
                       : isCement
                         ? 'flex h-14 w-14 items-center justify-center rounded-full border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] text-[#EA580C] shadow-[inset_4px_4px_8px_#8d939a,inset_-4px_-4px_8px_#dce4ee]'
                         : 'flex h-14 w-14 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] text-slate-400'
@@ -373,7 +373,7 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                     'text-sm font-semibold ' +
                     (isNeu
                       ? 'text-[#1E293B]'
-                      : isDarkOrange
+                      : isNavyOrange
                         ? 'text-[#F8FAFC]'
                         : isCement
                           ? 'text-[#EA580C]'
@@ -387,8 +387,8 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                     'text-xs leading-relaxed ' +
                     (isNeu
                       ? 'text-[#64748B]'
-                      : isDarkOrange
-                        ? 'text-[#94A3B8]'
+                      : isNavyOrange
+                        ? 'text-[#CBD5E1]'
                         : isCement
                           ? 'text-[#7C2D12]'
                           : 'text-slate-300/80')
@@ -407,8 +407,8 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                   className={
                     isNeu
                       ? 'rounded-[20px] border border-white/60 bg-[#E6ECF5] p-4 shadow-[6px_6px_12px_#c8d0e0,-6px_-6px_12px_#ffffff] space-y-3'
-                      : isDarkOrange
-                        ? 'rounded-[20px] border border-[rgba(249,115,22,0.5)] bg-[#181B20] p-4 shadow-[6px_6px_14px_#0b0c0f,-4px_-4px_10px_#22262e,0_0_12px_rgba(249,115,22,0.14)] space-y-3'
+                      : isNavyOrange
+                        ? 'rounded-[24px] border border-[rgba(249,115,22,0.65)] bg-[#162447] p-4 shadow-[7px_7px_14px_#091022,-5px_-5px_12px_#1f3363,0_0_12px_rgba(249,115,22,0.15)] space-y-3'
                         : isCement
                           ? 'rounded-[24px] border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] p-4 shadow-[7px_7px_14px_#8d939a,-7px_-7px_14px_#dce4ee] space-y-3'
                           : 'rounded-[20px] border border-t-white/25 border-white/12 bg-white/[0.05] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] transition-colors hover:bg-white/[0.08] space-y-3'
@@ -420,8 +420,8 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                       'flex flex-wrap items-center gap-x-2 gap-y-1 text-xs ' +
                       (isNeu
                         ? 'text-[#64748B]'
-                        : isDarkOrange
-                          ? 'text-[#94A3B8]'
+                        : isNavyOrange
+                          ? 'text-[#CBD5E1]'
                           : isCement
                             ? 'text-[#7C2D12]'
                             : 'text-slate-300/85')
@@ -432,7 +432,7 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                         'font-mono tabular-nums ' +
                         (isNeu
                           ? 'text-[#2456D3]'
-                          : isDarkOrange
+                          : isNavyOrange
                             ? 'text-[#FB923C]'
                             : isCement
                               ? 'text-[#EA580C] font-semibold'
@@ -444,8 +444,8 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                     <span
                       aria-hidden="true"
                       className={
-                        isNeu || isDarkOrange
-                          ? 'text-[#64748B]'
+                        isNeu || isNavyOrange
+                          ? 'text-[#CBD5E1]/70'
                           : isCement
                             ? 'text-[#EA580C]/70'
                             : 'text-white/30'
@@ -458,7 +458,7 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                         'font-semibold ' +
                         (isNeu
                           ? 'text-[#1E293B]'
-                          : isDarkOrange
+                          : isNavyOrange
                             ? 'text-[#F8FAFC]'
                             : isCement
                               ? 'text-[#EA580C]'
@@ -470,8 +470,8 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                     <span
                       aria-hidden="true"
                       className={
-                        isNeu || isDarkOrange
-                          ? 'text-[#64748B]'
+                        isNeu || isNavyOrange
+                          ? 'text-[#CBD5E1]/70'
                           : isCement
                             ? 'text-[#EA580C]/70'
                             : 'text-white/30'
@@ -484,8 +484,8 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                         'truncate max-w-[220px] ' +
                         (isNeu
                           ? 'text-[#64748B]'
-                          : isDarkOrange
-                            ? 'text-[#94A3B8]'
+                          : isNavyOrange
+                            ? 'text-[#CBD5E1]'
                             : isCement
                               ? 'text-[#7C2D12] font-medium'
                               : 'text-slate-200/90')
@@ -501,7 +501,7 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                       'text-sm leading-relaxed line-clamp-2 break-words [overflow-wrap:anywhere] ' +
                       (isNeu
                         ? 'text-[#1E293B]'
-                        : isDarkOrange
+                        : isNavyOrange
                           ? 'text-[#F8FAFC]'
                           : isCement
                             ? 'text-[#7C2D12]'
@@ -522,10 +522,10 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                           ? isPlaying
                             ? 'bg-[#2456D3] text-white border border-[#3b6ae0] shadow-[4px_4px_10px_#b8c2d4,-2px_-2px_6px_#ffffff]'
                             : 'border border-white/70 bg-[#E6ECF5] text-[#1E293B] shadow-[4px_4px_8px_#c8d0e0,-4px_-4px_8px_#ffffff] hover:shadow-[2px_2px_4px_#c8d0e0,-2px_-2px_4px_#ffffff]'
-                          : isDarkOrange
+                          : isNavyOrange
                             ? isPlaying
-                              ? 'bg-[linear-gradient(135deg,#F97316,#EA580C)] text-white border border-[#FDBA74]/60 shadow-[4px_4px_10px_#0b0c0f,-2px_-2px_6px_#22262e,0_0_12px_rgba(249,115,22,0.28)]'
-                              : 'border border-[rgba(249,115,22,0.5)] bg-[#181B20] text-[#F8FAFC] shadow-[4px_4px_8px_#0b0c0f,-3px_-3px_7px_#22262e,0_0_10px_rgba(249,115,22,0.12)] hover:text-[#FB923C]'
+                              ? 'bg-[linear-gradient(135deg,#F97316,#EA580C)] text-white border border-[#FDBA74]/70 shadow-[5px_5px_10px_#091022,-3px_-3px_7px_#1f3363,0_0_12px_rgba(249,115,22,0.28)]'
+                              : 'border border-[rgba(249,115,22,0.65)] bg-[#162447] text-[#F8FAFC] shadow-[4px_4px_8px_#091022,-3px_-3px_7px_#1f3363,0_0_10px_rgba(249,115,22,0.12)] hover:text-[#FB923C]'
                             : isCement
                               ? isPlaying
                                 ? 'bg-[linear-gradient(135deg,#F97316,#EA580C)] text-white border border-[#FDBA74]/75 shadow-[4px_4px_10px_#8d939a,-2px_-2px_6px_#dce4ee]'
@@ -558,8 +558,8 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                       className={
                         isNeu
                           ? 'inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-white/70 bg-[#E6ECF5] px-3.5 py-2 text-xs font-semibold text-[#1E293B] shadow-[4px_4px_8px_#c8d0e0,-4px_-4px_8px_#ffffff] hover:shadow-[2px_2px_4px_#c8d0e0,-2px_-2px_4px_#ffffff] transition-all active:scale-95 whitespace-nowrap shrink-0'
-                          : isDarkOrange
-                            ? 'inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-[rgba(249,115,22,0.5)] bg-[#181B20] px-3.5 py-2 text-xs font-semibold text-[#F8FAFC] shadow-[4px_4px_8px_#0b0c0f,-3px_-3px_7px_#22262e,0_0_10px_rgba(249,115,22,0.12)] hover:text-[#FB923C] transition-all active:scale-95 whitespace-nowrap shrink-0'
+                          : isNavyOrange
+                            ? 'inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-[rgba(249,115,22,0.65)] bg-[#162447] px-3.5 py-2 text-xs font-semibold text-[#F8FAFC] shadow-[4px_4px_8px_#091022,-3px_-3px_7px_#1f3363,0_0_10px_rgba(249,115,22,0.12)] hover:text-[#FB923C] transition-all active:scale-95 whitespace-nowrap shrink-0'
                             : isCement
                               ? 'inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] px-3.5 py-2 text-xs font-semibold text-[#EA580C] shadow-[4px_4px_8px_#8d939a,-4px_-4px_8px_#dce4ee] hover:bg-[#EA580C]/10 active:shadow-[inset_2px_2px_4px_#8d939a,inset_-2px_-2px_4px_#dce4ee] transition-all whitespace-nowrap shrink-0'
                               : 'inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-t-white/35 border-white/20 bg-white/[0.08] hover:bg-white/[0.16] px-3.5 py-2 text-xs font-semibold text-slate-100 transition-colors active:scale-95 whitespace-nowrap shrink-0'
@@ -580,8 +580,8 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                       className={
                         isNeu
                           ? 'inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-white/70 bg-[#E6ECF5] px-3.5 py-2 text-xs font-semibold text-[#2456D3] shadow-[4px_4px_8px_#c8d0e0,-4px_-4px_8px_#ffffff] hover:shadow-[2px_2px_4px_#c8d0e0,-2px_-2px_4px_#ffffff] transition-all active:scale-95 whitespace-nowrap shrink-0'
-                          : isDarkOrange
-                            ? 'inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-[rgba(249,115,22,0.5)] bg-[#181B20] px-3.5 py-2 text-xs font-semibold text-[#FB923C] shadow-[4px_4px_8px_#0b0c0f,-3px_-3px_7px_#22262e,0_0_10px_rgba(249,115,22,0.12)] hover:text-[#FDBA74] transition-all active:scale-95 whitespace-nowrap shrink-0'
+                          : isNavyOrange
+                            ? 'inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-[rgba(249,115,22,0.65)] bg-[#162447] px-3.5 py-2 text-xs font-semibold text-[#FB923C] shadow-[4px_4px_8px_#091022,-3px_-3px_7px_#1f3363,0_0_10px_rgba(249,115,22,0.12)] hover:text-[#FDBA74] transition-all active:scale-95 whitespace-nowrap shrink-0'
                             : isCement
                               ? 'inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] px-3.5 py-2 text-xs font-semibold text-[#EA580C] shadow-[4px_4px_8px_#8d939a,-4px_-4px_8px_#dce4ee] hover:bg-[#EA580C]/10 active:shadow-[inset_2px_2px_4px_#8d939a,inset_-2px_-2px_4px_#dce4ee] transition-all whitespace-nowrap shrink-0'
                               : 'inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-sky-300/35 bg-sky-500/15 hover:bg-sky-500/25 px-3.5 py-2 text-xs font-semibold text-sky-100 transition-colors active:scale-95 whitespace-nowrap shrink-0'
@@ -599,8 +599,8 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                       className={
                         isNeu
                           ? 'ml-auto inline-flex min-h-[40px] items-center justify-center rounded-full border border-white/70 bg-[#E6ECF5] px-3.5 py-2 text-xs font-semibold text-rose-600 shadow-[4px_4px_8px_#c8d0e0,-4px_-4px_8px_#ffffff] hover:shadow-[2px_2px_4px_#c8d0e0,-2px_-2px_4px_#ffffff] transition-all active:scale-95 whitespace-nowrap shrink-0'
-                          : isDarkOrange
-                            ? 'ml-auto inline-flex min-h-[40px] items-center justify-center rounded-full border border-rose-500/45 bg-[#181B20] px-3.5 py-2 text-xs font-semibold text-rose-300 shadow-[4px_4px_8px_#0b0c0f,-3px_-3px_7px_#22262e] hover:text-rose-200 transition-all active:scale-95 whitespace-nowrap shrink-0'
+                          : isNavyOrange
+                            ? 'ml-auto inline-flex min-h-[40px] items-center justify-center rounded-full border border-rose-500/45 bg-[#162447] px-3.5 py-2 text-xs font-semibold text-rose-300 shadow-[4px_4px_8px_#091022,-3px_-3px_7px_#1f3363] hover:text-rose-200 transition-all active:scale-95 whitespace-nowrap shrink-0'
                             : isCement
                               ? 'ml-auto inline-flex min-h-[40px] items-center justify-center rounded-full border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] px-3.5 py-2 text-xs font-semibold text-[#EA580C] shadow-[4px_4px_8px_#8d939a,-4px_-4px_8px_#dce4ee] hover:bg-[linear-gradient(135deg,#F97316,#EA580C)] hover:text-white hover:border-[#FDBA74]/75 transition-all active:scale-95 whitespace-nowrap shrink-0'
                               : 'ml-auto inline-flex min-h-[40px] items-center justify-center rounded-full border border-rose-300/30 bg-rose-500/15 hover:bg-rose-500/25 px-3.5 py-2 text-xs font-semibold text-rose-200 transition-colors active:scale-95 whitespace-nowrap shrink-0'
@@ -622,8 +622,8 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
               'flex flex-wrap items-center justify-between gap-3 border-t px-5 py-3.5 sm:px-6 ' +
               (isNeu
                 ? 'border-[#cbd5e1]/80 bg-[#dce4f0]/60'
-                : isDarkOrange
-                  ? 'border-[rgba(249,115,22,0.22)] bg-[#14161B]'
+                : isNavyOrange
+                  ? 'border-[rgba(249,115,22,0.3)] bg-[#111C35]'
                   : isCement
                     ? 'border-[rgba(234,88,12,0.35)] bg-[#B0B7C0]'
                     : 'border-white/12 bg-black/20')
@@ -636,7 +636,7 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                     'text-xs font-medium ' +
                     (isNeu
                       ? 'text-rose-600'
-                      : isDarkOrange
+                      : isNavyOrange
                         ? 'text-rose-300'
                         : isCement
                           ? 'text-[#EA580C] font-semibold'
@@ -652,8 +652,8 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                     className={
                       isNeu
                         ? 'min-h-[40px] rounded-full border border-white/70 bg-[#E6ECF5] px-4 py-2 text-xs font-semibold text-[#1E293B] shadow-[4px_4px_8px_#c8d0e0,-4px_-4px_8px_#ffffff] transition-all whitespace-nowrap'
-                        : isDarkOrange
-                          ? 'min-h-[40px] rounded-full border border-[rgba(249,115,22,0.5)] bg-[#181B20] px-4 py-2 text-xs font-semibold text-[#F8FAFC] shadow-[4px_4px_8px_#0b0c0f,-3px_-3px_7px_#22262e] transition-all whitespace-nowrap'
+                        : isNavyOrange
+                          ? 'min-h-[40px] rounded-full border border-[rgba(249,115,22,0.65)] bg-[#162447] px-4 py-2 text-xs font-semibold text-[#F8FAFC] shadow-[4px_4px_8px_#091022,-3px_-3px_7px_#1f3363] transition-all whitespace-nowrap'
                           : isCement
                             ? 'min-h-[40px] rounded-full border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] px-4 py-2 text-xs font-semibold text-[#EA580C] shadow-[4px_4px_8px_#8d939a,-4px_-4px_8px_#dce4ee] hover:bg-[#EA580C]/10 transition-all whitespace-nowrap'
                             : 'min-h-[40px] rounded-full border border-white/20 bg-white/10 hover:bg-white/20 px-4 py-2 text-xs font-semibold text-slate-200 transition-colors whitespace-nowrap'
@@ -681,8 +681,8 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                     'text-xs ' +
                     (isNeu
                       ? 'text-[#64748B]'
-                      : isDarkOrange
-                        ? 'text-[#94A3B8]'
+                      : isNavyOrange
+                        ? 'text-[#CBD5E1]'
                         : isCement
                           ? 'text-[#7C2D12]'
                           : 'text-slate-300/75')
@@ -696,8 +696,8 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                   className={
                     isNeu
                       ? 'min-h-[40px] rounded-full border border-white/70 bg-[#E6ECF5] px-4 py-2 text-xs font-semibold text-rose-600 shadow-[4px_4px_8px_#c8d0e0,-4px_-4px_8px_#ffffff] hover:shadow-[2px_2px_4px_#c8d0e0,-2px_-2px_4px_#ffffff] transition-all whitespace-nowrap shrink-0'
-                      : isDarkOrange
-                        ? 'min-h-[40px] rounded-full border border-rose-500/45 bg-[#181B20] px-4 py-2 text-xs font-semibold text-rose-300 shadow-[4px_4px_8px_#0b0c0f,-3px_-3px_7px_#22262e] hover:text-rose-200 transition-all whitespace-nowrap shrink-0'
+                      : isNavyOrange
+                        ? 'min-h-[40px] rounded-full border border-rose-500/45 bg-[#162447] px-4 py-2 text-xs font-semibold text-rose-300 shadow-[4px_4px_8px_#091022,-3px_-3px_7px_#1f3363] hover:text-rose-200 transition-all whitespace-nowrap shrink-0'
                         : isCement
                           ? 'min-h-[40px] rounded-full border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] px-4 py-2 text-xs font-semibold text-[#EA580C] shadow-[4px_4px_8px_#8d939a,-4px_-4px_8px_#dce4ee] hover:bg-[linear-gradient(135deg,#F97316,#EA580C)] hover:text-white hover:border-[#FDBA74]/75 transition-all whitespace-nowrap shrink-0'
                           : 'min-h-[40px] rounded-full border border-rose-300/35 bg-rose-500/15 hover:bg-rose-500/25 px-4 py-2 text-xs font-semibold text-rose-200 transition-colors whitespace-nowrap shrink-0'
