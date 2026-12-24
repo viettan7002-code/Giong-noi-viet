@@ -39,6 +39,12 @@ import {
   formatAudioFileName,
   shareWavBlob,
 } from './utils/audioShare';
+import {
+  downloadSrtFile,
+  formatSrtFileName,
+  generateSrtContent,
+  getWavDurationSeconds,
+} from './utils/srtUtils';
 
 const ThemeContext = createContext<AppTheme>('dark');
 
@@ -930,6 +936,10 @@ export default function App() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const audioBlobRef = useRef<Blob | null>(null);
   const audioCreatedAtRef = useRef<number>(Date.now());
+  const audioDurationRef = useRef<number | null>(null);
+  const audioSourceTextRef = useRef<string>('');
+  const audioIsSSMLRef = useRef<boolean>(false);
+  const srtContentRef = useRef<string>('');
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const mediaStreamRef = useRef<MediaStream | null>(null);
   const audioChunksRef = useRef<Blob[]>([]);
@@ -1151,6 +1161,10 @@ export default function App() {
     setError(null);
     setLoading(true);
     audioBlobRef.current = null;
+    audioDurationRef.current = null;
+    audioSourceTextRef.current = '';
+    audioIsSSMLRef.current = false;
+    srtContentRef.current = '';
     setAudioUrl(null);
 
     try {
@@ -1195,6 +1209,13 @@ export default function App() {
 
       audioBlobRef.current = wavBlob;
       audioCreatedAtRef.current = Date.now();
+      audioSourceTextRef.current = text;
+      audioIsSSMLRef.current = isSSML;
+      const durationSec = await getWavDurationSeconds(wavBlob);
+      if (durationSec > 0) {
+        audioDurationRef.current = durationSec;
+        srtContentRef.current = generateSrtContent(text, durationSec, { isSSML });
+      }
       const url = URL.createObjectURL(wavBlob);
       setAudioUrl(url);
 
@@ -1265,6 +1286,35 @@ export default function App() {
     a.click();
     document.body.removeChild(a);
   }, [audioUrl]);
+
+  const handleDownloadSrt = useCallback(async () => {
+    if (!audioUrl) return;
+    const sourceText = audioSourceTextRef.current || text;
+    if (!sourceText.trim()) return;
+
+    let srt = srtContentRef.current;
+    if (!srt) {
+      let durationSec = audioDurationRef.current || 0;
+      if (durationSec <= 0 && audioRef.current && Number.isFinite(audioRef.current.duration) && audioRef.current.duration > 0) {
+        durationSec = audioRef.current.duration;
+      } else if (durationSec <= 0 && audioBlobRef.current) {
+        durationSec = await getWavDurationSeconds(audioBlobRef.current);
+      }
+      if (durationSec > 0) {
+        audioDurationRef.current = durationSec;
+      }
+      srt = generateSrtContent(sourceText, durationSec, { isSSML: audioIsSSMLRef.current });
+      srtContentRef.current = srt;
+    }
+
+    if (!srt) {
+      setError('Không có nội dung văn bản để xuất phụ đề.');
+      return;
+    }
+
+    const fileName = formatSrtFileName(audioCreatedAtRef.current);
+    await downloadSrtFile(srt, fileName);
+  }, [audioUrl, text]);
 
   const handleShareAudio = useCallback(async () => {
     if (!audioUrl || sharingAudio) return;
@@ -2490,7 +2540,7 @@ export default function App() {
                   }
                 >
                   {liveUserText && (
-                    <p className={'leading-relaxed ' + (isNeu ? 'text-[#1E293B]' : isNavyOrange ? 'text-[#F8FAFC]' : isCement ? 'text-[#7C2D12]' : isEarth ? 'font-semibold text-[#FFFBEB]' : isCosmicOrange ? 'font-semibold text-[#FFFDF9]' : 'text-slate-200/90')}>
+                    <p className={'w-full block whitespace-normal break-words leading-relaxed ' + (isNeu ? 'text-[#1E293B]' : isNavyOrange ? 'text-[#F8FAFC]' : isCement ? 'text-[#7C2D12]' : isEarth ? 'font-semibold text-[#FFFBEB]' : isCosmicOrange ? 'font-semibold text-[#FFFDF9]' : 'text-slate-200/90')}>
                       <span className={'font-semibold ' + (isNeu ? 'text-[#2456D3]' : isNavyOrange ? 'text-[#FB923C]' : isCement ? 'text-[#EA580C]' : isEarth ? 'font-bold text-[#FDBA74]' : isCosmicOrange ? 'font-bold text-[#FDE68A]' : 'text-sky-300')}>
                         Bạn:{' '}
                       </span>
@@ -2498,38 +2548,40 @@ export default function App() {
                     </p>
                   )}
                   {liveModelText && (
-                    <div className="flex items-start justify-between gap-3">
-                      <p className={'leading-relaxed ' + (isNeu ? 'text-[#1E293B]' : isNavyOrange ? 'text-[#F8FAFC]' : isCement ? 'text-[#7C2D12]' : isEarth ? 'font-semibold text-[#FFFBEB]' : isCosmicOrange ? 'font-semibold text-[#FFFDF9]' : 'text-slate-100')}>
+                    <div className="w-full block">
+                      <div className="flex justify-between items-center w-full mb-2 gap-2">
                         <span className={'font-semibold ' + (isNeu ? 'text-emerald-700' : isNavyOrange ? 'text-[#FB923C]' : isCement ? 'text-[#EA580C]' : isEarth ? 'font-bold text-[#FDBA74]' : isCosmicOrange ? 'font-bold text-[#FDE68A]' : 'text-emerald-300')}>
-                          AI Live:{' '}
+                          AI Live:
                         </span>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setText((prev) =>
+                              prev.trim()
+                                ? `${prev.trimEnd()}\n${liveModelText.trim()}`
+                                : liveModelText.trim()
+                            )
+                          }
+                          className={
+                            isNeu
+                              ? 'rounded-full border border-white/70 bg-[#E6ECF5] px-2.5 py-1 text-[11px] font-medium text-[#2456D3] shadow-[3px_3px_6px_#c8d0e0,-3px_-3px_6px_#ffffff] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2456D3]/50'
+                              : isNavyOrange
+                                ? 'rounded-full border border-[rgba(249,115,22,0.65)] bg-[#162447] px-2.5 py-1 text-[11px] font-medium text-[#FB923C] shadow-[3px_3px_6px_#091022,-2px_-2px_5px_#1f3363] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]/60'
+                                : isCement
+                                  ? 'rounded-full border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] px-2.5 py-1 text-[11px] font-semibold text-[#EA580C] hover:bg-[linear-gradient(135deg,#F97316,#EA580C)] hover:text-white hover:border-[#FDBA74]/75 shadow-[3px_3px_6px_#8d939a,-3px_-3px_6px_#dce4ee] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C]/55'
+                                  : isEarth
+                                    ? 'rounded-full border border-[rgba(249,115,22,0.75)] bg-[#635E57] px-2.5 py-1 text-[11px] font-bold text-[#FFFBEB] hover:text-[#FDBA74] shadow-[5px_5px_10px_#383531,-4px_-4px_8px_#7e7870,0_0_8px_rgba(249,115,22,0.18)] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]/60'
+                                    : isCosmicOrange
+                                      ? 'rounded-full border border-[rgba(254,215,170,0.45)] bg-[#A6471E] px-2.5 py-1 text-[11px] font-bold text-[#FFFDF9] hover:text-[#FDE68A] shadow-[5px_5px_10px_#66250b,-4px_-4px_8px_#cf6233] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FED7AA]/70'
+                                      : 'rounded-full border border-white/15 bg-white/[0.08] hover:bg-white/[0.16] px-2.5 py-1 text-[11px] font-medium text-sky-200 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/60'
+                          }
+                        >
+                          Chèn vào khung
+                        </button>
+                      </div>
+                      <p className={'w-full block whitespace-normal break-words leading-relaxed ' + (isNeu ? 'text-[#1E293B]' : isNavyOrange ? 'text-[#F8FAFC]' : isCement ? 'text-[#7C2D12]' : isEarth ? 'font-semibold text-[#FFFBEB]' : isCosmicOrange ? 'font-semibold text-[#FFFDF9]' : 'text-slate-100')}>
                         {liveModelText}
                       </p>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setText((prev) =>
-                            prev.trim()
-                              ? `${prev.trimEnd()}\n${liveModelText.trim()}`
-                              : liveModelText.trim()
-                          )
-                        }
-                        className={
-                          isNeu
-                            ? 'rounded-full border border-white/70 bg-[#E6ECF5] px-2.5 py-1 text-[11px] font-medium text-[#2456D3] shadow-[3px_3px_6px_#c8d0e0,-3px_-3px_6px_#ffffff] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2456D3]/50'
-                            : isNavyOrange
-                              ? 'rounded-full border border-[rgba(249,115,22,0.65)] bg-[#162447] px-2.5 py-1 text-[11px] font-medium text-[#FB923C] shadow-[3px_3px_6px_#091022,-2px_-2px_5px_#1f3363] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]/60'
-                              : isCement
-                                ? 'rounded-full border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] px-2.5 py-1 text-[11px] font-semibold text-[#EA580C] hover:bg-[linear-gradient(135deg,#F97316,#EA580C)] hover:text-white hover:border-[#FDBA74]/75 shadow-[3px_3px_6px_#8d939a,-3px_-3px_6px_#dce4ee] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C]/55'
-                                : isEarth
-                                  ? 'rounded-full border border-[rgba(249,115,22,0.75)] bg-[#635E57] px-2.5 py-1 text-[11px] font-bold text-[#FFFBEB] hover:text-[#FDBA74] shadow-[5px_5px_10px_#383531,-4px_-4px_8px_#7e7870,0_0_8px_rgba(249,115,22,0.18)] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]/60'
-                                  : isCosmicOrange
-                                    ? 'rounded-full border border-[rgba(254,215,170,0.45)] bg-[#A6471E] px-2.5 py-1 text-[11px] font-bold text-[#FFFDF9] hover:text-[#FDE68A] shadow-[5px_5px_10px_#66250b,-4px_-4px_8px_#cf6233] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FED7AA]/70'
-                                    : 'rounded-full border border-white/15 bg-white/[0.08] hover:bg-white/[0.16] px-2.5 py-1 text-[11px] font-medium text-sky-200 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/60'
-                        }
-                      >
-                        Chèn vào khung
-                      </button>
                     </div>
                   )}
                 </div>
@@ -2895,6 +2947,44 @@ export default function App() {
                     className="px-6 py-3.5"
                   >
                     Tải file (.wav)
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="liquid"
+                    onClick={handleDownloadSrt}
+                    disabled={!audioUrl}
+                    aria-label="Tải file phụ đề SRT chuẩn CapCut"
+                    className="px-5 py-3.5 gap-2"
+                  >
+                    <svg
+                      className={
+                        'h-4 w-4 shrink-0 ' +
+                        (isNeu
+                          ? 'text-[#2456D3]'
+                          : isNavyOrange
+                            ? 'text-[#FB923C]'
+                            : isCement
+                              ? 'text-[#EA580C]'
+                              : isEarth
+                                ? 'text-[#FDBA74]'
+                                : isCosmicOrange
+                                  ? 'text-[#FDE68A]'
+                                  : 'text-sky-200')
+                      }
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      strokeWidth={2}
+                      aria-hidden="true"
+                    >
+                      <rect x="2.5" y="5" width="19" height="14" rx="2.5" strokeLinecap="round" strokeLinejoin="round" />
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M10.5 10.25a2 2 0 100 3.5m5.75-3.5a2 2 0 100 3.5"
+                      />
+                    </svg>
+                    <span>Tải phụ đề (.srt)</span>
                   </Button>
                   <Button
                     type="button"
