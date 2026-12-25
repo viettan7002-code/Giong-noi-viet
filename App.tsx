@@ -37,6 +37,7 @@ import {
 import {
   downloadWavBlob,
   formatAudioFileName,
+  openSavedNativeFile,
   shareWavBlob,
 } from './utils/audioShare';
 import {
@@ -44,7 +45,9 @@ import {
   formatSrtFileName,
   generateSrtContent,
   getWavDurationSeconds,
+  shareSrtContent,
 } from './utils/srtUtils';
+import { SaveToast, type SaveToastData } from './components/SaveToast';
 
 const ThemeContext = createContext<AppTheme>('dark');
 
@@ -651,10 +654,40 @@ export default function App() {
   const [error, setError] = useState<string | null>(null);
   const [audioUrl, setAudioUrl] = useState<string | null>(null);
   const [sharingAudio, setSharingAudio] = useState(false);
+  const [saveToast, setSaveToast] = useState<SaveToastData | null>(null);
+  const saveToastTimerRef = useRef<number | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [menuInitialTab, setMenuInitialTab] = useState<'clone' | 'apikeys'>('clone');
   const [historyOpen, setHistoryOpen] = useState(false);
   const [historyItems, setHistoryItems] = useState<VoiceHistoryRecord[]>([]);
+
+  const dismissSaveToast = useCallback(() => {
+    if (saveToastTimerRef.current !== null) {
+      window.clearTimeout(saveToastTimerRef.current);
+      saveToastTimerRef.current = null;
+    }
+    setSaveToast(null);
+  }, []);
+
+  const showSaveToast = useCallback((toast: Omit<SaveToastData, 'id'>) => {
+    if (saveToastTimerRef.current !== null) {
+      window.clearTimeout(saveToastTimerRef.current);
+      saveToastTimerRef.current = null;
+    }
+    setSaveToast({ ...toast, id: Date.now() });
+    saveToastTimerRef.current = window.setTimeout(() => {
+      saveToastTimerRef.current = null;
+      setSaveToast(null);
+    }, 6500);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (saveToastTimerRef.current !== null) {
+        window.clearTimeout(saveToastTimerRef.current);
+      }
+    };
+  }, []);
   const [clonedVoices, setClonedVoices] = useState<ClonedVoiceProfile[]>(() => {
     if (typeof window === 'undefined') return [];
     try {
@@ -1212,9 +1245,11 @@ export default function App() {
       audioSourceTextRef.current = text;
       audioIsSSMLRef.current = isSSML;
       const durationSec = await getWavDurationSeconds(wavBlob);
+      const generatedSrt =
+        durationSec > 0 ? generateSrtContent(text, durationSec, { isSSML }) : '';
       if (durationSec > 0) {
         audioDurationRef.current = durationSec;
-        srtContentRef.current = generateSrtContent(text, durationSec, { isSSML });
+        srtContentRef.current = generatedSrt;
       }
       const url = URL.createObjectURL(wavBlob);
       setAudioUrl(url);
@@ -1236,6 +1271,7 @@ export default function App() {
             language,
             audioBuffer,
             mimeType: 'audio/wav',
+            srtContent: generatedSrt || undefined,
           })
         )
         .then((updated) => {
@@ -1272,49 +1308,109 @@ export default function App() {
   const handleDownload = useCallback(async () => {
     if (!audioUrl) return;
     const fileName = formatAudioFileName(audioCreatedAtRef.current);
-    const blob = audioBlobRef.current;
+    let blob = audioBlobRef.current;
 
-    if (blob) {
-      await downloadWavBlob(blob, fileName);
-      return;
+    setError(null);
+    try {
+      if (!blob) {
+        const res = await fetch(audioUrl);
+        blob = await res.blob();
+        audioBlobRef.current = blob;
+      }
+
+      const result = await downloadWavBlob(blob, fileName);
+      showSaveToast({
+        message: result.savedNative
+          ? 'Đã lưu thành công vào thư mục Download/GNV/'
+          : `Đã tải file ${result.fileName}`,
+        subMessage: result.savedNative ? result.fileName : undefined,
+        onOpen: result.savedNative
+          ? () => {
+              openSavedNativeFile(result).catch((err: unknown) => {
+                showSaveToast({
+                  message: err instanceof Error ? err.message : 'Không thể mở tệp vừa lưu.',
+                  isError: true,
+                });
+              });
+            }
+          : undefined,
+        onShare: () => {
+          shareWavBlob(blob!, result.fileName).catch((err: unknown) => {
+            showSaveToast({
+              message: err instanceof Error ? err.message : 'Không thể chia sẻ file âm thanh.',
+              isError: true,
+            });
+          });
+        },
+      });
+    } catch (err: unknown) {
+      const errMsg =
+        err instanceof Error ? err.message : 'Không thể lưu file WAV vào máy.';
+      setError(errMsg);
+      showSaveToast({ message: errMsg, isError: true });
     }
-
-    const a = document.createElement('a');
-    a.href = audioUrl;
-    a.download = fileName;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-  }, [audioUrl]);
+  }, [audioUrl, showSaveToast]);
 
   const handleDownloadSrt = useCallback(async () => {
     if (!audioUrl) return;
     const sourceText = audioSourceTextRef.current || text;
     if (!sourceText.trim()) return;
 
-    let srt = srtContentRef.current;
-    if (!srt) {
-      let durationSec = audioDurationRef.current || 0;
-      if (durationSec <= 0 && audioRef.current && Number.isFinite(audioRef.current.duration) && audioRef.current.duration > 0) {
-        durationSec = audioRef.current.duration;
-      } else if (durationSec <= 0 && audioBlobRef.current) {
-        durationSec = await getWavDurationSeconds(audioBlobRef.current);
+    setError(null);
+    try {
+      let srt = srtContentRef.current;
+      if (!srt) {
+        let durationSec = audioDurationRef.current || 0;
+        if (durationSec <= 0 && audioRef.current && Number.isFinite(audioRef.current.duration) && audioRef.current.duration > 0) {
+          durationSec = audioRef.current.duration;
+        } else if (durationSec <= 0 && audioBlobRef.current) {
+          durationSec = await getWavDurationSeconds(audioBlobRef.current);
+        }
+        if (durationSec > 0) {
+          audioDurationRef.current = durationSec;
+        }
+        srt = generateSrtContent(sourceText, durationSec, { isSSML: audioIsSSMLRef.current });
+        srtContentRef.current = srt;
       }
-      if (durationSec > 0) {
-        audioDurationRef.current = durationSec;
+
+      if (!srt) {
+        setError('Không có nội dung văn bản để xuất phụ đề.');
+        return;
       }
-      srt = generateSrtContent(sourceText, durationSec, { isSSML: audioIsSSMLRef.current });
-      srtContentRef.current = srt;
-    }
 
-    if (!srt) {
-      setError('Không có nội dung văn bản để xuất phụ đề.');
-      return;
+      const fileName = formatSrtFileName(audioCreatedAtRef.current);
+      const result = await downloadSrtFile(srt, fileName);
+      showSaveToast({
+        message: result.savedNative
+          ? 'Đã lưu thành công vào thư mục Download/GNV/'
+          : `Đã tải phụ đề ${result.fileName}`,
+        subMessage: result.savedNative ? result.fileName : undefined,
+        onOpen: result.savedNative
+          ? () => {
+              openSavedNativeFile(result).catch((err: unknown) => {
+                showSaveToast({
+                  message: err instanceof Error ? err.message : 'Không thể mở tệp phụ đề vừa lưu.',
+                  isError: true,
+                });
+              });
+            }
+          : undefined,
+        onShare: () => {
+          shareSrtContent(srt, result.fileName).catch((err: unknown) => {
+            showSaveToast({
+              message: err instanceof Error ? err.message : 'Không thể chia sẻ file phụ đề.',
+              isError: true,
+            });
+          });
+        },
+      });
+    } catch (err: unknown) {
+      const errMsg =
+        err instanceof Error ? err.message : 'Không thể lưu file phụ đề SRT vào máy.';
+      setError(errMsg);
+      showSaveToast({ message: errMsg, isError: true });
     }
-
-    const fileName = formatSrtFileName(audioCreatedAtRef.current);
-    await downloadSrtFile(srt, fileName);
-  }, [audioUrl, text]);
+  }, [audioUrl, text, showSaveToast]);
 
   const handleShareAudio = useCallback(async () => {
     if (!audioUrl || sharingAudio) return;
@@ -3358,6 +3454,7 @@ export default function App() {
         onReuseText={handleReuseHistoryText}
         onDeleteItem={handleDeleteHistoryItem}
         onClearAll={handleClearAllHistory}
+        onNotify={showSaveToast}
         theme={theme}
       />
 
@@ -3366,6 +3463,12 @@ export default function App() {
         update={updateInfo}
         currentVersion={APP_VERSION}
         onClose={handleDismissUpdateModal}
+        theme={theme}
+      />
+
+      <SaveToast
+        toast={saveToast}
+        onDismiss={dismissSaveToast}
         theme={theme}
       />
     </div>

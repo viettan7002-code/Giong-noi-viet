@@ -7,6 +7,7 @@ export interface VoiceHistoryRecord {
   language: string;
   audioBuffer: ArrayBuffer;
   mimeType: string;
+  srtContent?: string;
 }
 
 export interface SaveVoiceHistoryInput {
@@ -16,6 +17,7 @@ export interface SaveVoiceHistoryInput {
   language: string;
   audioBuffer: ArrayBuffer;
   mimeType?: string;
+  srtContent?: string;
 }
 
 const DB_NAME = 'giongnoiviet_history_db';
@@ -117,6 +119,7 @@ export async function saveHistoryRecording(
     language: input.language,
     audioBuffer: input.audioBuffer,
     mimeType: input.mimeType || 'audio/wav',
+    srtContent: input.srtContent,
   };
 
   await new Promise<void>((resolve, reject) => {

@@ -17,9 +17,38 @@ export interface ShareAudioResult {
   fileName?: string;
 }
 
+export interface SaveToDownloadsResult {
+  status: 'saved';
+  fileName: string;
+  relativePath: string;
+  uri: string;
+  mimeType: string;
+}
+
+export interface OpenSavedFileResult {
+  status: 'opened-file' | 'opened-downloads';
+}
+
 export interface ApkInstallerPlugin {
   downloadAndInstall(options: { url: string }): Promise<ApkDownloadInstallResult>;
+  saveFileToDownloads(options: {
+    base64Data?: string;
+    textContent?: string;
+    fileName: string;
+    mimeType: string;
+  }): Promise<SaveToDownloadsResult>;
+  openSavedFile(options: {
+    uri?: string;
+    mimeType?: string;
+    fileName?: string;
+  }): Promise<OpenSavedFileResult>;
   shareAudioFile(options: { base64Data: string; fileName: string }): Promise<ShareAudioResult>;
+  shareFile(options: {
+    base64Data?: string;
+    textContent?: string;
+    fileName: string;
+    mimeType: string;
+  }): Promise<ShareAudioResult>;
   addListener(
     eventName: 'downloadProgress',
     listenerFunc: (event: ApkDownloadProgressEvent) => void
@@ -41,5 +70,9 @@ export function isAndroidNativeUpdaterAvailable(): boolean {
 }
 
 export function isAndroidNativeAudioShareAvailable(): boolean {
+  return isAndroidNativeUpdaterAvailable();
+}
+
+export function isAndroidNativeFileSaveAvailable(): boolean {
   return isAndroidNativeUpdaterAvailable();
 }

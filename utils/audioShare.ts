@@ -1,6 +1,18 @@
-import { ApkInstaller, isAndroidNativeAudioShareAvailable } from './apkInstaller';
+import {
+  ApkInstaller,
+  isAndroidNativeAudioShareAvailable,
+  isAndroidNativeFileSaveAvailable,
+} from './apkInstaller';
 
 const pad2 = (n: number): string => String(n).padStart(2, '0');
+
+export interface SavedFileResult {
+  savedNative: boolean;
+  fileName: string;
+  relativePath: string;
+  uri?: string;
+  mimeType: string;
+}
 
 export function formatAudioFileName(timestamp: number = Date.now()): string {
   const date = new Date(Number.isFinite(timestamp) ? timestamp : Date.now());
@@ -9,7 +21,7 @@ export function formatAudioFileName(timestamp: number = Date.now()): string {
   const day = pad2(date.getDate());
   const hours = pad2(date.getHours());
   const minutes = pad2(date.getMinutes());
-  return `GiongNoiViet_${year}${month}${day}_${hours}${minutes}.wav`;
+  return `GNV_${year}${month}${day}_${hours}${minutes}.wav`;
 }
 
 export function blobToBase64(blob: Blob): Promise<string> {
@@ -25,25 +37,26 @@ export function blobToBase64(blob: Blob): Promise<string> {
   });
 }
 
-export async function downloadWavBlob(blob: Blob, fileName: string): Promise<void> {
-  let downloadHref = URL.createObjectURL(blob);
-  let createdObjectUrl = true;
+export async function downloadWavBlob(blob: Blob, fileName: string): Promise<SavedFileResult> {
+  const mimeType = 'audio/wav';
 
-  const isCapacitorNative = Boolean(
-    (window as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor?.isNativePlatform?.()
-  );
-
-  if (isCapacitorNative) {
-    try {
-      const base64 = await blobToBase64(blob);
-      URL.revokeObjectURL(downloadHref);
-      createdObjectUrl = false;
-      downloadHref = `data:audio/wav;base64,${base64}`;
-    } catch {
-      // Fallback to object URL
-    }
+  if (isAndroidNativeFileSaveAvailable()) {
+    const base64Data = await blobToBase64(blob);
+    const saved = await ApkInstaller.saveFileToDownloads({
+      base64Data,
+      fileName,
+      mimeType,
+    });
+    return {
+      savedNative: true,
+      fileName: saved.fileName || fileName,
+      relativePath: saved.relativePath || `Download/GNV/${fileName}`,
+      uri: saved.uri,
+      mimeType: saved.mimeType || mimeType,
+    };
   }
 
+  const downloadHref = URL.createObjectURL(blob);
   const anchor = document.createElement('a');
   anchor.href = downloadHref;
   anchor.download = fileName;
@@ -51,9 +64,27 @@ export async function downloadWavBlob(blob: Blob, fileName: string): Promise<voi
   anchor.click();
   document.body.removeChild(anchor);
 
-  if (createdObjectUrl) {
-    window.setTimeout(() => URL.revokeObjectURL(downloadHref), 1500);
-  }
+  window.setTimeout(() => URL.revokeObjectURL(downloadHref), 1500);
+
+  return {
+    savedNative: false,
+    fileName,
+    relativePath: fileName,
+    mimeType,
+  };
+}
+
+export async function openSavedNativeFile(info: {
+  uri?: string;
+  mimeType?: string;
+  fileName?: string;
+}): Promise<void> {
+  if (!isAndroidNativeFileSaveAvailable()) return;
+  await ApkInstaller.openSavedFile({
+    uri: info.uri,
+    mimeType: info.mimeType,
+    fileName: info.fileName,
+  });
 }
 
 export type ShareAudioOutcome = 'native' | 'web-share' | 'download' | 'cancelled';

@@ -8,8 +8,17 @@ import type { AppTheme } from '../utils/theme';
 import {
   downloadWavBlob,
   formatAudioFileName,
+  openSavedNativeFile,
   shareWavBlob,
 } from '../utils/audioShare';
+import {
+  downloadSrtFile,
+  formatSrtFileName,
+  generateSrtContent,
+  getWavDurationSeconds,
+  shareSrtContent,
+} from '../utils/srtUtils';
+import type { SaveToastData } from './SaveToast';
 
 interface HistoryModalProps {
   open: boolean;
@@ -18,6 +27,7 @@ interface HistoryModalProps {
   onReuseText: (text: string) => void;
   onDeleteItem: (id: string) => Promise<void> | void;
   onClearAll: () => Promise<void> | void;
+  onNotify?: (toast: Omit<SaveToastData, 'id'>) => void;
   theme?: AppTheme;
 }
 
@@ -42,6 +52,7 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
   onReuseText,
   onDeleteItem,
   onClearAll,
+  onNotify,
   theme = 'dark',
 }) => {
   const isNeu = theme === 'light-neu';
@@ -125,11 +136,99 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
     [playingId, stopPlayback]
   );
 
-  const handleDownloadItem = useCallback(async (record: VoiceHistoryRecord) => {
-    const blob = createHistoryAudioBlob(record);
-    const fileName = formatAudioFileName(record.createdAt);
-    await downloadWavBlob(blob, fileName);
-  }, []);
+  const handleDownloadItem = useCallback(
+    async (record: VoiceHistoryRecord) => {
+      setShareError(null);
+      try {
+        const blob = createHistoryAudioBlob(record);
+        const fileName = formatAudioFileName(record.createdAt);
+        const result = await downloadWavBlob(blob, fileName);
+        if (onNotify) {
+          onNotify({
+            message: result.savedNative
+              ? 'Đã lưu thành công vào thư mục Download/GNV/'
+              : `Đã tải file ${result.fileName}`,
+            subMessage: result.savedNative ? result.fileName : undefined,
+            onOpen: result.savedNative
+              ? () => {
+                  openSavedNativeFile(result).catch((err: unknown) => {
+                    setShareError(
+                      err instanceof Error ? err.message : 'Không thể mở tệp vừa lưu.'
+                    );
+                  });
+                }
+              : undefined,
+            onShare: () => {
+              shareWavBlob(blob, result.fileName).catch((err: unknown) => {
+                setShareError(
+                  err instanceof Error ? err.message : 'Không thể chia sẻ file âm thanh lúc này.'
+                );
+              });
+            },
+          });
+        }
+      } catch (err: unknown) {
+        const errMsg =
+          err instanceof Error ? err.message : 'Không thể lưu file WAV vào máy lúc này.';
+        setShareError(errMsg);
+        onNotify?.({ message: errMsg, isError: true });
+      }
+    },
+    [onNotify]
+  );
+
+  const handleDownloadSrtItem = useCallback(
+    async (record: VoiceHistoryRecord) => {
+      setShareError(null);
+      try {
+        let srt = (record.srtContent || '').trim();
+        if (!srt) {
+          const blob = createHistoryAudioBlob(record);
+          const durationSec = await getWavDurationSeconds(blob);
+          srt = generateSrtContent(record.text, durationSec);
+        } else {
+          srt = `${srt}\n`;
+        }
+
+        if (!srt.trim()) {
+          throw new Error('Bản thu này không có nội dung văn bản để xuất phụ đề.');
+        }
+
+        const fileName = formatSrtFileName(record.createdAt);
+        const result = await downloadSrtFile(srt, fileName);
+        if (onNotify) {
+          onNotify({
+            message: result.savedNative
+              ? 'Đã lưu thành công vào thư mục Download/GNV/'
+              : `Đã tải phụ đề ${result.fileName}`,
+            subMessage: result.savedNative ? result.fileName : undefined,
+            onOpen: result.savedNative
+              ? () => {
+                  openSavedNativeFile(result).catch((err: unknown) => {
+                    setShareError(
+                      err instanceof Error ? err.message : 'Không thể mở tệp phụ đề vừa lưu.'
+                    );
+                  });
+                }
+              : undefined,
+            onShare: () => {
+              shareSrtContent(srt, result.fileName).catch((err: unknown) => {
+                setShareError(
+                  err instanceof Error ? err.message : 'Không thể chia sẻ file phụ đề lúc này.'
+                );
+              });
+            },
+          });
+        }
+      } catch (err: unknown) {
+        const errMsg =
+          err instanceof Error ? err.message : 'Không thể lưu file phụ đề SRT vào máy.';
+        setShareError(errMsg);
+        onNotify?.({ message: errMsg, isError: true });
+      }
+    },
+    [onNotify]
+  );
 
   const handleShareItem = useCallback(
     async (record: VoiceHistoryRecord) => {
@@ -645,6 +744,31 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                         <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                       </svg>
                       <span>Tải WAV</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => handleDownloadSrtItem(record)}
+                      aria-label="Tải file phụ đề SRT chuẩn CapCut"
+                      className={
+                        isNeu
+                          ? 'inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-white/70 bg-[#E6ECF5] px-3.5 py-2 text-xs font-semibold text-[#1E293B] shadow-[4px_4px_8px_#c8d0e0,-4px_-4px_8px_#ffffff] hover:shadow-[2px_2px_4px_#c8d0e0,-2px_-2px_4px_#ffffff] transition-all active:scale-95 whitespace-nowrap shrink-0'
+                          : isNavyOrange
+                            ? 'inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-[rgba(249,115,22,0.65)] bg-[#162447] px-3.5 py-2 text-xs font-semibold text-[#F8FAFC] shadow-[4px_4px_8px_#091022,-3px_-3px_7px_#1f3363,0_0_10px_rgba(249,115,22,0.12)] hover:text-[#FB923C] transition-all active:scale-95 whitespace-nowrap shrink-0'
+                            : isCement
+                              ? 'inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] px-3.5 py-2 text-xs font-semibold text-[#EA580C] shadow-[4px_4px_8px_#8d939a,-4px_-4px_8px_#dce4ee] hover:bg-[#EA580C]/10 active:shadow-[inset_2px_2px_4px_#8d939a,inset_-2px_-2px_4px_#dce4ee] transition-all whitespace-nowrap shrink-0'
+                              : isEarth
+                                ? 'inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-[rgba(249,115,22,0.75)] bg-[#635E57] px-3.5 py-2 text-xs font-bold text-[#FFFBEB] shadow-[5px_5px_10px_#383531,-4px_-4px_8px_#7e7870,0_0_8px_rgba(249,115,22,0.18)] hover:text-[#FDBA74] transition-all active:scale-95 whitespace-nowrap shrink-0'
+                                : isCosmicOrange
+                                  ? 'inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-[rgba(254,215,170,0.45)] bg-[#A6471E] px-3.5 py-2 text-xs font-bold text-[#FFFDF9] shadow-[6px_6px_12px_#66250b,-4px_-4px_10px_#cf6233] hover:text-[#FDE68A] transition-all active:scale-95 whitespace-nowrap shrink-0'
+                                  : 'inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-t-white/35 border-white/20 bg-white/[0.08] hover:bg-white/[0.16] px-3.5 py-2 text-xs font-semibold text-slate-100 transition-colors active:scale-95 whitespace-nowrap shrink-0'
+                      }
+                    >
+                      <svg className="h-3.5 w-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+                        <rect x="2.5" y="5" width="19" height="14" rx="2.5" strokeLinecap="round" strokeLinejoin="round" />
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 10.25a2 2 0 100 3.5m5.75-3.5a2 2 0 100 3.5" />
+                      </svg>
+                      <span>Tải SRT</span>
                     </button>
 
                     <button

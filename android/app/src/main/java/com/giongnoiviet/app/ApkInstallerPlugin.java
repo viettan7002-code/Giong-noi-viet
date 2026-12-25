@@ -1,38 +1,61 @@
 package com.giongnoiviet.app;
 
+import android.Manifest;
+import android.app.DownloadManager;
+import android.content.ActivityNotFoundException;
 import android.content.ClipData;
+import android.content.ContentResolver;
+import android.content.ContentValues;
 import android.content.Context;
 import android.content.Intent;
+import android.database.Cursor;
+import android.media.MediaScannerConnection;
 import android.net.Uri;
 import android.os.Build;
+import android.os.Environment;
+import android.provider.MediaStore;
 import android.provider.Settings;
 import android.util.Base64;
 import androidx.activity.result.ActivityResult;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.FileProvider;
 import com.getcapacitor.JSObject;
+import com.getcapacitor.PermissionState;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.ActivityCallback;
 import com.getcapacitor.annotation.CapacitorPlugin;
+import com.getcapacitor.annotation.Permission;
+import com.getcapacitor.annotation.PermissionCallback;
 import java.io.BufferedInputStream;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.nio.charset.StandardCharsets;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-@CapacitorPlugin(name = "ApkInstaller")
+@CapacitorPlugin(
+    name = "ApkInstaller",
+    permissions = {
+        @Permission(
+            alias = "storage",
+            strings = { Manifest.permission.WRITE_EXTERNAL_STORAGE }
+        )
+    }
+)
 public class ApkInstallerPlugin extends Plugin {
 
     private static final String EVENT_DOWNLOAD_PROGRESS = "downloadProgress";
     private static final String APK_FILE_NAME = "update.apk";
     private static final String APK_PART_FILE_NAME = "update.apk.part";
+    private static final String PUBLIC_SUBDIR = "GNV";
     private static final int MAX_REDIRECTS = 8;
     private static final int CONNECT_TIMEOUT_MS = 20000;
     private static final int READ_TIMEOUT_MS = 30000;
@@ -235,6 +258,409 @@ public class ApkInstallerPlugin extends Plugin {
         }
     }
 
+    /**
+     * Saves a .wav or .srt file directly into the public Download/GNV/ directory.
+     * Uses MediaStore.Downloads on Android 10+ (API 29+) for Scoped Storage compatibility
+     * without requiring runtime storage permissions, and legacy public Downloads with
+     * WRITE_EXTERNAL_STORAGE + MediaScannerConnection on Android 9 and below.
+     */
+    @PluginMethod
+    public void saveFileToDownloads(PluginCall call) {
+        if (
+            Build.VERSION.SDK_INT < Build.VERSION_CODES.Q &&
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.M &&
+            getPermissionState("storage") != PermissionState.GRANTED
+        ) {
+            requestPermissionForAlias("storage", call, "handleStoragePermissionResult");
+            return;
+        }
+
+        performSaveToDownloads(call);
+    }
+
+    @PermissionCallback
+    private void handleStoragePermissionResult(PluginCall call) {
+        if (call == null) return;
+        if (getPermissionState("storage") != PermissionState.GRANTED) {
+            call.reject("Vui lòng cấp quyền lưu trữ để lưu file vào thư mục Download/GNV.");
+            return;
+        }
+        performSaveToDownloads(call);
+    }
+
+    private void performSaveToDownloads(PluginCall call) {
+        final String rawBase64 = call.getString("base64Data");
+        final String rawTextContent = call.getString("textContent");
+        final String rawFileName = call.getString("fileName");
+        final String rawMimeType = call.getString("mimeType");
+
+        if (
+            (rawBase64 == null || rawBase64.trim().isEmpty()) &&
+            (rawTextContent == null || rawTextContent.isEmpty())
+        ) {
+            call.reject("Thiếu dữ liệu tệp cần lưu.");
+            return;
+        }
+
+        final String effectiveMime = (rawMimeType != null && !rawMimeType.trim().isEmpty())
+            ? rawMimeType.trim()
+            : (rawTextContent != null ? "application/x-subrip" : "audio/wav");
+        final String defaultExt = effectiveMime.toLowerCase().contains("audio") ||
+            effectiveMime.toLowerCase().contains("wav")
+            ? ".wav"
+            : ".srt";
+        final String safeFileName = sanitizeFileName(rawFileName, defaultExt);
+
+        executor.execute(() -> {
+            try {
+                byte[] fileBytes;
+                if (rawBase64 != null && !rawBase64.trim().isEmpty()) {
+                    fileBytes = decodeBase64Payload(rawBase64);
+                } else {
+                    fileBytes = rawTextContent.getBytes(StandardCharsets.UTF_8);
+                }
+
+                if (fileBytes == null || fileBytes.length == 0) {
+                    throw new IOException("Nội dung tệp bị trống.");
+                }
+
+                Context context = getContext();
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    saveViaMediaStore(context, fileBytes, safeFileName, effectiveMime, call);
+                } else {
+                    saveViaLegacyDownloads(context, fileBytes, safeFileName, effectiveMime, call);
+                }
+            } catch (Exception e) {
+                call.reject("Không thể lưu tệp vào Download/GNV: " + e.getMessage(), e);
+            }
+        });
+    }
+
+    private void saveViaMediaStore(
+        Context context,
+        byte[] fileBytes,
+        String safeFileName,
+        String mimeType,
+        PluginCall call
+    ) throws IOException {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+            throw new IOException("MediaStore.Downloads yêu cầu Android 10 trở lên.");
+        }
+
+        ContentResolver resolver = context.getContentResolver();
+        String relativeFolder = Environment.DIRECTORY_DOWNLOADS + "/" + PUBLIC_SUBDIR;
+
+        Uri itemUri = insertDownloadEntry(resolver, safeFileName, mimeType, relativeFolder);
+        if (itemUri == null && !"application/octet-stream".equals(mimeType)) {
+            // Some OEM Android builds reject non-standard MIME types such as application/x-subrip.
+            itemUri = insertDownloadEntry(resolver, safeFileName, "application/octet-stream", relativeFolder);
+        }
+
+        if (itemUri == null) {
+            throw new IOException("Hệ thống không thể tạo tệp mới trong Download/GNV.");
+        }
+
+        try {
+            try (OutputStream out = resolver.openOutputStream(itemUri, "w")) {
+                if (out == null) {
+                    throw new IOException("Không thể mở luồng ghi tệp.");
+                }
+                out.write(fileBytes);
+                out.flush();
+            }
+
+            ContentValues doneValues = new ContentValues();
+            doneValues.put(MediaStore.Downloads.IS_PENDING, 0);
+            resolver.update(itemUri, doneValues, null, null);
+
+            String actualName = queryDisplayName(resolver, itemUri, safeFileName);
+            JSObject ret = new JSObject();
+            ret.put("status", "saved");
+            ret.put("fileName", actualName);
+            ret.put("relativePath", "Download/" + PUBLIC_SUBDIR + "/" + actualName);
+            ret.put("uri", itemUri.toString());
+            ret.put("mimeType", mimeType);
+            call.resolve(ret);
+        } catch (Exception writeErr) {
+            try {
+                resolver.delete(itemUri, null, null);
+            } catch (Exception ignored) {
+                // Ignore cleanup errors
+            }
+            if (writeErr instanceof IOException) {
+                throw (IOException) writeErr;
+            }
+            throw new IOException(writeErr.getMessage(), writeErr);
+        }
+    }
+
+    private Uri insertDownloadEntry(
+        ContentResolver resolver,
+        String displayName,
+        String mimeType,
+        String relativeFolder
+    ) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+            return null;
+        }
+        ContentValues values = new ContentValues();
+        values.put(MediaStore.Downloads.DISPLAY_NAME, displayName);
+        values.put(MediaStore.Downloads.MIME_TYPE, mimeType);
+        values.put(MediaStore.Downloads.RELATIVE_PATH, relativeFolder);
+        values.put(MediaStore.Downloads.IS_PENDING, 1);
+        return resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values);
+    }
+
+    private String queryDisplayName(ContentResolver resolver, Uri uri, String fallback) {
+        try (Cursor cursor = resolver.query(uri, new String[] { MediaStore.Downloads.DISPLAY_NAME }, null, null, null)) {
+            if (cursor != null && cursor.moveToFirst()) {
+                String queried = cursor.getString(0);
+                if (queried != null && !queried.trim().isEmpty()) {
+                    return queried.trim();
+                }
+            }
+        } catch (Exception ignored) {
+            // Fall back to requested file name
+        }
+        return fallback;
+    }
+
+    @SuppressWarnings("deprecation")
+    private void saveViaLegacyDownloads(
+        Context context,
+        byte[] fileBytes,
+        String safeFileName,
+        String mimeType,
+        PluginCall call
+    ) throws IOException {
+        File downloadsDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS);
+        File targetDir = new File(downloadsDir, PUBLIC_SUBDIR);
+        if (!targetDir.exists() && !targetDir.mkdirs()) {
+            throw new IOException("Không thể tạo thư mục Download/" + PUBLIC_SUBDIR + ".");
+        }
+
+        File targetFile = resolveUniqueFile(targetDir, safeFileName);
+        try (FileOutputStream fos = new FileOutputStream(targetFile, false)) {
+            fos.write(fileBytes);
+            fos.flush();
+        }
+
+        MediaScannerConnection.scanFile(
+            context,
+            new String[] { targetFile.getAbsolutePath() },
+            new String[] { mimeType },
+            null
+        );
+
+        String actualName = targetFile.getName();
+        String uriString;
+        try {
+            String authority = context.getPackageName() + ".fileprovider";
+            uriString = FileProvider.getUriForFile(context, authority, targetFile).toString();
+        } catch (Exception ignored) {
+            uriString = Uri.fromFile(targetFile).toString();
+        }
+
+        JSObject ret = new JSObject();
+        ret.put("status", "saved");
+        ret.put("fileName", actualName);
+        ret.put("relativePath", "Download/" + PUBLIC_SUBDIR + "/" + actualName);
+        ret.put("uri", uriString);
+        ret.put("mimeType", mimeType);
+        call.resolve(ret);
+    }
+
+    private static File resolveUniqueFile(File dir, String fileName) {
+        File candidate = new File(dir, fileName);
+        if (!candidate.exists()) {
+            return candidate;
+        }
+        int dotIdx = fileName.lastIndexOf('.');
+        String base = dotIdx > 0 ? fileName.substring(0, dotIdx) : fileName;
+        String ext = dotIdx > 0 ? fileName.substring(dotIdx) : "";
+        for (int i = 1; i <= 999; i++) {
+            File next = new File(dir, base + " (" + i + ")" + ext);
+            if (!next.exists()) {
+                return next;
+            }
+        }
+        return new File(dir, base + "_" + System.currentTimeMillis() + ext);
+    }
+
+    @PluginMethod
+    public void openSavedFile(PluginCall call) {
+        final String rawUri = call.getString("uri");
+        final String rawMimeType = call.getString("mimeType");
+        final String effectiveMime = (rawMimeType != null && !rawMimeType.trim().isEmpty())
+            ? rawMimeType.trim()
+            : "*/*";
+
+        AppCompatActivity activity = getActivity();
+        if (activity == null) {
+            call.reject("Không thể mở tệp trên màn hình hiện tại.");
+            return;
+        }
+
+        activity.runOnUiThread(() -> {
+            if (rawUri != null && !rawUri.trim().isEmpty()) {
+                try {
+                    Intent viewIntent = new Intent(Intent.ACTION_VIEW);
+                    viewIntent.setDataAndType(Uri.parse(rawUri.trim()), effectiveMime);
+                    viewIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
+                    activity.startActivity(viewIntent);
+
+                    JSObject ret = new JSObject();
+                    ret.put("status", "opened-file");
+                    call.resolve(ret);
+                    return;
+                } catch (ActivityNotFoundException ignored) {
+                    // Fall through to opening the Downloads app (common for .srt files)
+                } catch (Exception ignored) {
+                    // Fall through to opening the Downloads app
+                }
+            }
+
+            try {
+                Intent downloadsIntent = new Intent(DownloadManager.ACTION_VIEW_DOWNLOADS);
+                downloadsIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                activity.startActivity(downloadsIntent);
+
+                JSObject ret = new JSObject();
+                ret.put("status", "opened-downloads");
+                call.resolve(ret);
+            } catch (Exception e) {
+                call.reject("Hãy mở ứng dụng Quản lý tập tin → Download → GNV để xem tệp.", e);
+            }
+        });
+    }
+
+    @PluginMethod
+    public void shareAudioFile(PluginCall call) {
+        shareFileInternal(call, "audio/wav", ".wav", "Chia sẻ file âm thanh");
+    }
+
+    @PluginMethod
+    public void shareFile(PluginCall call) {
+        String rawMime = call.getString("mimeType");
+        String effectiveMime = (rawMime != null && !rawMime.trim().isEmpty()) ? rawMime.trim() : "audio/wav";
+        boolean isAudio = effectiveMime.toLowerCase().contains("audio") || effectiveMime.toLowerCase().contains("wav");
+        shareFileInternal(
+            call,
+            effectiveMime,
+            isAudio ? ".wav" : ".srt",
+            isAudio ? "Chia sẻ file âm thanh" : "Chia sẻ file phụ đề"
+        );
+    }
+
+    private void shareFileInternal(PluginCall call, String mimeType, String defaultExt, String chooserTitle) {
+        final String rawBase64 = call.getString("base64Data");
+        final String rawTextContent = call.getString("textContent");
+        if (
+            (rawBase64 == null || rawBase64.trim().isEmpty()) &&
+            (rawTextContent == null || rawTextContent.isEmpty())
+        ) {
+            call.reject("Thiếu dữ liệu tệp để chia sẻ.");
+            return;
+        }
+
+        final String safeFileName = sanitizeFileName(call.getString("fileName"), defaultExt);
+
+        executor.execute(() -> {
+            try {
+                byte[] fileBytes;
+                if (rawBase64 != null && !rawBase64.trim().isEmpty()) {
+                    fileBytes = decodeBase64Payload(rawBase64);
+                } else {
+                    fileBytes = rawTextContent.getBytes(StandardCharsets.UTF_8);
+                }
+
+                if (fileBytes == null || fileBytes.length == 0) {
+                    throw new IOException("Dữ liệu tệp bị trống.");
+                }
+
+                Context context = getContext();
+                File sharedDir = new File(context.getCacheDir(), "shared_audio");
+                if (!sharedDir.exists() && !sharedDir.mkdirs()) {
+                    throw new IOException("Không thể tạo thư mục tạm để chia sẻ.");
+                }
+
+                long now = System.currentTimeMillis();
+                File[] existingFiles = sharedDir.listFiles();
+                if (existingFiles != null) {
+                    for (File existing : existingFiles) {
+                        if (existing.isFile() && (now - existing.lastModified()) > 3_600_000L) {
+                            //noinspection ResultOfMethodCallIgnored
+                            existing.delete();
+                        }
+                    }
+                }
+
+                File outFile = new File(sharedDir, safeFileName);
+                try (FileOutputStream fos = new FileOutputStream(outFile, false)) {
+                    fos.write(fileBytes);
+                    fos.flush();
+                }
+
+                AppCompatActivity activity = getActivity();
+                if (activity == null) {
+                    call.reject("Không thể mở hộp thoại chia sẻ trên màn hình hiện tại.");
+                    return;
+                }
+
+                activity.runOnUiThread(() -> {
+                    try {
+                        String authority = context.getPackageName() + ".fileprovider";
+                        Uri fileUri = FileProvider.getUriForFile(context, authority, outFile);
+
+                        Intent shareIntent = new Intent(Intent.ACTION_SEND);
+                        shareIntent.setType(mimeType);
+                        shareIntent.putExtra(Intent.EXTRA_STREAM, fileUri);
+                        shareIntent.putExtra(Intent.EXTRA_SUBJECT, safeFileName);
+                        shareIntent.setClipData(ClipData.newRawUri(safeFileName, fileUri));
+                        shareIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+
+                        Intent chooserIntent = Intent.createChooser(shareIntent, chooserTitle);
+                        chooserIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+
+                        activity.startActivity(chooserIntent);
+
+                        JSObject ret = new JSObject();
+                        ret.put("status", "shared");
+                        ret.put("fileName", safeFileName);
+                        call.resolve(ret);
+                    } catch (Exception uiErr) {
+                        call.reject("Không thể mở bảng chia sẻ Android: " + uiErr.getMessage(), uiErr);
+                    }
+                });
+            } catch (Exception e) {
+                call.reject("Chia sẻ tệp thất bại: " + e.getMessage(), e);
+            }
+        });
+    }
+
+    private static byte[] decodeBase64Payload(String rawBase64) {
+        String cleanBase64 = rawBase64.trim();
+        if (cleanBase64.startsWith("data:")) {
+            int commaIdx = cleanBase64.indexOf(',');
+            if (commaIdx >= 0) {
+                cleanBase64 = cleanBase64.substring(commaIdx + 1);
+            }
+        }
+        return Base64.decode(cleanBase64, Base64.DEFAULT);
+    }
+
+    private static String sanitizeFileName(String rawName, String defaultExt) {
+        String name = rawName == null ? "" : rawName.trim();
+        name = name.replaceAll("[^a-zA-Z0-9._-]", "_");
+        if (name.isEmpty()) {
+            name = "GNV" + defaultExt;
+        }
+        if (!name.toLowerCase().endsWith(defaultExt.toLowerCase())) {
+            name = name + defaultExt;
+        }
+        return name;
+    }
+
     private HttpURLConnection openConnectionWithRedirects(String urlString, int remainingRedirects)
         throws IOException {
         URL currentUrl = new URL(urlString);
@@ -292,104 +718,6 @@ public class ApkInstallerPlugin extends Plugin {
         data.put("totalBytes", totalBytes);
         data.put("indeterminate", indeterminate);
         notifyListeners(EVENT_DOWNLOAD_PROGRESS, data);
-    }
-
-    @PluginMethod
-    public void shareAudioFile(PluginCall call) {
-        String rawBase64 = call.getString("base64Data");
-        if (rawBase64 == null || rawBase64.trim().isEmpty()) {
-            call.reject("Thiếu dữ liệu âm thanh để chia sẻ.");
-            return;
-        }
-
-        String rawFileName = call.getString("fileName");
-        final String safeFileName = sanitizeWavFileName(rawFileName);
-
-        executor.execute(() -> {
-            try {
-                String cleanBase64 = rawBase64.trim();
-                if (cleanBase64.startsWith("data:")) {
-                    int commaIdx = cleanBase64.indexOf(',');
-                    if (commaIdx >= 0) {
-                        cleanBase64 = cleanBase64.substring(commaIdx + 1);
-                    }
-                }
-
-                byte[] audioBytes = Base64.decode(cleanBase64, Base64.DEFAULT);
-                if (audioBytes == null || audioBytes.length == 0) {
-                    throw new IOException("Dữ liệu file âm thanh bị trống.");
-                }
-
-                Context context = getContext();
-                File sharedDir = new File(context.getCacheDir(), "shared_audio");
-                if (!sharedDir.exists() && !sharedDir.mkdirs()) {
-                    throw new IOException("Không thể tạo thư mục tạm để chia sẻ.");
-                }
-
-                long now = System.currentTimeMillis();
-                File[] existingFiles = sharedDir.listFiles();
-                if (existingFiles != null) {
-                    for (File existing : existingFiles) {
-                        if (existing.isFile() && (now - existing.lastModified()) > 3_600_000L) {
-                            //noinspection ResultOfMethodCallIgnored
-                            existing.delete();
-                        }
-                    }
-                }
-
-                File audioFile = new File(sharedDir, safeFileName);
-                try (FileOutputStream fos = new FileOutputStream(audioFile, false)) {
-                    fos.write(audioBytes);
-                    fos.flush();
-                }
-
-                AppCompatActivity activity = getActivity();
-                if (activity == null) {
-                    call.reject("Không thể mở hộp thoại chia sẻ trên màn hình hiện tại.");
-                    return;
-                }
-
-                activity.runOnUiThread(() -> {
-                    try {
-                        String authority = context.getPackageName() + ".fileprovider";
-                        Uri audioUri = FileProvider.getUriForFile(context, authority, audioFile);
-
-                        Intent shareIntent = new Intent(Intent.ACTION_SEND);
-                        shareIntent.setType("audio/wav");
-                        shareIntent.putExtra(Intent.EXTRA_STREAM, audioUri);
-                        shareIntent.putExtra(Intent.EXTRA_SUBJECT, safeFileName);
-                        shareIntent.setClipData(ClipData.newRawUri(safeFileName, audioUri));
-                        shareIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-
-                        Intent chooserIntent = Intent.createChooser(shareIntent, "Chia sẻ file âm thanh");
-                        chooserIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-
-                        activity.startActivity(chooserIntent);
-
-                        JSObject ret = new JSObject();
-                        ret.put("status", "shared");
-                        ret.put("fileName", safeFileName);
-                        call.resolve(ret);
-                    } catch (Exception uiErr) {
-                        call.reject("Không thể mở bảng chia sẻ Android: " + uiErr.getMessage(), uiErr);
-                    }
-                });
-            } catch (Exception e) {
-                call.reject("Chia sẻ file âm thanh thất bại: " + e.getMessage(), e);
-            }
-        });
-    }
-
-    private static String sanitizeWavFileName(String rawName) {
-        String name = rawName == null ? "" : rawName.trim();
-        name = name.replaceAll("[^a-zA-Z0-9._-]", "_");
-        if (name.isEmpty()) {
-            name = "GiongNoiViet.wav";
-        }
-        if (!name.toLowerCase().endsWith(".wav")) {
-            name = name + ".wav";
-        }
-        return name;
     }
 
     @Override

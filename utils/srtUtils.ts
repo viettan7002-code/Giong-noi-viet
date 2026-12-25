@@ -1,3 +1,10 @@
+import {
+  ApkInstaller,
+  isAndroidNativeAudioShareAvailable,
+  isAndroidNativeFileSaveAvailable,
+} from './apkInstaller';
+import type { SavedFileResult } from './audioShare';
+
 export interface SubtitleSegment {
   text: string;
   pauseAfterMs: number;
@@ -29,7 +36,7 @@ export function formatSrtFileName(timestamp: number = Date.now()): string {
   const day = pad(date.getDate());
   const hours = pad(date.getHours());
   const minutes = pad(date.getMinutes());
-  return `GiongNoiViet_PhuDe_${year}${month}${day}_${hours}${minutes}.srt`;
+  return `GNV_${year}${month}${day}_${hours}${minutes}.srt`;
 }
 
 /**
@@ -290,23 +297,32 @@ export function generateSrtContent(
 }
 
 /**
- * Triggers a UTF-8 .srt file download on both desktop/mobile browsers and Capacitor WebViews.
+ * Saves UTF-8 .srt subtitles into Android public Download/GNV/ when running in Capacitor APK,
+ * or triggers a standard UTF-8 Blob download in web browsers.
  */
-export async function downloadSrtFile(srtContent: string, fileName: string): Promise<void> {
-  const utf8Blob = new Blob([srtContent], { type: 'application/x-subrip;charset=utf-8' });
-  let downloadHref = URL.createObjectURL(utf8Blob);
-  let createdObjectUrl = true;
+export async function downloadSrtFile(
+  srtContent: string,
+  fileName: string
+): Promise<SavedFileResult> {
+  const mimeType = 'application/x-subrip';
 
-  const isCapacitorNative = Boolean(
-    (window as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor?.isNativePlatform?.()
-  );
-
-  if (isCapacitorNative) {
-    URL.revokeObjectURL(downloadHref);
-    createdObjectUrl = false;
-    downloadHref = `data:text/plain;charset=utf-8,${encodeURIComponent(srtContent)}`;
+  if (isAndroidNativeFileSaveAvailable()) {
+    const saved = await ApkInstaller.saveFileToDownloads({
+      textContent: srtContent,
+      fileName,
+      mimeType,
+    });
+    return {
+      savedNative: true,
+      fileName: saved.fileName || fileName,
+      relativePath: saved.relativePath || `Download/GNV/${fileName}`,
+      uri: saved.uri,
+      mimeType: saved.mimeType || mimeType,
+    };
   }
 
+  const utf8Blob = new Blob([srtContent], { type: 'application/x-subrip;charset=utf-8' });
+  const downloadHref = URL.createObjectURL(utf8Blob);
   const anchor = document.createElement('a');
   anchor.href = downloadHref;
   anchor.download = fileName;
@@ -314,7 +330,48 @@ export async function downloadSrtFile(srtContent: string, fileName: string): Pro
   anchor.click();
   document.body.removeChild(anchor);
 
-  if (createdObjectUrl) {
-    window.setTimeout(() => URL.revokeObjectURL(downloadHref), 1500);
+  window.setTimeout(() => URL.revokeObjectURL(downloadHref), 1500);
+
+  return {
+    savedNative: false,
+    fileName,
+    relativePath: fileName,
+    mimeType,
+  };
+}
+
+/**
+ * Shares a UTF-8 .srt subtitle file via Android native FileProvider chooser or Web Share API.
+ */
+export async function shareSrtContent(srtContent: string, fileName: string): Promise<void> {
+  const mimeType = 'application/x-subrip';
+
+  if (isAndroidNativeAudioShareAvailable()) {
+    await ApkInstaller.shareFile({
+      textContent: srtContent,
+      fileName,
+      mimeType,
+    });
+    return;
   }
+
+  if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+    try {
+      const srtFile = new File([srtContent], fileName, { type: 'application/x-subrip;charset=utf-8' });
+      const canShareFiles =
+        typeof navigator.canShare === 'function'
+          ? navigator.canShare({ files: [srtFile] })
+          : true;
+      if (canShareFiles) {
+        await navigator.share({ files: [srtFile], title: fileName });
+        return;
+      }
+    } catch (err: unknown) {
+      if ((err as { name?: string } | undefined)?.name === 'AbortError') {
+        return;
+      }
+    }
+  }
+
+  await downloadSrtFile(srtContent, fileName);
 }
