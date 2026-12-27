@@ -48,6 +48,7 @@ import {
   shareSrtContent,
 } from './utils/srtUtils';
 import { SaveToast, type SaveToastData } from './components/SaveToast';
+import { BrandLogo } from './components/BrandLogo';
 
 const ThemeContext = createContext<AppTheme>('dark');
 
@@ -285,7 +286,7 @@ const LiquidCard: React.FC<{
       {title && (
         <div
           className={
-            "mb-4 flex items-center justify-between gap-4 border-b pb-3.5 " +
+            "mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 border-b pb-3.5 " +
             (isNeu
               ? "border-[#cbd5e1]/80"
               : isNavyOrange
@@ -301,7 +302,7 @@ const LiquidCard: React.FC<{
         >
           <h2
             className={
-              "text-base font-semibold tracking-tight " +
+              "text-[15px] sm:text-base font-semibold tracking-tight whitespace-nowrap " +
               (isNeu
                 ? "text-[#1E293B]"
                 : isNavyOrange
@@ -317,11 +318,11 @@ const LiquidCard: React.FC<{
           >
             {title}
           </h2>
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
             {desc && (
               <p
                 className={
-                  "text-xs font-mono tabular-nums " +
+                  "text-xs font-mono tabular-nums whitespace-nowrap " +
                   (isNeu
                     ? "text-[#64748B]"
                     : isNavyOrange
@@ -1828,27 +1829,7 @@ export default function App() {
               />
             )}
             <div className="flex items-center gap-2.5 sm:gap-5 min-w-0">
-              <div
-                className={
-                  isNeu
-                    ? 'rounded-[20px] sm:rounded-[24px] border border-white/80 bg-[#E6ECF5] p-1 sm:p-1.5 shadow-[5px_5px_10px_#c8d0e0,-5px_-5px_10px_#ffffff] shrink-0'
-                    : isNavyOrange
-                      ? 'rounded-[20px] sm:rounded-[24px] border border-[rgba(249,115,22,0.65)] bg-[#111C35] p-1 sm:p-1.5 shadow-[4px_4px_10px_#091022,-3px_-3px_8px_#1f3363,0_0_12px_rgba(249,115,22,0.18)] shrink-0'
-                      : isCement
-                        ? 'rounded-[20px] sm:rounded-[24px] border border-[rgba(234,88,12,0.65)] bg-[#B0B7C0] p-1 sm:p-1.5 shadow-[5px_5px_10px_#8d939a,-5px_-5px_10px_#dce4ee] shrink-0'
-                        : isEarth
-                          ? 'rounded-[20px] sm:rounded-[24px] border border-[rgba(249,115,22,0.75)] bg-[#4E4A44] p-1 sm:p-1.5 shadow-[inset_4px_4px_8px_#383531,inset_-3px_-3px_7px_#7e7870,0_0_10px_rgba(249,115,22,0.18)] shrink-0'
-                          : isCosmicOrange
-                            ? 'rounded-[20px] sm:rounded-[24px] border border-[rgba(254,215,170,0.45)] bg-[#873512] p-1 sm:p-1.5 shadow-[inset_4px_4px_8px_#66250b,inset_-3px_-3px_7px_#cf6233] shrink-0'
-                            : 'rounded-[20px] sm:rounded-[24px] border border-t-white/55 border-white/25 bg-white/10 p-1 sm:p-1.5 shadow-[0_14px_34px_rgba(14,165,233,0.42)] shrink-0'
-                }
-              >
-                <img
-                  src="./app-icon.png"
-                  alt="Biểu tượng ứng dụng GIỌNG NÓI VIỆT"
-                  className="h-14 w-14 sm:h-24 sm:w-24 rounded-[16px] sm:rounded-[18px] object-cover"
-                />
-              </div>
+              <BrandLogo theme={theme} />
               <h1
                 className={
                   isNeu

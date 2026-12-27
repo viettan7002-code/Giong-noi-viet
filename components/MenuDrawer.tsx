@@ -11,6 +11,7 @@ import {
 } from '../services/geminiService';
 import type { AppTheme } from '../utils/theme';
 import { APP_VERSION } from '../utils/appUpdater';
+import { BrandLogo } from './BrandLogo';
 
 export interface ClonedVoiceProfile {
   id: string;
@@ -356,24 +357,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
           }
         >
           <div className="flex items-center gap-3 min-w-0">
-            <img
-              src="./app-icon.png"
-              alt="Logo GIỌNG NÓI VIỆT"
-              className={
-                'h-10 w-10 rounded-[12px] object-cover shrink-0 ' +
-                (isNeu
-                  ? 'border border-white/80 shadow-[3px_3px_6px_#c8d0e0,-3px_-3px_6px_#ffffff]'
-                  : isNavyOrange
-                    ? 'border border-[rgba(249,115,22,0.65)] shadow-[3px_3px_8px_#091022,-2px_-2px_6px_#1f3363,0_0_10px_rgba(249,115,22,0.15)]'
-                    : isCement
-                      ? 'border border-[rgba(234,88,12,0.65)] shadow-[4px_4px_8px_#8d939a,-4px_-4px_8px_#dce4ee]'
-                      : isEarth
-                        ? 'border border-[rgba(249,115,22,0.75)] shadow-[5px_5px_10px_#383531,-4px_-4px_8px_#7e7870,0_0_8px_rgba(249,115,22,0.18)]'
-                        : isCosmicOrange
-                          ? 'border border-[rgba(254,215,170,0.45)] shadow-[4px_4px_9px_#66250b,-3px_-3px_7px_#cf6233]'
-                          : 'border border-white/30')
-              }
-            />
+            <BrandLogo theme={theme} size="menu" />
             <div className="min-w-0">
               <h2
                 className={
